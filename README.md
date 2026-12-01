@@ -5,10 +5,10 @@ Een website met IT-informatie, verdeeld in categorieën.
 ## Categorieën
 - ✅ Datacom / Networking
 - ✅ CCNA Commands & Theorie
+- ✅ Cybersecurity
 - ⏳ Programmeren
 - ⏳ Besturingssystemen
 - ⏳ Hardware
-- ⏳ Cybersecurity
 - ⏳ Databases
 - ⏳ Cloud & Virtualisatie
 
@@ -19,6 +19,7 @@ css/style.css                             Stylesheet
 js/menu.js                                Mobiel menu, kopieerknoppen en filter
 categorieen/datacom-networking.html       Basis Datacom / Networking
 categorieen/ccna-commands-theorie.html    CCNA Commands & Theorie (25 hoofdstukken)
+categorieen/cybersecurity.html            Cybersecurity & Windows Server (7 hoofdstukken)
 ```
 
 Gehost via GitHub Pages.
