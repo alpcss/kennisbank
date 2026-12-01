@@ -3,86 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kennisbank | IT-informatie per categorie</title>
-  <meta name="description" content="Kennisbank met informatie over Datacom, Networking, Programmeren, Besturingssystemen, Hardware, Cybersecurity, Databases en Cloud.">
+  <title>Kennisbank</title>
+  <meta name="description" content="Kennisbank met IT-informatie per categorie.">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/menu.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="index.html" class="logo">Kennis<span>bank</span></a>
-      <ul class="nav">
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="categorieen/datacom-networking.html">Datacom / Networking</a></li>
+  <button class="menu-toggle" aria-label="Menu">☰</button>
+
+  <aside class="sidebar">
+    <a href="index.html" class="logo">Kennisbank</a>
+
+    <ul class="nav">
+      <li><a href="index.html" class="active">Home</a></li>
+    </ul>
+
+    <div class="nav-label">Categorieën</div>
+    <ul class="nav">
+      <li><a href="categorieen/datacom-networking.html">Datacom / Networking</a></li>
+      <li><span>Programmeren <small>· binnenkort</small></span></li>
+      <li><span>Besturingssystemen <small>· binnenkort</small></span></li>
+      <li><span>Hardware <small>· binnenkort</small></span></li>
+      <li><span>Cybersecurity <small>· binnenkort</small></span></li>
+      <li><span>Databases <small>· binnenkort</small></span></li>
+      <li><span>Cloud &amp; Virtualisatie <small>· binnenkort</small></span></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <div class="content">
+      <h1 class="page-title">Kennisbank</h1>
+      <p class="page-intro">IT-kennis op één plek, overzichtelijk per categorie.</p>
+
+      <ul class="category-list">
+        <li>
+          <a href="categorieen/datacom-networking.html">
+            <strong>Datacom / Networking</strong>
+            <span class="desc">OSI, TCP/IP, subnetting, protocollen</span>
+          </a>
+        </li>
+        <li><div class="soon"><span>Programmeren</span><span class="desc">Binnenkort</span></div></li>
+        <li><div class="soon"><span>Besturingssystemen</span><span class="desc">Binnenkort</span></div></li>
+        <li><div class="soon"><span>Hardware</span><span class="desc">Binnenkort</span></div></li>
+        <li><div class="soon"><span>Cybersecurity</span><span class="desc">Binnenkort</span></div></li>
+        <li><div class="soon"><span>Databases</span><span class="desc">Binnenkort</span></div></li>
+        <li><div class="soon"><span>Cloud &amp; Virtualisatie</span><span class="desc">Binnenkort</span></div></li>
       </ul>
-    </div>
-  </header>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <h1>Alle IT-kennis op <span>één plek</span></h1>
-        <p>Een overzichtelijke kennisbank met uitleg, tabellen en voorbeelden. Kies hieronder een categorie.</p>
-      </div>
-    </section>
-
-    <div class="container">
-      <h2 class="section-title">Categorieën</h2>
-      <div class="categories">
-        <a href="categorieen/datacom-networking.html" class="category-card cat-networking">
-          <div class="icon">🌐</div>
-          <h3>Datacom / Networking</h3>
-          <p>OSI-model, TCP/IP, IP-adressen, subnetting, protocollen en netwerkapparatuur.</p>
-          <span class="badge">Beschikbaar</span>
-        </a>
-
-        <a class="category-card cat-programmeren soon">
-          <div class="icon">💻</div>
-          <h3>Programmeren</h3>
-          <p>Talen, basisconcepten, algoritmes en best practices.</p>
-          <span class="badge">Binnenkort</span>
-        </a>
-
-        <a class="category-card cat-os soon">
-          <div class="icon">🖥️</div>
-          <h3>Besturingssystemen</h3>
-          <p>Windows, Linux, commando's en beheer.</p>
-          <span class="badge">Binnenkort</span>
-        </a>
-
-        <a class="category-card cat-hardware soon">
-          <div class="icon">🔧</div>
-          <h3>Hardware</h3>
-          <p>Componenten, opbouw van een pc en randapparatuur.</p>
-          <span class="badge">Binnenkort</span>
-        </a>
-
-        <a class="category-card cat-security soon">
-          <div class="icon">🔒</div>
-          <h3>Cybersecurity</h3>
-          <p>Dreigingen, beveiliging, encryptie en veilig werken.</p>
-          <span class="badge">Binnenkort</span>
-        </a>
-
-        <a class="category-card cat-databases soon">
-          <div class="icon">🗄️</div>
-          <h3>Databases</h3>
-          <p>SQL, datamodellen, normalisatie en beheer.</p>
-          <span class="badge">Binnenkort</span>
-        </a>
-
-        <a class="category-card cat-cloud soon">
-          <div class="icon">☁️</div>
-          <h3>Cloud &amp; Virtualisatie</h3>
-          <p>IaaS, PaaS, SaaS, virtuele machines en containers.</p>
-          <span class="badge">Binnenkort</span>
-        </a>
-      </div>
+      <footer class="site-footer">&copy; 2026 Kennisbank</footer>
     </div>
   </main>
-
-  <footer class="site-footer">
-    <div class="container">&copy; 2026 Kennisbank</div>
-  </footer>
 </body>
 </html>

@@ -6,44 +6,49 @@
   <title>Datacom / Networking | Kennisbank</title>
   <meta name="description" content="Uitleg over datacommunicatie en netwerken: OSI-model, TCP/IP, IP-adressering, subnetting, protocollen, apparatuur en bekabeling.">
   <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/menu.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">Kennis<span>bank</span></a>
-      <ul class="nav">
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="datacom-networking.html" class="active">Datacom / Networking</a></li>
-      </ul>
-    </div>
-  </header>
+  <button class="menu-toggle" aria-label="Menu">☰</button>
 
-  <div class="page-header cat-networking">
-    <div class="container">
-      <div class="breadcrumb"><a href="../index.html">Home</a> / Datacom / Networking</div>
-      <h1>🌐 Datacom / Networking</h1>
-      <p>Alles over hoe computers met elkaar communiceren.</p>
-    </div>
-  </div>
+  <aside class="sidebar">
+    <a href="../index.html" class="logo">Kennisbank</a>
 
-  <div class="container layout">
-    <aside class="toc">
-      <h4>Inhoud</h4>
-      <ul>
-        <li><a href="#basis">Wat is een netwerk?</a></li>
-        <li><a href="#netwerktypen">Netwerktypen</a></li>
-        <li><a href="#osi">OSI-model</a></li>
-        <li><a href="#tcpip">TCP/IP-model</a></li>
-        <li><a href="#ip">IP-adressering</a></li>
-        <li><a href="#subnetting">Subnetting</a></li>
-        <li><a href="#protocollen">Protocollen &amp; poorten</a></li>
-        <li><a href="#apparatuur">Netwerkapparatuur</a></li>
-        <li><a href="#bekabeling">Bekabeling &amp; draadloos</a></li>
-        <li><a href="#commandos">Handige commando's</a></li>
-      </ul>
-    </aside>
+    <ul class="nav">
+      <li><a href="../index.html">Home</a></li>
+    </ul>
 
+    <div class="nav-label">Categorieën</div>
+    <ul class="nav">
+      <li>
+        <a href="datacom-networking.html" class="active">Datacom / Networking</a>
+        <ul class="nav subnav">
+          <li><a href="#basis">Wat is een netwerk?</a></li>
+          <li><a href="#netwerktypen">Netwerktypen</a></li>
+          <li><a href="#osi">OSI-model</a></li>
+          <li><a href="#tcpip">TCP/IP-model</a></li>
+          <li><a href="#ip">IP-adressering</a></li>
+          <li><a href="#subnetting">Subnetting</a></li>
+          <li><a href="#protocollen">Protocollen &amp; poorten</a></li>
+          <li><a href="#apparatuur">Netwerkapparatuur</a></li>
+          <li><a href="#bekabeling">Bekabeling &amp; draadloos</a></li>
+          <li><a href="#commandos">Handige commando's</a></li>
+        </ul>
+      </li>
+      <li><span>Programmeren <small>· binnenkort</small></span></li>
+      <li><span>Besturingssystemen <small>· binnenkort</small></span></li>
+      <li><span>Hardware <small>· binnenkort</small></span></li>
+      <li><span>Cybersecurity <small>· binnenkort</small></span></li>
+      <li><span>Databases <small>· binnenkort</small></span></li>
+      <li><span>Cloud &amp; Virtualisatie <small>· binnenkort</small></span></li>
+    </ul>
+  </aside>
+
+  <main class="main">
     <article class="content">
+      <h1 class="page-title">Datacom / Networking</h1>
+      <p class="page-intro">Hoe computers met elkaar communiceren.</p>
+
       <section id="basis">
         <h2>Wat is een netwerk?</h2>
         <p>Een <strong>netwerk</strong> is een verzameling apparaten (computers, servers, printers, telefoons) die met elkaar verbonden zijn om gegevens en middelen te delen. <strong>Datacommunicatie (datacom)</strong> is het overbrengen van digitale gegevens tussen deze apparaten.</p>
@@ -291,11 +296,9 @@ exit
 show ip interface brief
 copy running-config startup-config</code></pre>
       </section>
-    </article>
-  </div>
 
-  <footer class="site-footer">
-    <div class="container">&copy; 2026 Kennisbank</div>
-  </footer>
+      <footer class="site-footer">&copy; 2026 Kennisbank</footer>
+    </article>
+  </main>
 </body>
 </html>
