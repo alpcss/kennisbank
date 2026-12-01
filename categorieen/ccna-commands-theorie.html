@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCNA Commands &amp; Theorie | Kennisbank</title>
+  <meta name="description" content="Complete CCNA Datacom samenvatting met theorievakken en Cisco IOS-commands voor examen en configuratie.">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/menu.js" defer></script>
+</head>
+<body>
+  <button class="menu-toggle" aria-label="Menu">☰</button>
+
+  <aside class="sidebar">
+    <a href="../index.html" class="logo">Kennisbank</a>
+
+    <ul class="nav">
+      <li><a href="../index.html">Home</a></li>
+    </ul>
+
+    <div class="nav-label">Categorieën</div>
+    <ul class="nav">
+      <li><a href="datacom-networking.html">Networking</a></li>
+      <li>
+        <a href="ccna-commands-theorie.html" class="active">CCNA Commands &amp; Theorie</a>
+        <input type="search" class="sidebar-filter" placeholder="Filter onderwerpen..." aria-label="Filter onderwerpen">
+        <ul class="nav subnav">
+          <li><a href="#h1">1. IOS-basis en modi</a></li>
+          <li><a href="#h2">2. Basisconfiguratie en wachtwoorden</a></li>
+          <li><a href="#h3">3. SSH</a></li>
+          <li><a href="#h4">4. IP-adressering IPv4 en subnetting</a></li>
+          <li><a href="#h5">5. Switch-SVI en router-interfaces</a></li>
+          <li><a href="#h6">6. Switching-theorie en poortconfiguratie</a></li>
+          <li><a href="#h7">7. VLANs</a></li>
+          <li><a href="#h8">8. Trunks en DTP</a></li>
+          <li><a href="#h9">9. Inter-VLAN routing</a></li>
+          <li><a href="#h10">10. IPv6</a></li>
+          <li><a href="#h11">11. SLAAC en DHCPv6</a></li>
+          <li><a href="#h12">12. DHCPv4</a></li>
+          <li><a href="#h13">13. Routing-theorie en statische routes</a></li>
+          <li><a href="#h14">14. OSPFv2 (single-area)</a></li>
+          <li><a href="#h15">15. Spanning Tree (STP)</a></li>
+          <li><a href="#h16">16. EtherChannel</a></li>
+          <li><a href="#h17">17. FHRP / HSRP</a></li>
+          <li><a href="#h18">18. Port Security en LAN-aanvallen</a></li>
+          <li><a href="#h19">19. ACLs</a></li>
+          <li><a href="#h20">20. NAT / PAT</a></li>
+          <li><a href="#h21">21. CDP, LLDP, NTP, Syslog en SNMP</a></li>
+          <li><a href="#h22">22. Configuratie opslaan, IOS-bestanden en wachtwoordherstel</a></li>
+          <li><a href="#h23">23. Verificatie en troubleshooting</a></li>
+          <li><a href="#h24">24. WLAN (kort – SRWE)</a></li>
+          <li><a href="#h25">25. Handige tabellen</a></li>
+        </ul>
+      </li>
+      <li><span>Programmeren <small>· binnenkort</small></span></li>
+      <li><span>Besturingssystemen <small>· binnenkort</small></span></li>
+      <li><span>Hardware <small>· binnenkort</small></span></li>
+      <li><span>Cybersecurity <small>· binnenkort</small></span></li>
+      <li><span>Databases <small>· binnenkort</small></span></li>
+      <li><span>Cloud &amp; Virtualisatie <small>· binnenkort</small></span></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <article class="content">
+      <h1 class="page-title">CCNA Commands &amp; Theorie</h1>
+      <p class="page-intro">Volledig overzicht van Cisco IOS-commando's en netwerktheorie voor Datacom.</p>
+      <div class="note">Gebaseerd op de CCNA-curriculum (ITN, SRWE, ENSA). Interfacenamen (<code>g0/0</code>, <code>g0/0/0</code>, <code>f0/1</code>) verschillen per model – check met <code>show ip interface brief</code>.</div>
+
+      <section id="h1">
+        <h2>1. IOS-basis en modi</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li><strong>IOS</strong> (Internetwork Operating System) is het besturingssysteem van Cisco-routers en -switches. Je bedient het via de <strong>CLI</strong>.</li>
+            <li>Toegang tot de CLI:
+              <ul>
+                <li><strong>Console</strong>: fysieke kabel (rollover/USB) – werkt zonder netwerk, voor eerste configuratie.</li>
+                <li><strong>SSH</strong>: versleuteld op afstand (poort 22) – aanbevolen.</li>
+                <li><strong>Telnet</strong>: onversleuteld op afstand (poort 23) – onveilig.</li>
+                <li><strong>AUX</strong>: oude modem-poort.</li>
+              </ul>
+            </li>
+            <li><strong>Modi</strong> (hiërarchisch):
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Modus</th><th>Prompt</th><th>Doel</th></tr></thead>
+                  <tbody>
+                    <tr><td>User EXEC</td><td><code>S1&gt;</code></td><td>Alleen beperkte show-commands</td></tr>
+                    <tr><td>Privileged EXEC</td><td><code>S1#</code></td><td>Alle show-commands, opslaan, reload, debug</td></tr>
+                    <tr><td>Global Config</td><td><code>S1(config)#</code></td><td>Instellingen voor het hele apparaat</td></tr>
+                    <tr><td>Interface Config</td><td><code>S1(config-if)#</code></td><td>Instellingen voor één poort</td></tr>
+                    <tr><td>Line Config</td><td><code>S1(config-line)#</code></td><td>Console/VTY-instellingen</td></tr>
+                    <tr><td>Subinterface</td><td><code>R1(config-subif)#</code></td><td>Instellingen voor een subinterface</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+            <li><strong>Sneltoetsen</strong>: <code>Tab</code> = aanvullen, <code>?</code> = hulp, <code>Ctrl+Z</code> = naar privileged EXEC, <code>Ctrl+Shift+6</code> = ping/traceroute afbreken, pijl omhoog = vorig command.</li>
+            <li><code>do</code> voor een command → EXEC-command uitvoeren vanuit config-modus (bijv. <code>do show run</code>).</li>
+            <li><code>no</code> voor een command → instelling ongedaan maken.</li>
+          </ul>
+        </div>
+        <h3>Commands</h3>
+        <pre><code>enable                          ! User EXEC → Privileged EXEC
+configure terminal              ! → Global Config
+interface g0/1                  ! → Interface Config
+line console 0                  ! → Line Config
+exit                            ! Eén niveau terug
+end                             ! Terug naar Privileged EXEC
+disable                         ! Terug naar User EXEC
+do show ip interface brief      ! Show-command vanuit config-modus</code></pre>
+      </section>
+      <section id="h2">
+        <h2>2. Basisconfiguratie en wachtwoorden</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li><strong>Hostname</strong>: naam van het apparaat, maakt het herkenbaar (en is nodig voor SSH).</li>
+            <li><strong>enable password</strong> vs <strong>enable secret</strong>: <code>secret</code> wordt gehasht (MD5/SHA), <code>password</code> staat in platte tekst. Als beide bestaan geldt <code>secret</code>.</li>
+            <li><strong>service password-encryption</strong>: versleutelt alle platte-tekstwachtwoorden zwak (type 7) zodat ze niet leesbaar zijn in <code>show run</code>.</li>
+            <li><strong>Banner MOTD</strong>: juridische waarschuwing bij inloggen ("alleen bevoegde toegang").</li>
+            <li><strong>Console line</strong>: beveiligt de fysieke toegang. <strong>VTY lines</strong> (0–15): beveiligen toegang op afstand (Telnet/SSH).</li>
+            <li><code>login</code> = vraag het line-wachtwoord. <code>login local</code> = gebruik gebruikersnaam + wachtwoord uit de lokale database.</li>
+            <li><strong>exec-timeout</strong>: sluit inactieve sessies automatisch af.</li>
+          </ul>
+        </div>
+        <h3>Commands</h3>
+        <pre><code>hostname S1
+no ip domain-lookup                         ! Geen DNS-lookup bij typfouten
+banner motd #Alleen bevoegde toegang!#
+clock set 10:30:00 1 Dec 2026               ! (Privileged EXEC)
+
+enable secret class
+service password-encryption
+security passwords min-length 10
+login block-for 120 attempts 3 within 60    ! 120 s blokkeren na 3 foute pogingen binnen 60 s
+
+line console 0
+ password cisco
+ login
+ logging synchronous
+ exec-timeout 5 0
+
+line vty 0 15
+ password cisco
+ login</code></pre>
+      </section>
+      <section id="h3">
+        <h2>3. SSH</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li><strong>SSH (Secure Shell)</strong> geeft versleutelde toegang op afstand tot de CLI via <strong>TCP-poort 22</strong>. Telnet (poort 23) stuurt alles, ook wachtwoorden, in platte tekst.</li>
+            <li>Vereisten:
+              <ol>
+                <li>IOS met crypto-ondersteuning (k9-image).</li>
+                <li>Unieke <strong>hostname</strong> (niet de standaardnaam).</li>
+                <li><strong>Domeinnaam</strong> (<code>ip domain-name</code>).</li>
+                <li><strong>RSA-sleutelpaar</strong> – de naam van de sleutel = hostname + domeinnaam. Minimaal <strong>768 bits</strong> voor SSHv2 (1024/2048 aanbevolen).</li>
+                <li><strong>Lokale gebruiker</strong> (<code>username</code>).</li>
+                <li>VTY-lines met <code>transport input ssh</code> en <code>login local</code>.</li>
+                <li>Een IP-adres (SVI op een switch) + default gateway.</li>
+              </ol>
+            </li>
+            <li>Gebruik altijd <strong>SSH versie 2</strong> (v1 heeft zwakke plekken).</li>
+          </ul>
+        </div>
+        <h3>Commands</h3>
+        <pre><code>hostname S1
+ip domain-name cisco.com
+crypto key generate rsa general-keys modulus 2048
+username admin secret Cisco123
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+
+line vty 0 15
+ transport input ssh
+ login local
+ exec-timeout 6
+
+crypto key zeroize rsa          ! Sleutels verwijderen (schakelt SSH uit)
+
+show ip ssh
+show ssh
+show crypto key mypubkey rsa
+ssh -l admin 192.168.1.2        ! Verbinden vanaf een router/switch</code></pre>
+      </section>
+      <section id="h4">
+        <h2>4. IP-adressering IPv4 en subnetting</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li><strong>IPv4</strong> = 32 bits, 4 octetten (bijv. 192.168.10.1). Bestaat uit een <strong>netwerkdeel</strong> en een <strong>hostdeel</strong>; het subnetmasker bepaalt waar de grens ligt.</li>
+            <li><strong>Prefix</strong>: /24 = 255.255.255.0 (24 bits op 1).</li>
+            <li>Speciale adressen per subnet:
+              <ul>
+                <li><strong>Netwerkadres</strong>: alle hostbits 0 (kan niet aan een host gegeven worden).</li>
+                <li><strong>Broadcastadres</strong>: alle hostbits 1.</li>
+                <li><strong>Bruikbare hosts</strong> = 2^h − 2 (h = aantal hostbits).</li>
+              </ul>
+            </li>
+            <li><strong>Privé-adressen (RFC 1918)</strong>: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 – niet routeerbaar op internet, daarom is NAT nodig.</li>
+            <li><strong>Overige</strong>: 127.0.0.0/8 loopback, 169.254.0.0/16 APIPA (link-local, als er geen DHCP is).</li>
+            <li><strong>Klassen (historisch)</strong>: A 1–126 (/8), B 128–191 (/16), C 192–223 (/24), D 224–239 multicast, E 240–255 experimenteel.</li>
+            <li><strong>Unicast</strong> = één ontvanger, <strong>Broadcast</strong> = iedereen in het subnet, <strong>Multicast</strong> = een groep.</li>
+            <li><strong>VLSM</strong>: verschillende maskers binnen één netwerk → efficiënter. Begin altijd bij het grootste subnet.</li>
+          </ul>
+        </div>
+        <h3>Subnettabel</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Prefix</th><th>Masker</th><th>Hosts</th><th>Blokgrootte</th></tr></thead>
+            <tbody>
+              <tr><td>/24</td><td>255.255.255.0</td><td>254</td><td>256</td></tr>
+              <tr><td>/25</td><td>255.255.255.128</td><td>126</td><td>128</td></tr>
+              <tr><td>/26</td><td>255.255.255.192</td><td>62</td><td>64</td></tr>
+              <tr><td>/27</td><td>255.255.255.224</td><td>30</td><td>32</td></tr>
+              <tr><td>/28</td><td>255.255.255.240</td><td>14</td><td>16</td></tr>
+              <tr><td>/29</td><td>255.255.255.248</td><td>6</td><td>8</td></tr>
+              <tr><td>/30</td><td>255.255.255.252</td><td>2</td><td>4 (point-to-point links)</td></tr>
+              <tr><td>/31</td><td>255.255.255.254</td><td>2 (alleen P2P)</td><td>2</td></tr>
+              <tr><td>/32</td><td>255.255.255.255</td><td>1 host</td><td>–</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Wildcard-masker</strong> (voor ACL/OSPF) = 255.255.255.255 − subnetmasker. Voorbeeld: /26 → 0.0.0.63.</p>
+      </section>
+      <section id="h5">
+        <h2>5. Switch-SVI en router-interfaces</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li>Een <strong>Layer 2-switch</strong> heeft geen IP-adres op zijn fysieke poorten. Om hem te beheren (SSH/ping) maak je een <strong>SVI (Switch Virtual Interface)</strong>: een virtuele interface voor een VLAN (<code>interface vlan 99</code>).</li>
+            <li>De switch heeft een <strong>default gateway</strong> nodig om bereikbaar te zijn vanuit andere netwerken.</li>
+            <li><strong>Routerinterfaces</strong> staan standaard <strong>uit</strong> (administratively down) → <code>no shutdown</code> is nodig. Elke routerinterface hoort in een <strong>ander subnet</strong>.</li>
+            <li>Een SVI komt pas op <strong>up/up</strong> als het VLAN bestaat en er minstens één actieve poort in dat VLAN (of een trunk) zit.</li>
+            <li><strong>Loopback-interface</strong>: virtueel, altijd up – handig als router-ID of voor testen.</li>
+          </ul>
+        </div>
+        <h3>Commands</h3>
+        <pre><code>! Switch
+interface vlan 99
+ ip address 192.168.99.2 255.255.255.0
+ no shutdown
+exit
+ip default-gateway 192.168.99.1
+
+! Router
+interface g0/0/0
+ description Link naar LAN
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+
+interface loopback 0
+ ip address 1.1.1.1 255.255.255.255
+
+interface s0/1/0                         ! Seriële link
+ ip address 10.1.1.1 255.255.255.252
+ clock rate 128000                       ! Alleen aan de DCE-kant
+ no shutdown</code></pre>
+      </section>
+      <section id="h6">
+        <h2>6. Switching-theorie en poortconfiguratie</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li>Een switch werkt op <strong>Layer 2</strong> en stuurt frames door op basis van <strong>MAC-adressen</strong>.</li>
+            <li><strong>MAC-adrestabel (CAM)</strong>: de switch leert het <strong>bron-MAC</strong> van binnenkomende frames en koppelt dat aan de poort. Voor het <strong>bestemmings-MAC</strong> geldt:
+              <ul>
+                <li>bekend → frame alleen naar die poort (forward),</li>
+                <li>onbekend / broadcast / multicast → <strong>flooden</strong> naar alle poorten behalve de inkomende.</li>
+              </ul>
+            </li>
+            <li><strong>Forwarding-methoden</strong>:
+              <ul>
+                <li><strong>Store-and-forward</strong>: hele frame ontvangen + CRC-controle (Cisco-standaard) → foutvrij.</li>
+                <li><strong>Cut-through</strong>: doorsturen na het bestemmings-MAC → sneller, geen foutcontrole. Variant <strong>fragment-free</strong>: wacht op de eerste 64 bytes.</li>
+              </ul>
+            </li>
+            <li><strong>Collision domain</strong>: elke switchpoort is een eigen collision domain. <strong>Broadcast domain</strong>: een heel VLAN (alleen een router of L3-apparaat scheidt broadcast domains).</li>
+            <li><strong>Duplex</strong>: full = tegelijk zenden en ontvangen; half = om de beurt (CSMA/CD). Een <strong>duplex mismatch</strong> veroorzaakt fouten en late collisions.</li>
+            <li><strong>Auto-MDIX</strong>: past zich automatisch aan straight-through of crossover aan.</li>
+            <li><strong>Best practice</strong>: zet ongebruikte poorten uit en stop ze in een ongebruikt VLAN.</li>
+            <li><strong>Interfacefouten</strong> (in <code>show interfaces</code>): <em>input errors, CRC</em> (kabel/storing), <em>runts</em> (&lt; 64 bytes), <em>giants</em> (&gt; 1518 bytes), <em>collisions/late collisions</em> (duplex mismatch).</li>
+          </ul>
+        </div>
+        <h3>Commands</h3>
+        <pre><code>interface f0/1
+ description Naar PC1
+ speed 100
+ duplex full
+ mdix auto
+ no shutdown
+
+interface range f0/1 - 24
+interface range f0/1 - 10 , g0/1 - 2
+ shutdown
+
+show mac address-table
+show mac address-table dynamic
+clear mac address-table dynamic
+show interfaces f0/1
+show interfaces status</code></pre>
+      </section>
+      <section id="h7">
+        <h2>7. VLANs</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li>Een <strong>VLAN</strong> verdeelt één fysieke switch in meerdere <strong>logische netwerken (broadcast domains)</strong>. Elk VLAN = een eigen subnet.</li>
+            <li><strong>Voordelen</strong>: kleinere broadcast domains, betere beveiliging, makkelijker beheer, kostenbesparing, groepering per afdeling.</li>
+            <li><strong>VLAN-bereiken</strong>:
+              <ul>
+                <li><strong>Normaal</strong>: 1–1005 (1002–1005 gereserveerd voor Token Ring/FDDI). Opgeslagen in <strong>vlan.dat</strong> (flash).</li>
+                <li><strong>Uitgebreid</strong>: 1006–4094 (opgeslagen in de running-config).</li>
+              </ul>
+            </li>
+            <li><strong>VLAN-types</strong>:
+              <ul>
+                <li><strong>Default VLAN</strong>: VLAN 1 – alle poorten zitten er standaard in, kan niet verwijderd worden.</li>
+                <li><strong>Data-VLAN</strong>: gebruikersverkeer.</li>
+                <li><strong>Native VLAN</strong>: draagt <strong>untagged</strong> verkeer over een trunk (standaard VLAN 1 – beter wijzigen).</li>
+                <li><strong>Management-VLAN</strong>: voor beheer (SVI, SSH).</li>
+                <li><strong>Voice-VLAN</strong>: aparte VLAN voor VoIP met QoS-voorrang.</li>
+              </ul>
+            </li>
+            <li>Een <strong>access-poort</strong> hoort bij <strong>één</strong> data-VLAN (eventueel + voice-VLAN).</li>
+            <li>Verwijder je een VLAN, dan worden de poorten erin <strong>inactief</strong> totdat je ze aan een ander VLAN toewijst.</li>
+          </ul>
+        </div>
+        <h3>Commands</h3>
+        <pre><code>vlan 10
+ name Sales
+vlan 20
+ name IT
+vlan 99
+ name Management
+exit
+
+interface f0/5
+ switchport mode access
+ switchport access vlan 10
+
+interface f0/6
+ switchport mode access
+ switchport access vlan 20
+ mls qos trust cos
+ switchport voice vlan 150
+
+interface f0/5
+ no switchport access vlan              ! Terug naar VLAN 1
+
+no vlan 10
+delete flash:vlan.dat                   ! Alle VLANs wissen, daarna reload
+
+show vlan brief
+show vlan id 10
+show vlan name Sales
+show interfaces f0/5 switchport</code></pre>
+      </section>
+      <section id="h8">
+        <h2>8. Trunks en DTP</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li>Een <strong>trunk</strong> is een point-to-point link (switch–switch of switch–router) die <strong>meerdere VLANs</strong> draagt.</li>
+            <li><strong>IEEE 802.1Q</strong> is de trunk-standaard: hij voegt een <strong>4-byte tag</strong> met het VLAN-ID (12 bits) toe aan het Ethernet-frame. Het verkeer van het <strong>native VLAN</strong> gaat <strong>untagged</strong>.</li>
+            <li>Het <strong>native VLAN</strong> moet aan beide kanten <strong>gelijk</strong> zijn; anders krijg je een <em>native VLAN mismatch</em> (CDP-melding).</li>
+            <li><strong>DTP (Dynamic Trunking Protocol)</strong>: een Cisco-protocol dat automatisch trunks onderhandelt.
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th></th><th>dynamic auto</th><th>dynamic desirable</th><th>trunk</th><th>access</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>dynamic auto</strong></td><td>Access</td><td>Trunk</td><td>Trunk</td><td>Access</td></tr>
+                    <tr><td><strong>dynamic desirable</strong></td><td>Trunk</td><td>Trunk</td><td>Trunk</td><td>Access</td></tr>
+                    <tr><td><strong>trunk</strong></td><td>Trunk</td><td>Trunk</td><td>Trunk</td><td><em>Geen verbinding</em></td></tr>
+                    <tr><td><strong>access</strong></td><td>Access</td><td>Access</td><td><em>Geen verbinding</em></td><td>Access</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+            <li>Best practice: stel trunks handmatig in en zet DTP uit met <code>switchport nonegotiate</code> (voorkomt switch-spoofing).</li>
+          </ul>
+        </div>
+        <h3>Commands</h3>
+        <pre><code>interface g0/1
+ switchport trunk encapsulation dot1q     ! Alleen op L3-switches / oudere modellen
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,99
+ switchport trunk allowed vlan add 30
+ switchport trunk allowed vlan remove 30
+ switchport nonegotiate
+
+no switchport trunk allowed vlan          ! Weer alle VLANs toestaan
+no switchport trunk native vlan           ! Native terug naar VLAN 1
+
+show interfaces trunk
+show interfaces g0/1 switchport
+show dtp interface g0/1</code></pre>
+      </section>
+      <section id="h9">
+        <h2>9. Inter-VLAN routing</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li>Apparaten in verschillende VLANs kunnen niet zomaar met elkaar praten: er is een <strong>Layer 3-apparaat</strong> nodig.</li>
+            <li><strong>Drie methoden</strong>:
+              <ol>
+                <li><strong>Legacy</strong>: één fysieke routerinterface per VLAN → schaalt slecht.</li>
+                <li><strong>Router-on-a-Stick</strong>: één fysieke routerinterface als trunk, met een <strong>subinterface per VLAN</strong> (bijv. <code>G0/0/1.10</code>). Elke subinterface krijgt <code>encapsulation dot1Q &lt;vlan&gt;</code> en is de <strong>default gateway</strong> van dat VLAN. Nadeel: alle verkeer over één link (bottleneck), max. ±50 VLANs.</li>
+                <li><strong>Layer 3-switch met SVI's</strong>: snelste en meest schaalbare methode (routing in hardware). Vereist <code>ip routing</code>.</li>
+              </ol>
+            </li>
+            <li>Bij Router-on-a-Stick moet de <strong>switchpoort richting de router een trunk</strong> zijn, en moet je de <strong>fysieke interface</strong> aanzetten met <code>no shutdown</code>.</li>
+            <li><strong>Routed port</strong> op een L3-switch: <code>no switchport</code> maakt er een routerpoort van (bijv. naar een router/ISP).</li>
+            <li><strong>Troubleshooting</strong>: VLAN bestaat niet, poort in het verkeerde VLAN, trunk niet actief, verkeerde encapsulation-VLAN, verkeerd IP/gateway, <code>ip routing</code> vergeten.</li>
+          </ul>
+        </div>
+        <h3>Commands – Router-on-a-Stick</h3>
+        <pre><code>interface g0/0/1.10
+ description VLAN 10 - Sales
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+
+interface g0/0/1.20
+ description VLAN 20 - IT
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+
+interface g0/0/1.99
+ encapsulation dot1Q 99 native
+ ip address 192.168.99.1 255.255.255.0
+
+interface g0/0/1
+ no shutdown
+
+! Switch richting router:
+interface g0/1
+ switchport mode trunk
+
+show ip interface brief
+show interfaces g0/0/1.10
+show ip route</code></pre>
+        <h3>Commands – Layer 3-switch</h3>
+        <pre><code>ip routing
+
+interface vlan 10
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+interface vlan 20
+ ip address 192.168.20.1 255.255.255.0
+ no shutdown
+
+interface g1/0/1
+ no switchport
+ ip address 10.10.10.2 255.255.255.252
+
+router ospf 10                     ! Optioneel: routing naar de rest van het netwerk
+ network 192.168.10.0 0.0.0.255 area 0
+ network 10.10.10.0 0.0.0.3 area 0</code></pre>
+      </section>
+      <section id="h10">
+        <h2>10. IPv6</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li><strong>IPv6</strong> = <strong>128 bits</strong>, geschreven als 8 hextets in hexadecimaal (bijv. <code>2001:0db8:acad:0001:0000:0000:0000:0001</code>). Ontwikkeld omdat IPv4-adressen op zijn.</li>
+            <li><strong>Inkorten</strong>:
+              <ol>
+                <li>Voorloopnullen per hextet weglaten: <code>0db8</code> → <code>db8</code>.</li>
+                <li><strong>Eén</strong> aaneengesloten reeks hextets met alleen nullen vervangen door <code>::</code> (maar één keer per adres).</li>
+              </ol>
+              <p>→ <code>2001:db8:acad:1::1</code></p>
+            </li>
+            <li>Standaard prefix voor LANs: <strong>/64</strong> (64 bits netwerk + 64 bits Interface ID).</li>
+            <li><strong>Adrestypes</strong> (IPv6 heeft <strong>geen broadcast</strong>):
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Type</th><th>Prefix</th><th>Uitleg</th></tr></thead>
+                  <tbody>
+                    <tr><td>Global Unicast (GUA)</td><td>2000::/3</td><td>Uniek op internet (zoals een publiek IPv4-adres)</td></tr>
+                    <tr><td>Link-Local (LLA)</td><td>FE80::/10</td><td>Alleen op de lokale link, <strong>verplicht</strong> op elke IPv6-interface, gebruikt als next-hop/gateway</td></tr>
+                    <tr><td>Unique Local</td><td>FC00::/7</td><td>Privé (zoals RFC 1918)</td></tr>
+                    <tr><td>Loopback</td><td>::1/128</td><td>Zichzelf</td></tr>
+                    <tr><td>Unspecified</td><td>::/128</td><td>Nog geen adres</td></tr>
+                    <tr><td>Multicast</td><td>FF00::/8</td><td>FF02::1 = alle nodes, FF02::2 = alle routers, FF02::5 = OSPFv3</td></tr>
+                    <tr><td>Solicited-node multicast</td><td>FF02::1:FFxx:xxxx</td><td>Gebruikt door NDP (vervangt ARP)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+            <li><strong>GUA-structuur</strong>: Global Routing Prefix (/48 van de ISP) + Subnet ID (16 bits) + Interface ID (64 bits).</li>
+            <li><strong>EUI-64</strong>: Interface ID gemaakt van het MAC-adres → MAC in het midden splitsen, <code>FFFE</code> invoegen en de <strong>7e bit flippen</strong>.</li>
+            <li><strong>NDP (Neighbor Discovery, ICMPv6)</strong> vervangt ARP:
+              <ul>
+                <li><strong>RS</strong> (Router Solicitation) – host vraagt naar een router.</li>
+                <li><strong>RA</strong> (Router Advertisement) – router stuurt prefix + gateway-info.</li>
+                <li><strong>NS / NA</strong> (Neighbor Solicitation/Advertisement) – adresresolutie en DAD.</li>
+                <li><strong>DAD</strong> (Duplicate Address Detection) – controle of het adres al bestaat.</li>
+              </ul>
+            </li>
+            <li><strong>Transitie-methoden</strong>: Dual stack (IPv4 + IPv6 tegelijk), Tunneling, Translation (NAT64).</li>
+          </ul>
+        </div>
+        <h3>Commands</h3>
+        <pre><code>ipv6 unicast-routing                       ! Nodig om te routeren en RA's te sturen
+
+interface g0/0/0
+ ipv6 address 2001:db8:acad:1::1/64
+ ipv6 address fe80::1 link-local
+ no shutdown
+
+interface g0/0/1
+ ipv6 address 2001:db8:acad:2::/64 eui-64
+ ipv6 enable                               ! Alleen automatische link-local
+
+! Switch
+sdm prefer dual-ipv4-and-ipv6 default      ! Sommige 2960's, daarna reload
+interface vlan 99
+ ipv6 address 2001:db8:acad:99::2/64
+ ipv6 address fe80::2 link-local
+
+! Statische routes
+ipv6 route 2001:db8:acad:3::/64 2001:db8:acad:12::2            ! Recursief (next-hop)
+ipv6 route 2001:db8:acad:3::/64 s0/1/0                         ! Directly connected
+ipv6 route 2001:db8:acad:3::/64 g0/0/0 fe80::2                 ! Fully specified (verplicht met LLA)
+ipv6 route ::/0 2001:db8:acad:12::2                            ! Default route
+
+show ipv6 interface brief
+show ipv6 interface g0/0/0
+show ipv6 route
+show ipv6 neighbors
+ping 2001:db8:acad:1::1
+traceroute 2001:db8:acad:3::1</code></pre>
+      </section>
+      <section id="h11">
+        <h2>11. SLAAC en DHCPv6</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li>Een IPv6-host kan op drie manieren een GUA krijgen; de <strong>RA-berichten</strong> van de router bepalen welke, via de <strong>M-flag</strong> en de <strong>O-flag</strong>:
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Methode</th><th>Flags</th><th>Adres van</th><th>DNS e.d. van</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>SLAAC</strong></td><td>M=0, O=0</td><td>Zelf (prefix uit RA + EUI-64/random)</td><td>RA (RDNSS)</td></tr>
+                    <tr><td><strong>SLAAC + Stateless DHCPv6</strong></td><td>M=0, O=1</td><td>Zelf (SLAAC)</td><td>DHCPv6-server</td></tr>
+                    <tr><td><strong>Stateful DHCPv6</strong></td><td>M=1 (A-flag uit)</td><td>DHCPv6-server</td><td>DHCPv6-server</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+            <li><strong>Stateless</strong>: de server houdt niet bij wie welk adres heeft. <strong>Stateful</strong>: de server houdt bindings bij (zoals DHCPv4).</li>
+            <li>De <strong>default gateway</strong> komt <strong>altijd</strong> uit de RA (het link-local adres van de router), nooit uit DHCPv6.</li>
+            <li>DHCPv6-berichten: <strong>SOLICIT → ADVERTISE → REQUEST → REPLY</strong> (stateless: INFORMATION-REQUEST → REPLY).</li>
+            <li>DHCPv6 gebruikt UDP-poorten <strong>546 (client)</strong> en <strong>547 (server)</strong>.</li>
+          </ul>
+        </div>
+        <h3>Commands</h3>
+        <pre><code>! Stateless DHCPv6
+ipv6 dhcp pool STATELESS
+ dns-server 2001:db8:acad:1::254
+ domain-name cisco.com
+interface g0/0/1
+ ipv6 nd other-config-flag
+ ipv6 dhcp server STATELESS
+
+! Stateful DHCPv6
+ipv6 dhcp pool STATEFUL
+ address prefix 2001:db8:acad:1::/64
+ dns-server 2001:db8:acad:1::254
+ domain-name cisco.com
+interface g0/0/1
+ ipv6 nd managed-config-flag
+ ipv6 nd prefix default no-autoconfig
+ ipv6 dhcp server STATEFUL
+
+! Router als client
+interface g0/0/1
+ ipv6 enable
+ ipv6 address autoconfig            ! SLAAC
+ ipv6 address dhcp                  ! Stateful DHCPv6
+
+! Relay agent
+interface g0/0/1
+ ipv6 dhcp relay destination 2001:db8:acad:2::2 g0/0/0
+
+show ipv6 dhcp pool
+show ipv6 dhcp binding
+show ipv6 dhcp interface</code></pre>
+      </section>
+      <section id="h12">
+        <h2>12. DHCPv4</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li><strong>DHCP</strong> deelt automatisch IP-adres, masker, default gateway, DNS-server en lease-tijd uit. UDP-poorten <strong>67 (server)</strong> en <strong>68 (client)</strong>.</li>
+            <li><strong>DORA-proces</strong>:
+              <ol>
+                <li><strong>Discover</strong> (client → broadcast)</li>
+                <li><strong>Offer</strong> (server → client)</li>
+                <li><strong>Request</strong> (client → broadcast)</li>
+                <li><strong>Acknowledge</strong> (server → client)</li>
+              </ol>
+            </li>
+            <li>Lease verlengen: Request → ACK (unicast).</li>
+            <li><strong>Excluded addresses</strong>: adressen die DHCP niet uitdeelt (gateways, servers, printers). Configureer deze <strong>vóór</strong> de pool.</li>
+            <li><strong>DHCP-relay</strong> (<code>ip helper-address</code>): routers sturen geen broadcasts door. De relay zet de Discover om naar een <strong>unicast</strong> naar de DHCP-server in een ander netwerk. Configureer hem op de interface <strong>richting de clients</strong>.</li>
+            <li>Een router kan ook <strong>DHCP-client</strong> zijn (bijv. naar de ISP).</li>
+          </ul>
+        </div>
+        <h3>Commands</h3>
+        <pre><code>ip dhcp excluded-address 192.168.10.1 192.168.10.10
+ip dhcp pool VLAN10
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ dns-server 8.8.8.8
+ domain-name cisco.com
+ lease 7
+
+interface g0/0/1
+ ip helper-address 10.1.1.2
+
+interface g0/0/0
+ ip address dhcp
+ no shutdown
+
+no service dhcp
+show ip dhcp binding
+show ip dhcp pool
+show ip dhcp conflict
+show ip dhcp server statistics
+debug ip dhcp server events</code></pre>
+      </section>
+      <section id="h13">
+        <h2>13. Routing-theorie en statische routes</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li>Een <strong>router</strong> werkt op <strong>Layer 3</strong> en stuurt pakketten door op basis van het <strong>bestemmings-IP</strong> en de <strong>routingtabel</strong>.</li>
+            <li><strong>Longest match</strong>: de router kiest de route met de <strong>langste prefix</strong> (meest specifieke) die overeenkomt.</li>
+            <li><strong>Bronnen in de routingtabel</strong>:
+              <ul>
+                <li><strong>C</strong> – Directly connected, <strong>L</strong> – Local (het eigen interface-adres /32),</li>
+                <li><strong>S</strong> – Static, <strong>O</strong> – OSPF, <strong>D</strong> – EIGRP, <strong>R</strong> – RIP, <strong>S*</strong> – default route.</li>
+              </ul>
+            </li>
+            <li><strong>Administrative Distance (AD)</strong>: de betrouwbaarheid van een bron (lager = beter). Wordt gebruikt als dezelfde route via meerdere protocollen bekend is.</li>
+            <li><strong>Metric</strong>: kosten binnen één protocol (OSPF = cost, RIP = hop count).</li>
+            <li><strong>Statische routes</strong>: handmatig, geen overhead, veilig, maar niet automatisch aangepast bij uitval. Goed voor kleine netwerken en stub-netwerken.
+              <ul>
+                <li><strong>Next-hop route</strong>: via het IP van de volgende router.</li>
+                <li><strong>Directly connected</strong>: via de uitgaande interface (alleen goed op point-to-point).</li>
+                <li><strong>Fully specified</strong>: interface + next-hop (verplicht bij IPv6 link-local).</li>
+                <li><strong>Default route</strong> (0.0.0.0/0): "gateway of last resort" voor alle onbekende bestemmingen.</li>
+                <li><strong>Floating static</strong>: backup-route met een <strong>hogere AD</strong> dan de primaire route; wordt pas actief als de primaire route verdwijnt.</li>
+                <li><strong>Host route</strong>: /32 naar één host.</li>
+              </ul>
+            </li>
+            <li><strong>Dynamische routing</strong>: routers wisselen automatisch routes uit (OSPF, EIGRP, RIP). Ze passen zich aan bij veranderingen, maar kosten CPU/bandbreedte.</li>
+            <li><strong>Packet forwarding</strong>: router ontvangt frame → haalt het pakket eruit → zoekt in de routingtabel → verlaagt de <strong>TTL</strong> → maakt een nieuw Layer 2-frame (nieuw bron- en bestemmings-MAC) → stuurt het door.</li>
+          </ul>
+        </div>
+        <h3>Commands</h3>
+        <pre><code>ip route 192.168.2.0 255.255.255.0 10.1.1.2
+ip route 192.168.2.0 255.255.255.0 s0/1/0
+ip route 192.168.2.0 255.255.255.0 g0/0/0 10.1.1.2
+ip route 0.0.0.0 0.0.0.0 10.1.1.2
+ip route 0.0.0.0 0.0.0.0 10.2.2.2 5            ! Floating static (AD 5)
+ip route 10.1.1.10 255.255.255.255 10.2.2.2
+no ip route 192.168.2.0 255.255.255.0 10.1.1.2
+
+show ip route
+show ip route static
+show ip route 192.168.2.0
+show ip route | include S</code></pre>
+      </section>
+      <section id="h14">
+        <h2>14. OSPFv2 (single-area)</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li><strong>OSPF</strong> = <strong>link-state</strong> routingprotocol (open standaard). Elke router bouwt een volledige kaart van het netwerk (<strong>LSDB</strong>) en berekent de beste route met het <strong>SPF-algoritme (Dijkstra)</strong>.</li>
+            <li><strong>AD = 110</strong>. <strong>Metric = cost</strong> = reference bandwidth (standaard 100 Mbps) / interfacebandbreedte. Gevolg: FastEthernet, GigE en 10GigE hebben allemaal cost 1 → verhoog de reference bandwidth.</li>
+            <li><strong>Areas</strong>: <strong>area 0</strong> = backbone. Single-area OSPF = alles in area 0.</li>
+            <li><strong>Router-ID</strong> (32 bits, unieke ID). Volgorde van keuze:
+              <ol>
+                <li>Handmatig met <code>router-id</code>.</li>
+                <li>Hoogste loopback-IP.</li>
+                <li>Hoogste actieve fysieke IP.</li>
+              </ol>
+            </li>
+            <li><strong>Pakkettypes</strong>: 1 <strong>Hello</strong> (buren zoeken), 2 <strong>DBD</strong> (samenvatting LSDB), 3 <strong>LSR</strong> (request), 4 <strong>LSU</strong> (update), 5 <strong>LSAck</strong>.</li>
+            <li><strong>Hello/Dead-timers</strong>: standaard 10 s / 40 s op Ethernet. Moeten <strong>gelijk</strong> zijn tussen buren, net als area, subnet, masker, netwerktype en authenticatie.</li>
+            <li><strong>Toestanden</strong>: Down → Init → Two-Way → ExStart → Exchange → Loading → <strong>Full</strong>.</li>
+            <li><strong>DR/BDR</strong>: op multiaccess-netwerken (Ethernet) wordt een <strong>Designated Router</strong> gekozen om het aantal adjacencies te beperken. Verkiezing: hoogste <strong>priority</strong> (standaard 1, 0 = nooit DR), daarna hoogste router-ID. Er is <strong>geen preemption</strong>. Andere routers zijn <strong>DROTHER</strong> (blijven in two-way met elkaar).</li>
+            <li><strong>Passive interface</strong>: stuurt geen hello's (bijv. naar een LAN zonder routers), maar het netwerk wordt wel geadverteerd.</li>
+            <li><strong>Wildcard masker</strong> in het <code>network</code>-command: bijv. <code>0.0.0.255</code> voor /24, of <code>0.0.0.0</code> voor exact het interface-IP.</li>
+          </ul>
+        </div>
+        <h3>Commands</h3>
+        <pre><code>router ospf 10                              ! Process-ID is lokaal (hoeft niet gelijk te zijn)
+ router-id 1.1.1.1
+ network 192.168.10.0 0.0.0.255 area 0
+ network 10.1.1.0 0.0.0.3 area 0
+ network 10.1.1.1 0.0.0.0 area 0            ! Exact deze interface
+ passive-interface g0/0/1
+ passive-interface default                  ! Alles passief…
+ no passive-interface g0/0/0                ! …behalve deze
+ default-information originate
+ auto-cost reference-bandwidth 1000         ! Op alle routers hetzelfde
+
+clear ip ospf process                       ! Nieuwe router-ID activeren
+
+interface g0/0/0
+ ip ospf 10 area 0
+ ip ospf cost 15
+ bandwidth 1000000                          ! In kbps, beïnvloedt de cost
+ ip ospf priority 255
+ ip ospf hello-interval 5
+ ip ospf dead-interval 20
+ ip ospf network point-to-point             ! Geen DR/BDR-verkiezing
+
+show ip ospf neighbor
+show ip ospf interface brief
+show ip ospf interface g0/0/0
+show ip ospf
+show ip protocols
+show ip route ospf
+show ip ospf database</code></pre>
+      </section>
+      <section id="h15">
+        <h2>15. Spanning Tree (STP)</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li><strong>Redundantie</strong> (meerdere links tussen switches) is goed voor beschikbaarheid, maar veroorzaakt op Layer 2 <strong>loops</strong>: <strong>broadcast storms</strong>, instabiele MAC-tabellen en dubbele frames (Ethernet heeft geen TTL).</li>
+            <li><strong>STP (IEEE 802.1D)</strong> voorkomt loops door redundante poorten te <strong>blokkeren</strong>. Valt een link uit, dan opent STP de geblokkeerde poort.</li>
+            <li><strong>BPDU's</strong>: berichten die switches uitwisselen (elke 2 s).</li>
+            <li><strong>Bridge ID (BID)</strong> = <strong>priority</strong> (standaard 32768, in stappen van 4096) + <strong>extended system ID</strong> (VLAN-nummer) + <strong>MAC-adres</strong>. De <strong>laagste BID</strong> wordt <strong>root bridge</strong>.</li>
+            <li><strong>Stappen</strong>:
+              <ol>
+                <li>Root bridge kiezen (laagste BID).</li>
+                <li><strong>Root port</strong> per niet-root switch: de poort met de laagste kosten naar de root.</li>
+                <li><strong>Designated port</strong> per segment: de poort met de laagste kosten naar de root (alle poorten van de root zijn designated).</li>
+                <li>Overige poorten → <strong>alternate / blocked</strong>.</li>
+              </ol>
+              <ul>
+                <li>Gelijkspel: laagste afzender-BID → laagste afzender-poortprioriteit → laagste poort-ID.</li>
+              </ul>
+            </li>
+            <li><strong>Path cost</strong> (kort): 10 Mbps = 100, 100 Mbps = 19, 1 Gbps = 4, 10 Gbps = 2.</li>
+            <li><strong>Poortstatussen 802.1D</strong>: Blocking (20 s max age) → Listening (15 s) → Learning (15 s) → Forwarding (+ Disabled). Convergentie duurt tot 50 s.</li>
+            <li><strong>Varianten</strong>:
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Protocol</th><th>Standaard</th><th>Eigenschap</th></tr></thead>
+                  <tbody>
+                    <tr><td>STP</td><td>802.1D</td><td>Eén instantie voor alle VLANs, traag</td></tr>
+                    <tr><td>PVST+</td><td>Cisco</td><td>Eén STP-instantie per VLAN</td></tr>
+                    <tr><td>RSTP</td><td>802.1w</td><td>Snel (statussen: Discarding, Learning, Forwarding)</td></tr>
+                    <tr><td>Rapid PVST+</td><td>Cisco</td><td>RSTP per VLAN (Cisco-aanbeveling)</td></tr>
+                    <tr><td>MSTP</td><td>802.1s</td><td>Meerdere VLANs per instantie</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+            <li><strong>PortFast</strong>: een access-poort gaat <strong>meteen</strong> naar forwarding (geen 30 s wachten). Alleen voor eindapparaten!</li>
+            <li><strong>BPDU Guard</strong>: zet een PortFast-poort in <strong>err-disabled</strong> als er een BPDU binnenkomt (iemand sluit een switch aan).</li>
+            <li><strong>RSTP-poortrollen</strong>: Root, Designated, Alternate (backup naar de root), Backup (redundant naar hetzelfde segment).</li>
+          </ul>
+        </div>
+        <h3>Commands</h3>
+        <pre><code>spanning-tree mode rapid-pvst
+spanning-tree vlan 10 root primary          ! Priority 24576 (of lager dan de huidige root)
+spanning-tree vlan 20 root secondary        ! Priority 28672
+spanning-tree vlan 10 priority 4096
+
+interface f0/5
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ spanning-tree cost 10
+ spanning-tree vlan 10 port-priority 64
+
+spanning-tree portfast default
+spanning-tree portfast bpduguard default
+
+show spanning-tree
+show spanning-tree vlan 10
+show spanning-tree summary
+show spanning-tree interface f0/5 detail</code></pre>
+      </section>
+      <section id="h16">
+        <h2>16. EtherChannel</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li><strong>EtherChannel</strong> bundelt meerdere fysieke links (2–8) tot één <strong>logische link (port-channel)</strong>.</li>
+            <li><strong>Voordelen</strong>: meer bandbreedte, <strong>load balancing</strong>, redundantie, en STP ziet het als <strong>één</strong> link (dus geen geblokkeerde poorten).</li>
+            <li><strong>Voorwaarden</strong>: alle poorten moeten dezelfde <strong>speed, duplex, VLAN/trunk-instellingen</strong> en <strong>allowed VLANs</strong> hebben.</li>
+            <li><strong>Protocollen</strong>:
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>PAgP (Cisco)</th><th>LACP (IEEE 802.3ad)</th><th>Resultaat</th></tr></thead>
+                  <tbody>
+                    <tr><td>desirable + desirable/auto</td><td>active + active/passive</td><td>Channel</td></tr>
+                    <tr><td>auto + auto</td><td>passive + passive</td><td><strong>Geen</strong> channel</td></tr>
+                    <tr><td>on + on</td><td>on + on</td><td>Statisch channel (geen onderhandeling)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+            <li>LACP ondersteunt tot 16 links (8 actief + 8 standby).</li>
+            <li>Instellingen doe je op de <strong>port-channel-interface</strong>; die worden overgenomen door de fysieke poorten.</li>
+          </ul>
+        </div>
+        <h3>Commands</h3>
+        <pre><code>interface range f0/1 - 2
+ shutdown
+ channel-group 1 mode active                ! LACP
+ ! channel-group 1 mode desirable           ! PAgP
+ ! channel-group 1 mode on                  ! Statisch
+ no shutdown
+exit
+interface port-channel 1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,99
+
+port-channel load-balance src-dst-ip
+
+show etherchannel summary                   ! Flags: SU = L2 in gebruik, P = gebundeld
+show etherchannel port-channel
+show interfaces port-channel 1
+show interfaces f0/1 etherchannel</code></pre>
+      </section>
+      <section id="h17">
+        <h2>17. FHRP / HSRP</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li>Een host heeft maar <strong>één default gateway</strong>. Valt die router uit, dan verliest de host zijn verbinding met andere netwerken.</li>
+            <li>Een <strong>FHRP (First Hop Redundancy Protocol)</strong> laat meerdere routers samenwerken als één <strong>virtuele router</strong> met een <strong>virtueel IP-</strong> en <strong>MAC-adres</strong>. Hosts gebruiken het virtuele IP als gateway.</li>
+            <li><strong>Protocollen</strong>: <strong>HSRP</strong> (Cisco), <strong>VRRP</strong> (open standaard), <strong>GLBP</strong> (Cisco, met load balancing).</li>
+            <li><strong>HSRP</strong>:
+              <ul>
+                <li><strong>Active router</strong> stuurt het verkeer door, <strong>Standby router</strong> neemt over bij uitval.</li>
+                <li>Verkiezing: hoogste <strong>priority</strong> (standaard <strong>100</strong>, 0–255), daarna hoogste IP.</li>
+                <li><strong>Preempt</strong>: een router met een hogere prioriteit neemt de active-rol terug als hij weer online komt (staat standaard uit).</li>
+                <li>Statussen: Initial → Learn → Listen → Speak → Standby → Active.</li>
+                <li>Hello 3 s, hold 10 s. Versie 2 ondersteunt IPv6 en meer groepen.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <h3>Commands</h3>
+        <pre><code>interface g0/0/1
+ ip address 192.168.1.2 255.255.255.0
+ standby version 2
+ standby 1 ip 192.168.1.1
+ standby 1 priority 150
+ standby 1 preempt
+
+show standby
+show standby brief</code></pre>
+      </section>
+      <section id="h18">
+        <h2>18. Port Security en LAN-aanvallen</h2>
+        <div class="theory-box">
+          <h3>Theorie – aanvallen</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Aanval</th><th>Wat gebeurt er</th><th>Bescherming</th></tr></thead>
+              <tbody>
+                <tr><td><strong>MAC address flooding</strong></td><td>De aanvaller vult de MAC-tabel met nep-MACs → de switch flooded alles (gedraagt zich als een hub)</td><td><strong>Port security</strong></td></tr>
+                <tr><td><strong>VLAN hopping (switch spoofing)</strong></td><td>De aanvaller doet zich voor als switch via DTP → krijgt een trunk</td><td><code>switchport mode access</code>, <code>nonegotiate</code></td></tr>
+                <tr><td><strong>Double tagging</strong></td><td>Twee 802.1Q-tags; de buitenste = native VLAN</td><td>Native VLAN ≠ een gebruikers-VLAN</td></tr>
+                <tr><td><strong>DHCP starvation</strong></td><td>Alle adressen in de pool opvragen</td><td>Port security, DHCP snooping</td></tr>
+                <tr><td><strong>DHCP spoofing</strong></td><td>Een nep-DHCP-server geeft een valse gateway/DNS</td><td><strong>DHCP snooping</strong></td></tr>
+                <tr><td><strong>ARP spoofing/poisoning</strong></td><td>Nep-ARP-replies → man-in-the-middle</td><td><strong>Dynamic ARP Inspection (DAI)</strong></td></tr>
+                <tr><td><strong>Address spoofing</strong></td><td>Vervalst IP/MAC</td><td><strong>IP Source Guard</strong></td></tr>
+                <tr><td><strong>STP manipulation</strong></td><td>De aanvaller wordt root bridge</td><td><strong>BPDU Guard</strong>, Root Guard</td></tr>
+                <tr><td><strong>CDP/LLDP reconnaissance</strong></td><td>Info over het apparaat lezen</td><td>CDP/LLDP uitzetten op edge-poorten</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="theory-box">
+          <h3>Theorie – Port Security</h3>
+          <ul>
+            <li>Beperkt het aantal <strong>toegestane MAC-adressen</strong> op een access-poort (standaard max. 1).</li>
+            <li><strong>MAC-leermethoden</strong>: handmatig (static), dynamisch, <strong>sticky</strong> (dynamisch geleerd en in de running-config gezet).</li>
+            <li><strong>Violation modes</strong>:
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Modus</th><th>Verkeer blokkeren</th><th>Melding/log</th><th>Teller verhogen</th><th>Poort uit</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Protect</strong></td><td>Ja</td><td>Nee</td><td>Nee</td><td>Nee</td></tr>
+                    <tr><td><strong>Restrict</strong></td><td>Ja</td><td>Ja</td><td>Ja</td><td>Nee</td></tr>
+                    <tr><td><strong>Shutdown</strong> (standaard)</td><td>Ja</td><td>Ja</td><td>Ja</td><td><strong>Ja (err-disabled)</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+            <li><strong>DHCP snooping</strong>: verdeelt poorten in <strong>trusted</strong> (richting een legitieme DHCP-server/uplink) en <strong>untrusted</strong> (alle andere). DHCP Offers en ACKs op untrusted poorten worden gedropt. Bouwt een <strong>binding-tabel</strong> (MAC-IP-poort-VLAN) die DAI gebruikt.</li>
+            <li><strong>DAI</strong>: controleert ARP-pakketten aan de hand van de DHCP-snooping-bindingtabel.</li>
+            <li><strong>AAA</strong>: Authentication, Authorization, Accounting (RADIUS / TACACS+). <strong>802.1X</strong>: poortgebaseerde authenticatie.</li>
+          </ul>
+        </div>
+        <h3>Commands</h3>
+        <pre><code>! Port Security
+interface f0/1
+ switchport mode access
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security mac-address aaaa.bbbb.cccc
+ switchport port-security violation restrict
+ switchport port-security aging time 10
+ switchport port-security aging type inactivity
+
+interface f0/1                     ! Herstellen uit err-disabled
+ shutdown
+ no shutdown
+errdisable recovery cause psecure-violation
+errdisable recovery interval 300
+
+show port-security
+show port-security interface f0/1
+show port-security address
+show interfaces status err-disabled
+
+! DHCP Snooping
+ip dhcp snooping
+ip dhcp snooping vlan 10,20
+interface g0/1
+ ip dhcp snooping trust
+interface range f0/1 - 24
+ ip dhcp snooping limit rate 6
+show ip dhcp snooping
+show ip dhcp snooping binding
+
+! DAI
+ip arp inspection vlan 10
+ip arp inspection validate src-mac dst-mac ip
+interface g0/1
+ ip arp inspection trust
+
+! VLAN hopping voorkomen
+interface range f0/1 - 16
+ switchport mode access
+ switchport nonegotiate
+interface range f0/17 - 24
+ switchport access vlan 999
+ shutdown
+interface g0/1
+ switchport mode trunk
+ switchport nonegotiate
+ switchport trunk native vlan 999
+
+! AAA met RADIUS (kort)
+aaa new-model
+radius server RADIUS1
+ address ipv4 192.168.1.100 auth-port 1812 acct-port 1813
+ key RADIUS-KEY
+aaa authentication login default group radius local</code></pre>
+      </section>
+      <section id="h19">
+        <h2>19. ACLs</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li>Een <strong>ACL (Access Control List)</strong> is een lijst met <strong>permit/deny-regels (ACEs)</strong> om verkeer te filteren (beveiliging), of om verkeer te selecteren (NAT, QoS).</li>
+            <li><strong>Verwerking</strong>: de router leest <strong>van boven naar beneden</strong>; de <strong>eerste match</strong> wordt uitgevoerd, de rest wordt overgeslagen. Aan het eind staat altijd een <strong>impliciete <code>deny any</code></strong> → minstens één <code>permit</code> is nodig.</li>
+            <li><strong>Types</strong>:
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Type</th><th>Nummers</th><th>Filtert op</th><th>Plaatsing</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Standaard</strong></td><td>1–99, 1300–1999</td><td>Alleen <strong>bron-IP</strong></td><td>Zo <strong>dicht mogelijk bij de bestemming</strong></td></tr>
+                    <tr><td><strong>Extended</strong></td><td>100–199, 2000–2699</td><td>Bron, bestemming, protocol, poort</td><td>Zo <strong>dicht mogelijk bij de bron</strong></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+            <li><strong>Genummerd</strong> of <strong>benoemd</strong> (named): bij benoemde ACLs kun je individuele regels bewerken en verwijderen.</li>
+            <li><strong>Richting</strong>: <strong>in</strong> = verkeer dat de interface binnenkomt, <strong>out</strong> = verkeer dat de interface verlaat.</li>
+            <li><strong>Regel</strong>: één ACL per interface, per richting, per protocol (IPv4/IPv6).</li>
+            <li><strong>Wildcard masker</strong>: 0 = bit moet overeenkomen, 1 = maakt niet uit.
+              <ul>
+                <li><code>host 192.168.1.10</code> = <code>192.168.1.10 0.0.0.0</code></li>
+                <li><code>any</code> = <code>0.0.0.0 255.255.255.255</code></li>
+              </ul>
+            </li>
+            <li><strong>established</strong>: laat TCP-antwoorden terugkomen op verbindingen die van binnenuit gestart zijn.</li>
+            <li>Volgorde: zet <strong>specifieke regels bovenaan</strong>, algemene onderaan.</li>
+          </ul>
+        </div>
+        <h3>Commands</h3>
+        <pre><code>! Standaard genummerd
+access-list 10 remark Alleen LAN 10 toestaan
+access-list 10 permit 192.168.10.0 0.0.0.255
+access-list 10 deny any
+interface g0/0/0
+ ip access-group 10 out
+
+! Standaard benoemd
+ip access-list standard NO_ACCESS
+ deny host 192.168.11.10
+ permit any
+interface g0/0/0
+ ip access-group NO_ACCESS out
+
+! VTY-toegang beperken
+access-list 5 permit host 192.168.10.10
+line vty 0 15
+ access-class 5 in
+
+! Extended
+access-list 110 permit tcp 192.168.10.0 0.0.0.255 any eq 80
+access-list 110 permit tcp 192.168.10.0 0.0.0.255 any eq 443
+access-list 110 permit tcp any 192.168.10.0 0.0.0.255 established
+access-list 110 permit icmp any any echo-reply
+
+ip access-list extended SURFING
+ 10 permit tcp 192.168.10.0 0.0.0.255 any eq www
+ 20 permit tcp 192.168.10.0 0.0.0.255 any eq 443
+ 30 deny ip any any
+interface g0/0/1
+ ip access-group SURFING in
+
+! Regel bewerken in een benoemde ACL
+ip access-list extended SURFING
+ no 20
+ 15 permit udp any any eq 53
+
+! IPv6-ACL
+ipv6 access-list NO-FTP
+ deny tcp any any eq ftp
+ permit ipv6 any any
+interface g0/0/1
+ ipv6 traffic-filter NO-FTP in
+
+no access-list 10                 ! Hele ACL verwijderen
+no ip access-group 10 out         ! Van de interface halen
+
+show access-lists
+show ip interface g0/0/1
+show running-config | section access-list
+clear access-list counters</code></pre>
+      </section>
+      <section id="h20">
+        <h2>20. NAT / PAT</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li><strong>NAT (Network Address Translation)</strong> vertaalt <strong>privé-IP-adressen</strong> naar <strong>publieke</strong> adressen. Dat bespaart IPv4-adressen en verbergt de interne adressering.</li>
+            <li><strong>Termen</strong>:
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Term</th><th>Betekenis</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Inside local</strong></td><td>Privé-adres van een interne host (bijv. 192.168.10.10)</td></tr>
+                    <tr><td><strong>Inside global</strong></td><td>Publiek adres dat die host op internet krijgt</td></tr>
+                    <tr><td><strong>Outside global</strong></td><td>Echt publiek adres van een externe bestemming</td></tr>
+                    <tr><td><strong>Outside local</strong></td><td>Adres van de externe host zoals het intern gezien wordt</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+            <li><strong>Types</strong>:
+              <ul>
+                <li><strong>Statische NAT</strong>: vaste 1-op-1 koppeling (voor servers die van buitenaf bereikbaar moeten zijn).</li>
+                <li><strong>Dynamische NAT</strong>: privé-adressen krijgen een adres uit een <strong>pool</strong> van publieke adressen (1-op-1 zolang de pool niet leeg is).</li>
+                <li><strong>PAT / NAT overload</strong>: veel privé-adressen delen <strong>één</strong> publiek adres; het onderscheid wordt gemaakt op <strong>poortnummer</strong>. Dit is de meest gebruikte vorm (thuisrouters).</li>
+              </ul>
+            </li>
+            <li><strong>Nadelen</strong>: meer vertraging, geen end-to-end adressering, traceren is moeilijker, problemen met sommige protocollen (IPsec).</li>
+            <li>Altijd aangeven welke interface <strong>inside</strong> en welke <strong>outside</strong> is.</li>
+          </ul>
+        </div>
+        <h3>Commands</h3>
+        <pre><code>interface g0/0/0
+ ip nat inside
+interface s0/1/0
+ ip nat outside
+
+! Statisch
+ip nat inside source static 192.168.10.254 209.165.201.5
+
+! Dynamisch
+access-list 1 permit 192.168.0.0 0.0.255.255
+ip nat pool NAT-POOL 209.165.200.226 209.165.200.240 netmask 255.255.255.224
+ip nat inside source list 1 pool NAT-POOL
+
+! PAT met pool
+ip nat inside source list 1 pool NAT-POOL overload
+
+! PAT met interface-adres
+ip nat inside source list 1 interface s0/1/0 overload
+
+show ip nat translations
+show ip nat translations verbose
+show ip nat statistics
+clear ip nat translation *
+clear ip nat statistics
+debug ip nat</code></pre>
+      </section>
+      <section id="h21">
+        <h2>21. CDP, LLDP, NTP, Syslog en SNMP</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li><strong>CDP (Cisco Discovery Protocol)</strong>: Cisco-eigen Layer 2-protocol om <strong>directe buren</strong> te ontdekken (apparaattype, IOS, IP, poort). Staat standaard <strong>aan</strong>.</li>
+            <li><strong>LLDP (IEEE 802.1AB)</strong>: open-standaard variant, werkt ook met niet-Cisco-apparatuur. Staat standaard vaak <strong>uit</strong>.</li>
+            <li>Beide zijn handig voor het documenteren van een netwerk, maar zijn een veiligheidsrisico → uitzetten op poorten naar eindgebruikers.</li>
+            <li><strong>NTP (Network Time Protocol, UDP 123)</strong>: synchroniseert de klok. Correcte tijd is belangrijk voor logs, certificaten en troubleshooting. <strong>Stratum</strong>: afstand tot de bron (stratum 0 = atoomklok, lager = nauwkeuriger).</li>
+            <li><strong>Syslog (UDP 514)</strong>: stuurt systeemmeldingen naar een server. <strong>Severity levels</strong>:
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Niveau</th><th>Naam</th></tr></thead>
+                  <tbody>
+                    <tr><td>0</td><td>Emergency</td></tr>
+                    <tr><td>1</td><td>Alert</td></tr>
+                    <tr><td>2</td><td>Critical</td></tr>
+                    <tr><td>3</td><td>Error</td></tr>
+                    <tr><td>4</td><td>Warning</td></tr>
+                    <tr><td>5</td><td>Notification</td></tr>
+                    <tr><td>6</td><td>Informational</td></tr>
+                    <tr><td>7</td><td>Debugging</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Ezelsbruggetje: "<strong>E</strong>very <strong>A</strong>wesome <strong>C</strong>isco <strong>E</strong>ngineer <strong>W</strong>ill <strong>N</strong>eed <strong>I</strong>ce cream <strong>D</strong>aily". <code>logging trap 4</code> stuurt niveau 0–4.</p>
+            </li>
+            <li><strong>SNMP (UDP 161/162)</strong>: netwerkapparaten monitoren en beheren. Onderdelen: manager, agent, MIB. Gebruik <strong>SNMPv3</strong> (authenticatie + versleuteling).</li>
+          </ul>
+        </div>
+        <h3>Commands</h3>
+        <pre><code>! CDP
+cdp run / no cdp run
+interface g0/1
+ no cdp enable
+show cdp
+show cdp neighbors
+show cdp neighbors detail
+show cdp interface
+
+! LLDP
+lldp run
+interface g0/1
+ lldp transmit
+ lldp receive
+show lldp neighbors
+show lldp neighbors detail
+
+! NTP
+ntp server 209.165.200.225
+ntp master 3                         ! Router als NTP-server
+show ntp associations
+show ntp status
+show clock detail
+
+! Syslog
+service timestamps log datetime msec
+logging host 192.168.1.50
+logging trap warnings
+logging source-interface g0/0/1
+show logging
+
+! SNMP (v2c, kort)
+snmp-server community NETACAD ro
+snmp-server location Lokaal-A1
+snmp-server contact admin@cisco.com</code></pre>
+      </section>
+      <section id="h22">
+        <h2>22. Configuratie opslaan, IOS-bestanden en wachtwoordherstel</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li><strong>running-config</strong>: actieve configuratie in <strong>RAM</strong> → is weg na herstarten als je hem niet opslaat.</li>
+            <li><strong>startup-config</strong>: opgeslagen in <strong>NVRAM</strong> → wordt geladen bij het opstarten.</li>
+            <li><strong>Flash</strong>: bevat het IOS-image (en vlan.dat op switches).</li>
+            <li><strong>ROM</strong>: bootstrap, POST en ROMMON.</li>
+            <li><strong>Opstartvolgorde</strong>: POST → bootstrap laden → IOS zoeken en laden (flash/TFTP) → startup-config laden (anders setup-modus).</li>
+            <li><strong>Configuration register</strong>: <code>0x2102</code> = normaal opstarten, <code>0x2142</code> = startup-config negeren (voor wachtwoordherstel).</li>
+            <li><strong>TFTP-server</strong>: backups van configs en IOS-images maken en terugzetten.</li>
+          </ul>
+        </div>
+        <h3>Commands</h3>
+        <pre><code>copy running-config startup-config          ! Of: write memory
+show running-config
+show startup-config
+erase startup-config                        ! Of: write erase
+reload
+copy running-config tftp:
+copy tftp: running-config
+copy flash: tftp:                           ! IOS-backup
+copy tftp: flash:                           ! IOS-upgrade
+boot system flash:c2900-universalk9-mz.SPA.155-3.M.bin
+show flash
+show version                                ! Ook het config-register
+
+! Switch resetten naar de fabrieksinstellingen
+delete flash:vlan.dat
+erase startup-config
+reload
+
+! Wachtwoordherstel router
+! Ctrl+Break tijdens het opstarten → rommon&gt;
+confreg 0x2142
+reset
+! Na het opstarten (setup-dialoog = no):
+enable
+copy startup-config running-config
+configure terminal
+enable secret NIEUWWACHTWOORD
+config-register 0x2102
+end
+copy running-config startup-config</code></pre>
+      </section>
+      <section id="h23">
+        <h2>23. Verificatie en troubleshooting</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li><strong>Interfacestatus</strong> (<code>show ip interface brief</code>):
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Status / Protocol</th><th>Betekenis</th></tr></thead>
+                  <tbody>
+                    <tr><td>up / up</td><td>Werkt</td></tr>
+                    <tr><td>administratively down / down</td><td><code>shutdown</code> staat aan → <code>no shutdown</code></td></tr>
+                    <tr><td>down / down</td><td>Geen kabel / probleem Layer 1</td></tr>
+                    <tr><td>up / down</td><td>Layer 2-probleem (encapsulation, clock rate, keepalive)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </li>
+            <li><strong>Troubleshootingmethoden</strong>: bottom-up (vanaf Layer 1), top-down, divide-and-conquer, follow-the-path, substitutie, vergelijken.</li>
+            <li><strong>Ping-symbolen</strong>: <code>!</code> = succes, <code>.</code> = time-out, <code>U</code> = destination unreachable.</li>
+            <li>De eerste ping faalt vaak (<code>.!!!!</code>) door ARP.</li>
+            <li><strong>traceroute / tracert</strong>: laat elke hop (router) zien tot aan de bestemming.</li>
+          </ul>
+        </div>
+        <h3>Commands</h3>
+        <pre><code>show ip interface brief
+show ipv6 interface brief
+show interfaces
+show interfaces g0/1
+show interfaces status
+show ip interface g0/1
+show running-config | include hostname
+show running-config | section interface
+show version
+show flash
+show history
+show arp
+show ip route
+show processes cpu
+ping 192.168.1.1
+ping 192.168.1.1 source g0/0/1
+traceroute 192.168.1.1
+terminal monitor
+debug ip packet
+undebug all                     ! Of: no debug all</code></pre>
+        <h3>PC-commands (Windows)</h3>
+        <pre><code>ipconfig
+ipconfig /all
+ipconfig /release
+ipconfig /renew
+ipconfig /flushdns
+arp -a
+netsh interface ipv6 show neighbor
+ping 192.168.1.1
+tracert 192.168.1.1
+nslookup www.cisco.com
+netstat -an</code></pre>
+      </section>
+      <section id="h24">
+        <h2>24. WLAN (kort – SRWE)</h2>
+        <div class="theory-box">
+          <h3>Theorie</h3>
+          <ul>
+            <li><strong>Standaarden</strong>: 802.11a (5 GHz), b/g (2,4 GHz), n (2,4 + 5 GHz, MIMO), ac (5 GHz), ax/Wi-Fi 6 (2,4 + 5 + 6 GHz).</li>
+            <li><strong>2,4 GHz</strong>: groter bereik, meer storing, niet-overlappende kanalen <strong>1, 6, 11</strong>. <strong>5 GHz</strong>: sneller, meer kanalen, minder bereik.</li>
+            <li><strong>Componenten</strong>: wireless NIC, AP, wireless router. <strong>Autonome AP</strong> (los beheerd) vs <strong>lightweight AP</strong> (beheerd door een <strong>WLC</strong> via <strong>CAPWAP</strong>).</li>
+            <li><strong>SSID</strong>: naam van het netwerk. <strong>BSS/ESS</strong>: één AP / meerdere AP's met dezelfde SSID.</li>
+            <li><strong>Toegangsmethode</strong>: <strong>CSMA/CA</strong> (collision avoidance).</li>
+            <li><strong>Beveiliging</strong>: WEP (onveilig), WPA, <strong>WPA2</strong> (AES/CCMP), <strong>WPA3</strong> (meest veilig). <strong>Personal</strong> = PSK, <strong>Enterprise</strong> = 802.1X/RADIUS.</li>
+            <li><strong>Aanvallen</strong>: rogue AP, man-in-the-middle (evil twin), DoS, interferentie.</li>
+          </ul>
+        </div>
+      </section>
+      <section id="h25">
+        <h2>25. Handige tabellen</h2>
+        <h3>Administrative Distance</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Bron</th><th>AD</th></tr></thead>
+            <tbody>
+              <tr><td>Directly connected</td><td>0</td></tr>
+              <tr><td>Static route</td><td>1</td></tr>
+              <tr><td>EIGRP summary</td><td>5</td></tr>
+              <tr><td>eBGP</td><td>20</td></tr>
+              <tr><td>EIGRP (intern)</td><td>90</td></tr>
+              <tr><td>OSPF</td><td>110</td></tr>
+              <tr><td>IS-IS</td><td>115</td></tr>
+              <tr><td>RIP</td><td>120</td></tr>
+              <tr><td>EIGRP (extern)</td><td>170</td></tr>
+              <tr><td>iBGP</td><td>200</td></tr>
+              <tr><td>Onbereikbaar</td><td>255</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Bekende poorten</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Poort</th><th>Protocol</th><th>Transport</th></tr></thead>
+            <tbody>
+              <tr><td>20/21</td><td>FTP</td><td>TCP</td></tr>
+              <tr><td>22</td><td>SSH / SCP</td><td>TCP</td></tr>
+              <tr><td>23</td><td>Telnet</td><td>TCP</td></tr>
+              <tr><td>25</td><td>SMTP</td><td>TCP</td></tr>
+              <tr><td>53</td><td>DNS</td><td>UDP/TCP</td></tr>
+              <tr><td>67/68</td><td>DHCPv4 server/client</td><td>UDP</td></tr>
+              <tr><td>69</td><td>TFTP</td><td>UDP</td></tr>
+              <tr><td>80</td><td>HTTP</td><td>TCP</td></tr>
+              <tr><td>110</td><td>POP3</td><td>TCP</td></tr>
+              <tr><td>123</td><td>NTP</td><td>UDP</td></tr>
+              <tr><td>143</td><td>IMAP</td><td>TCP</td></tr>
+              <tr><td>161/162</td><td>SNMP</td><td>UDP</td></tr>
+              <tr><td>443</td><td>HTTPS</td><td>TCP</td></tr>
+              <tr><td>514</td><td>Syslog</td><td>UDP</td></tr>
+              <tr><td>546/547</td><td>DHCPv6 client/server</td><td>UDP</td></tr>
+              <tr><td>1812/1813</td><td>RADIUS</td><td>UDP</td></tr>
+              <tr><td>49</td><td>TACACS+</td><td>TCP</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>OSI- en TCP/IP-model</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>OSI-laag</th><th>PDU</th><th>Apparaat / Voorbeeld</th><th>TCP/IP</th></tr></thead>
+            <tbody>
+              <tr><td>7</td><td>Application</td><td>Data</td><td>HTTP, DNS, DHCP</td><td>Application</td></tr>
+              <tr><td>6</td><td>Presentation</td><td>Data</td><td>Encryptie, JPEG</td><td>Application</td></tr>
+              <tr><td>5</td><td>Session</td><td>Data</td><td>Sessies</td><td>Application</td></tr>
+              <tr><td>4</td><td>Transport</td><td><strong>Segment</strong></td><td>TCP, UDP, poorten</td><td>Transport</td></tr>
+              <tr><td>3</td><td>Network</td><td><strong>Packet</strong></td><td>Router, IP</td><td>Internet</td></tr>
+              <tr><td>2</td><td>Data Link</td><td><strong>Frame</strong></td><td>Switch, MAC</td><td>Network Access</td></tr>
+              <tr><td>1</td><td>Physical</td><td><strong>Bits</strong></td><td>Kabel, hub</td><td>Network Access</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>TCP</strong>: connection-oriented, betrouwbaar (3-way handshake <strong>SYN → SYN-ACK → ACK</strong>), volgorde, flow control.</li>
+          <li><strong>UDP</strong>: connectionless, snel, geen garantie (VoIP, video, DNS, DHCP).</li>
+          <li><strong>ARP</strong>: IPv4 → MAC (broadcast request, unicast reply).</li>
+        </ul>
+        <h3>Kabels</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Kabel</th><th>Gebruik</th></tr></thead>
+            <tbody>
+              <tr><td>Straight-through</td><td>Verschillende apparaten: PC–switch, switch–router</td></tr>
+              <tr><td>Crossover</td><td>Gelijke apparaten: switch–switch, PC–PC, router–router, PC–router</td></tr>
+              <tr><td>Rollover / console</td><td>PC naar consolepoort</td></tr>
+              <tr><td>Glasvezel SMF / MMF</td><td>Lange afstand (laser) / kortere afstand (LED)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Typische examenvolgorde (Packet Tracer Skills Assessment)</h3>
+        <ol>
+          <li><code>hostname</code>, <code>no ip domain-lookup</code>, <code>enable secret</code>, console/VTY-wachtwoorden, <code>banner motd</code>, <code>service password-encryption</code></li>
+          <li>VLANs aanmaken en een naam geven</li>
+          <li>Access-poorten toewijzen, ongebruikte poorten uitschakelen</li>
+          <li>Trunks + native VLAN + allowed VLANs</li>
+          <li>EtherChannel (indien gevraagd)</li>
+          <li>Router-subinterfaces (<code>G0/0/1.10</code>, <code>.20</code>, <code>.99</code>) of SVI's op een L3-switch</li>
+          <li>SVI + default gateway op de switches</li>
+          <li>SSH (domein, RSA, gebruiker, VTY)</li>
+          <li>DHCP (excluded-address, pool, helper-address)</li>
+          <li>Routing (statisch / OSPF), IPv6</li>
+          <li>Port security, DHCP snooping, PortFast/BPDU Guard</li>
+          <li>ACL / NAT</li>
+          <li><strong>Verifiëren</strong> (<code>show</code>, <code>ping</code>) en <strong>opslaan</strong> (<code>copy run start</code>)</li>
+        </ol>
+      </section>
+
+      <footer class="site-footer">&copy; 2026 Kennisbank</footer>
+    </article>
+  </main>
+</body>
+</html>

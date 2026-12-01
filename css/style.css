@@ -183,6 +183,67 @@ pre code { background: none; padding: 0; }
 }
 .note strong, .tip strong { color: var(--text); }
 
+/* Sidebar-filter */
+.sidebar-filter {
+  width: 100%;
+  padding: 0.35rem 0.6rem;
+  margin: 0.25rem 0 0.5rem;
+  font-size: 0.84rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  outline: none;
+}
+.sidebar-filter:focus { border-color: var(--accent); }
+
+/* Theorievak */
+.theory-box {
+  background: var(--sidebar-bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin: 0.75rem 0 1.25rem;
+}
+.theory-box > h3 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin: 0 0 0.65rem;
+}
+.theory-box > :last-child { margin-bottom: 0; }
+.theory-box ul ul,
+.theory-box ul ol,
+.theory-box ol ul {
+  margin-top: 0.25rem;
+  margin-bottom: 0.4rem;
+}
+.theory-box .table-wrap { margin: 0.6rem 0 0.85rem; }
+
+/* Codeblok met kopieerknop */
+.code-block { position: relative; margin-bottom: 1rem; }
+.code-block pre { margin-bottom: 0; padding-right: 4.5rem; }
+.copy-btn {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.75rem;
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.copy-btn:hover { color: var(--text); border-color: var(--muted); }
+
+.content section + section {
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
 /* Footer */
 .site-footer {
   margin-top: 4rem;
