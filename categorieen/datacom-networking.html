@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Datacom / Networking | Kennisbank</title>
+  <meta name="description" content="Uitleg over datacommunicatie en netwerken: OSI-model, TCP/IP, IP-adressering, subnetting, protocollen, apparatuur en bekabeling.">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">Kennis<span>bank</span></a>
+      <ul class="nav">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="datacom-networking.html" class="active">Datacom / Networking</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="page-header cat-networking">
+    <div class="container">
+      <div class="breadcrumb"><a href="../index.html">Home</a> / Datacom / Networking</div>
+      <h1>🌐 Datacom / Networking</h1>
+      <p>Alles over hoe computers met elkaar communiceren.</p>
+    </div>
+  </div>
+
+  <div class="container layout">
+    <aside class="toc">
+      <h4>Inhoud</h4>
+      <ul>
+        <li><a href="#basis">Wat is een netwerk?</a></li>
+        <li><a href="#netwerktypen">Netwerktypen</a></li>
+        <li><a href="#osi">OSI-model</a></li>
+        <li><a href="#tcpip">TCP/IP-model</a></li>
+        <li><a href="#ip">IP-adressering</a></li>
+        <li><a href="#subnetting">Subnetting</a></li>
+        <li><a href="#protocollen">Protocollen &amp; poorten</a></li>
+        <li><a href="#apparatuur">Netwerkapparatuur</a></li>
+        <li><a href="#bekabeling">Bekabeling &amp; draadloos</a></li>
+        <li><a href="#commandos">Handige commando's</a></li>
+      </ul>
+    </aside>
+
+    <article class="content">
+      <section id="basis">
+        <h2>Wat is een netwerk?</h2>
+        <p>Een <strong>netwerk</strong> is een verzameling apparaten (computers, servers, printers, telefoons) die met elkaar verbonden zijn om gegevens en middelen te delen. <strong>Datacommunicatie (datacom)</strong> is het overbrengen van digitale gegevens tussen deze apparaten.</p>
+        <p>Elk netwerk bestaat uit:</p>
+        <ul>
+          <li><strong>Eindapparaten</strong> – zenden en ontvangen data (pc, laptop, smartphone).</li>
+          <li><strong>Tussenapparaten</strong> – sturen data door (switch, router, access point).</li>
+          <li><strong>Media</strong> – het pad waarover data reist (koper, glasvezel, radiogolven).</li>
+          <li><strong>Protocollen</strong> – afspraken over hoe communicatie verloopt.</li>
+        </ul>
+      </section>
+
+      <section id="netwerktypen">
+        <h2>Netwerktypen</h2>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Type</th><th>Betekenis</th><th>Bereik / voorbeeld</th></tr>
+            <tr><td>PAN</td><td>Personal Area Network</td><td>Enkele meters – Bluetooth-oortjes</td></tr>
+            <tr><td>LAN</td><td>Local Area Network</td><td>Gebouw – thuis- of schoolnetwerk</td></tr>
+            <tr><td>WLAN</td><td>Wireless LAN</td><td>Draadloos LAN – Wi-Fi</td></tr>
+            <tr><td>MAN</td><td>Metropolitan Area Network</td><td>Stad – netwerk van een gemeente</td></tr>
+            <tr><td>WAN</td><td>Wide Area Network</td><td>Land/wereld – het internet</td></tr>
+            <tr><td>VLAN</td><td>Virtual LAN</td><td>Logische opdeling van een fysiek LAN</td></tr>
+            <tr><td>VPN</td><td>Virtual Private Network</td><td>Versleutelde tunnel over het internet</td></tr>
+          </table>
+        </div>
+        <h3>Topologieën</h3>
+        <ul>
+          <li><strong>Ster</strong> – alle apparaten verbonden met een centrale switch (meest gebruikt).</li>
+          <li><strong>Bus</strong> – alle apparaten op één kabel (verouderd).</li>
+          <li><strong>Ring</strong> – apparaten in een gesloten kring.</li>
+          <li><strong>Mesh</strong> – apparaten onderling meervoudig verbonden (betrouwbaar, duur).</li>
+        </ul>
+      </section>
+
+      <section id="osi">
+        <h2>OSI-model</h2>
+        <p>Het <strong>OSI-model</strong> (Open Systems Interconnection) verdeelt netwerkcommunicatie in 7 lagen. Ezelsbruggetje (van 7 naar 1): <em>"All People Seem To Need Data Processing"</em>.</p>
+        <div class="table-wrap">
+          <table>
+            <tr><th>#</th><th>Laag</th><th>Functie</th><th>PDU</th><th>Voorbeelden</th></tr>
+            <tr><td>7</td><td>Application</td><td>Diensten voor de gebruiker</td><td>Data</td><td>HTTP, DNS, FTP, SMTP</td></tr>
+            <tr><td>6</td><td>Presentation</td><td>Vertaling, encryptie, compressie</td><td>Data</td><td>TLS/SSL, JPEG, ASCII</td></tr>
+            <tr><td>5</td><td>Session</td><td>Sessies opzetten en beheren</td><td>Data</td><td>NetBIOS, RPC</td></tr>
+            <tr><td>4</td><td>Transport</td><td>End-to-end levering, poorten</td><td>Segment</td><td>TCP, UDP</td></tr>
+            <tr><td>3</td><td>Network</td><td>Logische adressering, routering</td><td>Packet</td><td>IP, ICMP, router</td></tr>
+            <tr><td>2</td><td>Data Link</td><td>Fysieke adressering (MAC), frames</td><td>Frame</td><td>Ethernet, switch, ARP</td></tr>
+            <tr><td>1</td><td>Physical</td><td>Bits over het medium</td><td>Bit</td><td>Kabels, hub, signalen</td></tr>
+          </table>
+        </div>
+        <div class="note"><strong>Encapsulatie:</strong> bij verzenden voegt elke laag een header toe (data → segment → packet → frame → bits). Bij ontvangen wordt dit in omgekeerde volgorde weer verwijderd (de-encapsulatie).</div>
+      </section>
+
+      <section id="tcpip">
+        <h2>TCP/IP-model</h2>
+        <p>Het TCP/IP-model is het praktische model waarop het internet draait. Het heeft 4 lagen:</p>
+        <div class="table-wrap">
+          <table>
+            <tr><th>TCP/IP-laag</th><th>Komt overeen met OSI</th><th>Protocollen</th></tr>
+            <tr><td>Application</td><td>7, 6, 5</td><td>HTTP(S), DNS, DHCP, FTP, SSH</td></tr>
+            <tr><td>Transport</td><td>4</td><td>TCP, UDP</td></tr>
+            <tr><td>Internet</td><td>3</td><td>IPv4, IPv6, ICMP</td></tr>
+            <tr><td>Network Access</td><td>2, 1</td><td>Ethernet, Wi-Fi (802.11)</td></tr>
+          </table>
+        </div>
+        <h3>TCP vs UDP</h3>
+        <div class="table-wrap">
+          <table>
+            <tr><th></th><th>TCP</th><th>UDP</th></tr>
+            <tr><td>Verbinding</td><td>Verbindingsgericht (3-way handshake)</td><td>Verbindingsloos</td></tr>
+            <tr><td>Betrouwbaarheid</td><td>Bevestigingen, hertransmissie</td><td>Geen garantie</td></tr>
+            <tr><td>Volgorde</td><td>Gegarandeerd</td><td>Niet gegarandeerd</td></tr>
+            <tr><td>Snelheid</td><td>Langzamer</td><td>Sneller</td></tr>
+            <tr><td>Gebruik</td><td>Web, e-mail, bestanden</td><td>Streaming, gaming, VoIP, DNS</td></tr>
+          </table>
+        </div>
+        <p><strong>3-way handshake:</strong> <code>SYN</code> → <code>SYN-ACK</code> → <code>ACK</code></p>
+      </section>
+
+      <section id="ip">
+        <h2>IP-adressering</h2>
+        <h3>IPv4</h3>
+        <p>Een IPv4-adres is 32 bits, geschreven als 4 octetten: bijvoorbeeld <code>192.168.1.10</code>. Het subnetmasker (bijv. <code>255.255.255.0</code> of <code>/24</code>) bepaalt welk deel het <strong>netwerk</strong> en welk deel de <strong>host</strong> is.</p>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Klasse</th><th>Bereik eerste octet</th><th>Standaardmasker</th><th>Privé-bereik (RFC 1918)</th></tr>
+            <tr><td>A</td><td>1 – 126</td><td>/8</td><td>10.0.0.0 – 10.255.255.255</td></tr>
+            <tr><td>B</td><td>128 – 191</td><td>/16</td><td>172.16.0.0 – 172.31.255.255</td></tr>
+            <tr><td>C</td><td>192 – 223</td><td>/24</td><td>192.168.0.0 – 192.168.255.255</td></tr>
+            <tr><td>D</td><td>224 – 239</td><td>–</td><td>Multicast</td></tr>
+            <tr><td>E</td><td>240 – 255</td><td>–</td><td>Experimenteel</td></tr>
+          </table>
+        </div>
+        <h3>Speciale adressen</h3>
+        <ul>
+          <li><code>127.0.0.1</code> – loopback (localhost)</li>
+          <li><code>169.254.x.x</code> – APIPA (geen DHCP-server gevonden)</li>
+          <li><code>0.0.0.0</code> – standaardroute / "elk adres"</li>
+          <li><code>255.255.255.255</code> – broadcast</li>
+        </ul>
+        <h3>IPv6</h3>
+        <p>IPv6 is 128 bits, geschreven in 8 groepen hexadecimaal: <code>2001:0db8:0000:0000:0000:ff00:0042:8329</code>. Verkort: voorloopnullen weglaten en één reeks nullen vervangen door <code>::</code> → <code>2001:db8::ff00:42:8329</code>.</p>
+        <ul>
+          <li><code>::1</code> – loopback</li>
+          <li><code>fe80::/10</code> – link-local</li>
+          <li><code>2000::/3</code> – global unicast (publiek)</li>
+        </ul>
+        <h3>NAT, DHCP en DNS</h3>
+        <ul>
+          <li><strong>NAT</strong> – vertaalt privé-IP-adressen naar één publiek IP-adres.</li>
+          <li><strong>DHCP</strong> – deelt automatisch IP-adres, masker, gateway en DNS uit (DORA: Discover, Offer, Request, Acknowledge).</li>
+          <li><strong>DNS</strong> – vertaalt domeinnamen (<code>google.com</code>) naar IP-adressen.</li>
+        </ul>
+      </section>
+
+      <section id="subnetting">
+        <h2>Subnetting</h2>
+        <p>Met subnetting deel je een netwerk op in kleinere netwerken. Formules:</p>
+        <ul>
+          <li>Aantal subnetten = <code>2<sup>n</sup></code> (n = geleende bits)</li>
+          <li>Aantal hosts per subnet = <code>2<sup>h</sup> − 2</code> (h = hostbits; min netwerk- en broadcastadres)</li>
+        </ul>
+        <div class="table-wrap">
+          <table>
+            <tr><th>CIDR</th><th>Subnetmasker</th><th>Bruikbare hosts</th><th>Blokgrootte</th></tr>
+            <tr><td>/24</td><td>255.255.255.0</td><td>254</td><td>256</td></tr>
+            <tr><td>/25</td><td>255.255.255.128</td><td>126</td><td>128</td></tr>
+            <tr><td>/26</td><td>255.255.255.192</td><td>62</td><td>64</td></tr>
+            <tr><td>/27</td><td>255.255.255.224</td><td>30</td><td>32</td></tr>
+            <tr><td>/28</td><td>255.255.255.240</td><td>14</td><td>16</td></tr>
+            <tr><td>/29</td><td>255.255.255.248</td><td>6</td><td>8</td></tr>
+            <tr><td>/30</td><td>255.255.255.252</td><td>2</td><td>4</td></tr>
+          </table>
+        </div>
+        <h3>Voorbeeld: 192.168.10.0/26</h3>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Subnet</th><th>Netwerkadres</th><th>Eerste host</th><th>Laatste host</th><th>Broadcast</th></tr>
+            <tr><td>1</td><td>192.168.10.0</td><td>.1</td><td>.62</td><td>.63</td></tr>
+            <tr><td>2</td><td>192.168.10.64</td><td>.65</td><td>.126</td><td>.127</td></tr>
+            <tr><td>3</td><td>192.168.10.128</td><td>.129</td><td>.190</td><td>.191</td></tr>
+            <tr><td>4</td><td>192.168.10.192</td><td>.193</td><td>.254</td><td>.255</td></tr>
+          </table>
+        </div>
+        <div class="tip"><strong>Tip:</strong> blokgrootte = 256 − de waarde van het "interessante" octet in het masker. Bij /26 is dat 256 − 192 = 64.</div>
+      </section>
+
+      <section id="protocollen">
+        <h2>Protocollen &amp; poorten</h2>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Protocol</th><th>Poort</th><th>Transport</th><th>Functie</th></tr>
+            <tr><td>FTP</td><td>20, 21</td><td>TCP</td><td>Bestandsoverdracht</td></tr>
+            <tr><td>SSH</td><td>22</td><td>TCP</td><td>Beveiligde remote toegang</td></tr>
+            <tr><td>Telnet</td><td>23</td><td>TCP</td><td>Onbeveiligde remote toegang</td></tr>
+            <tr><td>SMTP</td><td>25</td><td>TCP</td><td>E-mail verzenden</td></tr>
+            <tr><td>DNS</td><td>53</td><td>UDP/TCP</td><td>Naamresolutie</td></tr>
+            <tr><td>DHCP</td><td>67, 68</td><td>UDP</td><td>Automatische IP-toewijzing</td></tr>
+            <tr><td>HTTP</td><td>80</td><td>TCP</td><td>Webpagina's</td></tr>
+            <tr><td>POP3</td><td>110</td><td>TCP</td><td>E-mail ophalen</td></tr>
+            <tr><td>NTP</td><td>123</td><td>UDP</td><td>Tijdsynchronisatie</td></tr>
+            <tr><td>IMAP</td><td>143</td><td>TCP</td><td>E-mail synchroniseren</td></tr>
+            <tr><td>SNMP</td><td>161</td><td>UDP</td><td>Netwerkbeheer</td></tr>
+            <tr><td>HTTPS</td><td>443</td><td>TCP</td><td>Beveiligd web</td></tr>
+            <tr><td>RDP</td><td>3389</td><td>TCP</td><td>Remote Desktop</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section id="apparatuur">
+        <h2>Netwerkapparatuur</h2>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Apparaat</th><th>OSI-laag</th><th>Functie</th></tr>
+            <tr><td>Hub</td><td>1</td><td>Stuurt alle data naar alle poorten (verouderd)</td></tr>
+            <tr><td>Repeater</td><td>1</td><td>Versterkt het signaal</td></tr>
+            <tr><td>Switch</td><td>2</td><td>Stuurt frames door op basis van MAC-adres (MAC-tabel)</td></tr>
+            <tr><td>Access Point</td><td>2</td><td>Verbindt draadloze apparaten met het bekabelde netwerk</td></tr>
+            <tr><td>Router</td><td>3</td><td>Verbindt netwerken en routeert op basis van IP-adres</td></tr>
+            <tr><td>Layer 3-switch</td><td>2 + 3</td><td>Switch met routeringsfunctie (inter-VLAN routing)</td></tr>
+            <tr><td>Firewall</td><td>3 – 7</td><td>Filtert verkeer op basis van regels</td></tr>
+            <tr><td>Modem</td><td>1</td><td>Zet digitale signalen om voor de lijn van de provider</td></tr>
+          </table>
+        </div>
+        <p><strong>MAC-adres:</strong> 48-bit fysiek adres van een netwerkkaart, bijv. <code>00:1A:2B:3C:4D:5E</code>. De eerste 24 bits (OUI) identificeren de fabrikant.</p>
+      </section>
+
+      <section id="bekabeling">
+        <h2>Bekabeling &amp; draadloos</h2>
+        <h3>Koperkabel (twisted pair)</h3>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Categorie</th><th>Max. snelheid</th><th>Max. lengte</th></tr>
+            <tr><td>Cat 5e</td><td>1 Gbps</td><td>100 m</td></tr>
+            <tr><td>Cat 6</td><td>1 Gbps (10 Gbps tot 55 m)</td><td>100 m</td></tr>
+            <tr><td>Cat 6a</td><td>10 Gbps</td><td>100 m</td></tr>
+            <tr><td>Cat 8</td><td>25 – 40 Gbps</td><td>30 m</td></tr>
+          </table>
+        </div>
+        <ul>
+          <li><strong>UTP</strong> – unshielded, <strong>STP/FTP</strong> – afgeschermd tegen storing.</li>
+          <li><strong>Straight-through</strong> – verschillende apparaten (pc ↔ switch).</li>
+          <li><strong>Crossover</strong> – gelijke apparaten (switch ↔ switch); moderne apparaten doen dit automatisch met Auto-MDIX.</li>
+          <li>Kleurcodes: <strong>T568A</strong> en <strong>T568B</strong> (B is het meest gebruikt).</li>
+        </ul>
+        <h3>Glasvezel</h3>
+        <ul>
+          <li><strong>Singlemode</strong> – één lichtstraal, lange afstanden (kilometers), laser.</li>
+          <li><strong>Multimode</strong> – meerdere lichtstralen, korte afstanden (tot ~500 m), LED.</li>
+        </ul>
+        <h3>Wi-Fi-standaarden</h3>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Standaard</th><th>Naam</th><th>Frequentie</th><th>Max. snelheid (theoretisch)</th></tr>
+            <tr><td>802.11n</td><td>Wi-Fi 4</td><td>2,4 / 5 GHz</td><td>600 Mbps</td></tr>
+            <tr><td>802.11ac</td><td>Wi-Fi 5</td><td>5 GHz</td><td>~3,5 Gbps</td></tr>
+            <tr><td>802.11ax</td><td>Wi-Fi 6 / 6E</td><td>2,4 / 5 / 6 GHz</td><td>~9,6 Gbps</td></tr>
+            <tr><td>802.11be</td><td>Wi-Fi 7</td><td>2,4 / 5 / 6 GHz</td><td>~46 Gbps</td></tr>
+          </table>
+        </div>
+      </section>
+
+      <section id="commandos">
+        <h2>Handige commando's</h2>
+        <div class="table-wrap">
+          <table>
+            <tr><th>Windows</th><th>Linux</th><th>Functie</th></tr>
+            <tr><td><code>ipconfig /all</code></td><td><code>ip a</code></td><td>IP-configuratie tonen</td></tr>
+            <tr><td><code>ping 8.8.8.8</code></td><td><code>ping 8.8.8.8</code></td><td>Bereikbaarheid testen</td></tr>
+            <tr><td><code>tracert google.com</code></td><td><code>traceroute google.com</code></td><td>Route naar bestemming tonen</td></tr>
+            <tr><td><code>nslookup google.com</code></td><td><code>dig google.com</code></td><td>DNS opvragen</td></tr>
+            <tr><td><code>netstat -an</code></td><td><code>ss -tuln</code></td><td>Actieve verbindingen/poorten</td></tr>
+            <tr><td><code>arp -a</code></td><td><code>ip neigh</code></td><td>ARP-tabel tonen</td></tr>
+            <tr><td><code>ipconfig /release</code> &amp; <code>/renew</code></td><td><code>dhclient -r</code> &amp; <code>dhclient</code></td><td>Nieuw IP-adres via DHCP</td></tr>
+          </table>
+        </div>
+        <h3>Basis Cisco IOS</h3>
+<pre><code>enable
+configure terminal
+hostname R1
+interface g0/0
+ ip address 192.168.1.1 255.255.255.0
+ no shutdown
+exit
+show ip interface brief
+copy running-config startup-config</code></pre>
+      </section>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">&copy; 2026 Kennisbank</div>
+  </footer>
+</body>
+</html>
