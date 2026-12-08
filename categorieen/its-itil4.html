@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ITS / ITIL 4 | Kennisbank</title>
+  <meta name="description" content="ITIL 4, de 7 practices, servicedesk-inrichting, KPI's, SLA, KTO en TOPdesk (PITS-4).">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/menu.js" defer></script>
+</head>
+<body>
+  <button class="menu-toggle" aria-label="Menu">☰</button>
+
+  <aside class="sidebar">
+    <a href="../index.html" class="logo">Kennisbank</a>
+
+    <ul class="nav">
+      <li><a href="../index.html">Home</a></li>
+    </ul>
+
+    <div class="nav-label">Categorieën</div>
+    <ul class="nav">
+      <li><a href="datacom-networking.html">Networking</a></li>
+      <li><a href="ccna-commands-theorie.html">CCNA Commands &amp; Theorie</a></li>
+      <li><a href="cybersecurity.html">Cybersecurity</a></li>
+      <li>
+        <a href="its-itil4.html" class="active">ITS / ITIL 4</a>
+        <input type="search" class="sidebar-filter" placeholder="Filter onderwerpen..." aria-label="Filter onderwerpen">
+        <ul class="nav subnav">
+          <li><a href="#h1">1. Overzicht Vak ITS (PITS-4 – Casus BRES / Breekgoed)</a></li>
+          <li><a href="#h2">2. ITIL 4 Basistheorie (Kernbegrippen &amp; Modellen)</a></li>
+          <li><a href="#h3">3. De 7 ITIL 4 Practices (Sprint 4 – Opdracht 4-1)</a></li>
+          <li><a href="#h4">4. Implementatievoorstel ITIL 4 Practices – Het "HOE?" (Sprint 4)</a></li>
+          <li><a href="#h5">5. Servicedesk Inrichten &amp; Adviesvoorstel (Sprint 2 – Opdracht 2-1)</a></li>
+          <li><a href="#h6">6. Kengetallen (KPI's), SLA-aanpassingen &amp; Standaardwijzigingen (Sprint 2-2 &amp; 3-1)</a></li>
+          <li><a href="#h7">7. Klanttevredenheidsonderzoek – KTO (Sprint 3 – Opdracht 3-2)</a></li>
+          <li><a href="#h8">8. Informatieanalyse, Mindmap &amp; TOPdesk (Sprint 1 &amp; Sprint 3-3)</a></li>
+          <li><a href="#h9">9. Veelgemaakte Examen- &amp; Praktijkfouten (Quick-Check)</a></li>
+        </ul>
+      </li>
+      <li><span>Programmeren <small>· binnenkort</small></span></li>
+      <li><span>Besturingssystemen <small>· binnenkort</small></span></li>
+      <li><span>Hardware <small>· binnenkort</small></span></li>
+      <li><span>Databases <small>· binnenkort</small></span></li>
+      <li><span>Cloud &amp; Virtualisatie <small>· binnenkort</small></span></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <article class="content">
+      <h1 class="page-title">ITS – ITIL 4 &amp; Servicedesk</h1>
+      <p class="page-intro">ITIL 4, de 7 practices, servicedesk-inrichting, KPI's, SLA, KTO en TOPdesk (PITS-4).</p>
+      <div class="note">Leer- en naslagwerk op basis van ITIL 4 en de PITS-4 projectopdrachten (Sprint 1 t/m 4, Deltion College – Profiel IT Expert, casus BRES / Breekgoed).</div>
+
+      <section id="h1">
+        <h2>1. Overzicht Vak ITS (PITS-4 – Casus BRES / Breekgoed)</h2>
+        <h3>Casuscontext</h3>
+        <ul>
+          <li><strong>Organisatie</strong>: BRES / Breekgoed (meerdere locaties). <strong>Opdrachtgever / Project Owner</strong>: dhr. Groenendijk (en directie / IT-management).</li>
+          <li><strong>Kernproblemen uit de casus</strong>:
+            <ul>
+              <li>Wisselende werkwijzen en afspraken per locatie over meldingen en de tool (TOPdesk).</li>
+              <li>Meldingen blijven te lang open staan; twijfel over het oplossend vermogen van de servicedesk.</li>
+              <li>Gebrekkige communicatie richting gebruikers over voortgang en status.</li>
+              <li>Geen duidelijke <strong>SLA-afspraken</strong>, geen <strong>KPI's</strong> of meetprocedures vastgelegd.</li>
+              <li>Service requests hebben geen heldere instructies/autorisatie en worden niet gestandaardiseerd.</li>
+              <li>Alle wijzigingen worden als <strong>normale wijziging</strong> behandeld, waardoor kleine, risicoloze wijzigingen veel te traag gaan.</li>
+            </ul>
+          </li>
+        </ul>
+        <h3>Overzicht Sprints 1 t/m 4</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Sprint</th><th>Tijd</th><th>Opdrachten</th><th>Product / Beoordeling</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Sprint 1</strong></td><td>4 weken</td><td>1-1 Informatieanalyse (Mindmap), 1-2 Gebruikersinstructie behandelaars TOPdesk, 1-3 TOPdesk oefenen, 1-4 Sprint Review</td><td>2 cijfers: (opdrachten / 2) + Sprint Review filmpje (max. 10 min)</td></tr>
+              <tr><td><strong>Sprint 2</strong></td><td>4 weken</td><td>2-1 Servicedesk adviesvoorstel (3 adviezen), 2-2 Kengetallen (<code>Kengetallen BRES.xlsx</code>) &amp; KPI-advies, 2-3 Sprint Review</td><td>2 cijfers: (opdrachten / 2) + Groepspresentatie (max. 12–15 min, ~3 min p.p.)</td></tr>
+              <tr><td><strong>Sprint 3</strong></td><td>3 weken</td><td>3-1 Verbetervoorstel SLA (punt 3.7 KPI's &amp; 3.8 Standaardwijzigingen), 3-2 Klanttevredenheidsonderzoek (KTO) + enquête, 3-3 TOPdesk Toets</td><td>2 cijfers: (opdrachten / 2) + TOPdesk Toets (individuele skills)</td></tr>
+              <tr><td><strong>Sprint 4</strong></td><td>3 weken</td><td>4-1 Adviesvoorstel &amp; Implementatieplan van 7 ITIL 4 practices, 4-2 Sprint Review</td><td>2 cijfers: Adviesvoorstel (individueel) + Presentatie (team &amp; individu, max. 12 min)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="h2">
+        <h2>2. ITIL 4 Basistheorie (Kernbegrippen &amp; Modellen)</h2>
+        <h3>Wat is ITIL 4 &amp; Service Management?</h3>
+        <ul>
+          <li><strong>ITIL 4 (Information Technology Infrastructure Library)</strong> is het wereldwijde raamwerk van best practices voor <strong>IT Service Management (ITSM)</strong>.</li>
+          <li><strong>Service Management</strong>: gespecialiseerde organisatorische capaciteiten om <strong>waarde (value)</strong> voor klanten te leveren in de vorm van diensten.</li>
+          <li><strong>Kernprincipe</strong>: Waarde wordt altijd <strong>geco-creëerd (co-creation of value)</strong> tussen dienstverlener (IT) en afnemer (klant/gebruiker).</li>
+        </ul>
+        <h3>Kernbegrippen</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Begrip</th><th>Betekenis</th><th>Voorbeeld</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Service</strong></td><td>Een middel om waardecreatie mogelijk te maken door het faciliteren van <strong>outcomes</strong> die klanten willen bereiken, zonder dat zij specifieke kosten en risico's beheren.</td><td>Een werkende e-maildienst of wifi-netwerk op alle locaties.</td></tr>
+              <tr><td><strong>Output vs Outcome</strong></td><td><strong>Output</strong> = tastbaar resultaat/product van een activiteit. <strong>Outcome</strong> = wat de gebruiker ermee bereikt.</td><td>Output: rapportage of nieuwe laptop. Outcome: medewerker kan direct thuiswerken.</td></tr>
+              <tr><td><strong>Utility</strong> (<em>Fit for purpose</em>)</td><td><strong>Wat</strong> de service doet (functionaliteit). Ondersteunt de prestatie of neemt beperkingen weg.</td><td>Een laptop heeft Office en toegang tot het netwerk.</td></tr>
+              <tr><td><strong>Warranty</strong> (<em>Fit for use</em>)</td><td><strong>Hoe</strong> de service presteert (garantie): beschikbaarheid, capaciteit, continuïteit, security.</td><td>De laptop is snel, veilig en de servicedesk helpt binnen 15 min bij storingen.</td></tr>
+              <tr><td><strong>Customer / User / Sponsor</strong></td><td><strong>Customer</strong>: bepaalt eisen &amp; SLA. <strong>User</strong>: gebruikt de dienst dagelijks. <strong>Sponsor</strong>: keurt budget goed.</td><td>Directie (Sponsor), Afdelingshoofd (Customer), Zorgmedewerker (User).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          <p><strong>Waarde = Utility + Warranty</strong>: Alleen als iets én functioneel werkt én betrouwbaar/veilig is, levert het waarde op.</p>
+        </div>
+        <h3>De 4 Dimensies van Service Management (en PESTLE)</h3>
+        <p>Voor een goed werkende dienst moeten alle vier dimensies in balans zijn (beïnvloed door <strong>PESTLE</strong>: <em>Political, Economic, Social, Technological, Legal, Environmental</em>):</p>
+        <ol>
+          <li><strong>Organizations and People</strong>: rollen, verantwoordelijkheden, vaardigheden, organisatiestructuur en cultuur.</li>
+          <li><strong>Information and Technology</strong>: kennisbanken, CMDB, ITSM-tooling (TOPdesk), monitoring, netwerk &amp; software.</li>
+          <li><strong>Partners and Suppliers</strong>: externe leveranciers, contracten (Underpinning Contracts) en samenwerking.</li>
+          <li><strong>Value Streams and Processes</strong>: hoe activiteiten, workflows en procedures (zoals de 7 practices) samenwerken om waarde te leveren.</li>
+        </ol>
+        <h3>Service Value System (SVS) &amp; Service Value Chain (SVC)</h3>
+        <ul>
+          <li><strong>SVS</strong> laat zien hoe een <strong>Opportunity / Demand</strong> (vraag/behoefte) via Guiding Principles, Governance, Service Value Chain, Practices en Continual Improvement wordt omgezet in <strong>Value</strong>.</li>
+          <li><strong>Service Value Chain (SVC)</strong> is het kloppend hart van het SVS en bestaat uit <strong>6 activiteiten</strong>:
+            <ol>
+              <li><strong>Plan</strong>: gedeeld begrip van visie, doelen en verbeterrichting.</li>
+              <li><strong>Improve</strong>: continu verbeteren van diensten en practices.</li>
+              <li><strong>Engage</strong>: contact met stakeholders/gebruikers (zoals de Servicedesk!).</li>
+              <li><strong>Design &amp; Transition</strong>: diensten ontwerpen/aanpassen zodat ze aan eisen voldoen (o.a. Change Enablement).</li>
+              <li><strong>Obtain / Build</strong>: componenten aanschaffen of bouwen zodat ze beschikbaar zijn.</li>
+              <li><strong>Deliver &amp; Support</strong>: diensten dagelijks leveren en ondersteunen volgens afspraken (o.a. Incident &amp; Request Management).</li>
+            </ol>
+          </li>
+        </ul>
+        <h3>De 7 Guiding Principles (Leidende Principes)</h3>
+        <ol>
+          <li><strong>Focus on value</strong>: alles wat IT doet moet direct of indirect waarde toevoegen voor de gebruiker/organisatie.</li>
+          <li><strong>Start where you are</strong>: gooi niet alles weg; onderzoek eerst wat er al is (TOPdesk, bestaande processen) en bouw daarop voort.</li>
+          <li><strong>Progress iteratively with feedback</strong>: werk in kleine stappen (sprints) en verzamel direct feedback.</li>
+          <li><strong>Collaborate and promote visibility</strong>: werk samen tussen 1e/2e/3e lijn en gebruikers, en maak voortgang zichtbaar.</li>
+          <li><strong>Think and work holistically</strong>: bekijk het geheel (alle 4 dimensies), niet één los onderdeel.</li>
+          <li><strong>Keep it simple and practical</strong>: schrap overbodige stappen; complexe procedures worden in de praktijk genegeerd.</li>
+          <li><strong>Optimize and automate</strong>: optimaliseer eerst het proces en automatiseer daarna repeterende taken (bijv. standaardwijzigingen of selfservice).</li>
+        </ol>
+        <h3>Continual Improvement Model (7 stappen)</h3>
+        <ol>
+          <li><em>What is the vision?</em> → 2. <em>Where are we now?</em> → 3. <em>Where do we want to be?</em> → 4. <em>How do we get there?</em> → 5. <em>Take action</em> → 6. <em>Did we get there?</em> → 7. <em>How do we keep the momentum going?</em></li>
+        </ol>
+      </section>
+      <section id="h3">
+        <h2>3. De 7 ITIL 4 Practices (Sprint 4 – Opdracht 4-1)</h2>
+        <div class="note">
+          <p>In Opdracht 4-1 moet je voor het IT-management alle <strong>7 practices</strong> uitwerken op de vaste onderdelen: <strong>Doel</strong>, <strong>Omschrijving &amp; procedures</strong>, <strong>Procesflow</strong>, <strong>Taken/activiteiten</strong>, <strong>Begrippen</strong> en <strong>KPI's, Metrics &amp; Rapportages</strong>.</p>
+        </div>
+        <h3>Practice 1: Service Configuration Management (<em>Configurationmanagement</em>)</h3>
+        <ul>
+          <li><strong>Doel</strong>: Zorgen dat juiste en betrouwbare informatie over de configuratie van diensten en alle <strong>CI's (Configuration Items)</strong> die deze ondersteunen beschikbaar is, wanneer en waar dat nodig is.</li>
+          <li><strong>Omschrijving &amp; procedures</strong>: Alle hard- en software, documenten en services die onder beheer vallen worden geregistreerd als CI's met hun onderlinge <strong>relaties</strong> in de <strong>CMDB</strong>. Procedures regelen: <em>identificeren</em> van CI's, <em>vastleggen/beheren</em> via Change Enablement, <em>statusrapportage</em> en <em>verificatie/audits</em> (klopt de CMDB nog met de werkelijkheid?).</li>
+          <li><strong>Procesflow</strong>:
+            <p><code>CI in dienst/aankoop → Registreren in CMDB (eigenaar, type, locatie) → Relaties koppelen (bijv. Server ↔ Applicatie) → Wijziging via Change Enablement → Periodieke CMDB-audit → Uit dienst (Retire/Archive)</code></p>
+          </li>
+          <li><strong>Taken / activiteiten</strong>:
+            <ul>
+              <li>Bepalen van het detailniveau (scope: wat is wel/niet een CI).</li>
+              <li>Aanmaken, bijwerken en archiveren van CI-kaarten in TOPdesk.</li>
+              <li>Koppelen van CI's aan incidenten, problems en changes (impactanalyse).</li>
+              <li>Uitvoeren van fysieke of geautomatiseerde audits (netwerkscan vs CMDB).</li>
+            </ul>
+          </li>
+          <li><strong>Begrippen</strong>:
+            <ul>
+              <li><strong>CI (Configuration Item)</strong>: elk onderdeel dat beheerd moet worden om een IT-dienst te leveren (laptop, server, switch, licentie, SLA).</li>
+              <li><strong>CMDB (Configuration Management Database)</strong>: centrale database waarin alle CI's en hun onderlinge relaties staan.</li>
+              <li><strong>CMS (Configuration Management System)</strong>: overkoepelend systeem van tools/CMDB's.</li>
+              <li><strong>Baseline</strong>: vastgelegde, goedgekeurde configuratie van een dienst/CI als referentiepunt.</li>
+            </ul>
+          </li>
+          <li><strong>KPI's, Metrics &amp; Rapportages</strong>:
+            <ul>
+              <li><em>KPI</em>: Betrouwbaarheid van de CMDB (&gt; 98% overeenkomst bij audit). <em>Metrics</em>: aantal afwijkingen per audit, % incidenten/changes gekoppeld aan een CI, aantal "wees-CI's" zonder eigenaar.</li>
+              <li><em>Rapportage</em>: maandelijkse CMDB-auditrapportage + overzicht afgeschreven/ontbrekende assets.</li>
+            </ul>
+          </li>
+        </ul>
+        <h3>Practice 2: Service Request Management (<em>Request fulfilment</em>)</h3>
+        <ul>
+          <li><strong>Doel</strong>: De afgesproken kwaliteit van een dienst ondersteunen door alle vooraf gedefinieerde, door de gebruiker geïnitieerde <strong>service requests</strong> op een effectieve en gebruiksvriendelijke manier af te handelen.</li>
+          <li><strong>Omschrijving &amp; procedures</strong>: Verzoeken die <strong>geen verstoring</strong> zijn (bijv. wachtwoordreset, nieuw account, toegang tot map, nieuwe muis) worden via standaardformulieren (SelfServiceDesk / Service Catalogus) ingediend. De procedure regelt automatische of snelle <strong>autorisatie</strong>, toewijzing via vaste werkstromen (<strong>standaardisatie</strong>) en afsluiting na bevestiging.</li>
+          <li><strong>Procesflow</strong>:
+            <p><code>Verzoek via SelfServiceDesk/Telefoon → Registratie &amp; Categorisatie → Controle op standaard instructie/Service Catalogus → Autorisatie (indien nodig, bijv. manager) → Uitvoering (1e lijn of geautomatiseerd) → Verificatie &amp; Afsluiten</code></p>
+          </li>
+          <li><strong>Taken / activiteiten</strong>:
+            <ul>
+              <li>Opstellen en onderhouden van de <strong>Service Catalogus</strong> met heldere doorlooptijden.</li>
+              <li>Standaardiseren van veelvoorkomende requests met stappenplannen/sjablonen in TOPdesk.</li>
+              <li>Controleren van bevoegdheden/autorisatie voordat uitvoering start.</li>
+              <li>Informeren van de aanvrager over status en oplevering.</li>
+            </ul>
+          </li>
+          <li><strong>Begrippen</strong>:
+            <ul>
+              <li><strong>Service Request</strong>: formeel verzoek van een gebruiker om iets te leveren (informatie, advies, standaardwijziging of toegang).</li>
+              <li><strong>Service Catalogus</strong>: gestructureerd overzicht van alle beschikbare IT-diensten en standaardverzoeken voor gebruikers.</li>
+              <li><strong>Standaardisatie</strong>: vaste formulieren, autorisatieregels en werkinstructies per aanvraagtype.</li>
+            </ul>
+          </li>
+          <li><strong>KPI's, Metrics &amp; Rapportages</strong>:
+            <ul>
+              <li><em>KPI</em>: % Service Requests binnen afgesproken SLA-tijd afgehandeld (bijv. ≥ 90%). <em>Metrics</em>: gemiddelde doorlooptijd per requesttype, % via SelfServiceDesk ingediend, backlog openstaande requests.</li>
+              <li><em>Rapportage</em>: wekelijkse/maandelijkse request-rapportage (top 5 aanvragen, doorlooptijd vs norm).</li>
+            </ul>
+          </li>
+        </ul>
+        <h3>Practice 3: Incident Management (<em>Incidentmanagement</em>)</h3>
+        <ul>
+          <li><strong>Doel</strong>: De negatieve impact van incidenten minimaliseren door de normale dienstverlening <strong>zo snel mogelijk te herstellen</strong> (binnen de afgesproken SLA-tijden).</li>
+          <li><strong>Omschrijving &amp; procedures</strong>: Zodra een verstoring optreedt, wordt deze geregistreerd, geclassificeerd en geprioriteerd op basis van <strong>Impact × Urgentie</strong>. De 1e lijn probeert direct op te lossen (First Time Fix) met behulp van de Kennisbank of een <strong>workaround</strong>. Lukt dit niet, dan volgt escalatie naar de 2e of 3e lijn. Bij grote impact start de <strong>Major Incident-procedure</strong>.</li>
+          <li><strong>Procesflow</strong>:
+            <p><code>Detectie (Gebruiker/Event) → Registratie &amp; Classificatie → Prioritering (Impact × Urgentie) → Diagnose (Kennisbank/CMDB) → Opgelost in 1e lijn? (Ja → Herstel &amp; Sluiten | Nee → Escalatie 2e/3e lijn) → Gebruiker bevestigt → Afsluiten</code></p>
+          </li>
+        </ul>
+        <p><strong>Prioriteitsmatrix (Impact × Urgentie):</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Impact ↓ / Urgentie →</th><th>Hoog (Direct)</th><th>Gemiddeld</th><th>Laag</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Hoog (Organisatiebreed)</strong></td><td><strong>P1 (Kritiek)</strong> – bijv. 1 uur</td><td><strong>P2 (Hoog)</strong> – bijv. 4 uur</td><td><strong>P3 (Normaal)</strong></td></tr>
+              <tr><td><strong>Gemiddeld (Afdeling/Team)</strong></td><td><strong>P2 (Hoog)</strong></td><td><strong>P3 (Normaal)</strong> – bijv. 1 dag</td><td><strong>P4 (Laag)</strong></td></tr>
+              <tr><td><strong>Laag (Individueel)</strong></td><td><strong>P3 (Normaal)</strong></td><td><strong>P4 (Laag)</strong> – bijv. 3 dagen</td><td><strong>P5 (Planning)</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Taken / activiteiten</strong>:
+            <ul>
+              <li>Registreren van alle meldingen (ook telefoontjes, geen spookmeldingen).</li>
+              <li>Categoriseren, prioriteit bepalen en koppelen aan CI/melder.</li>
+              <li>Eerste diagnose stellen, Kennisbank raadplegen/vullen en status communiceren.</li>
+              <li>Escaleren, oplossing verifiëren bij de melder en formeel afsluiten.</li>
+            </ul>
+          </li>
+          <li><strong>Begrippen</strong>:
+            <ul>
+              <li><strong>Incident</strong>: een ongeplande onderbreking of kwaliteitsvermindering van een IT-dienst.</li>
+              <li><strong>Workaround</strong>: tijdelijke oplossing die de hinder voor de gebruiker wegneemt (de onderliggende oorzaak blijft nog bestaan).</li>
+              <li><strong>Major Incident</strong>: incident met zeer grote bedrijfsimpact waarvoor direct een apart crisisteam/procedure start.</li>
+              <li><strong>Functionele escalatie</strong>: doorschuiven naar specialisten met meer technische kennis (1e → 2e → 3e lijn).</li>
+              <li><strong>Hiërarchische escalatie</strong>: inschakelen van management bij dreigende SLA-overschrijding of hoog conflict.</li>
+              <li><strong>First Time Fix (FTF)</strong>: direct bij het eerste contact opgelost door de 1e lijn zonder doorzetten.</li>
+            </ul>
+          </li>
+          <li><strong>KPI's, Metrics &amp; Rapportages</strong>:
+            <ul>
+              <li><em>KPI</em>: % incidenten binnen SLA opgelost, FTF-percentage, klanttevredenheid. <em>Metrics</em>: gemiddelde oplostijd (MTTR) per prioriteit, aantal re-assignments (doorzettingen), aantal heropende tickets.</li>
+              <li><em>Rapportage</em>: wekelijkse incidentrapportage per locatie/categorie + SLA-overschrijdingen.</li>
+            </ul>
+          </li>
+        </ul>
+        <h3>Practice 4: Change Enablement / Change Control (<em>Changemanagement</em>)</h3>
+        <ul>
+          <li><strong>Doel</strong>: Het maximaliseren van het aantal <strong>succesvolle</strong> wijzigingen aan diensten en producten door risico's goed te beoordelen, wijzigingen te autoriseren en de planning te bewaken.</li>
+          <li><strong>Omschrijving &amp; procedures</strong>: Alle aanpassingen aan de productieomgeving lopen via een <strong>RFC (Request for Change)</strong>. Om snelheid én veiligheid te combineren kent ITIL drie typen wijzigingen met elk een eigen autorisatieniveau (<strong>Change Authority</strong>). Na uitvoering volgt evaluatie (<strong>PIR</strong>).</li>
+          <li><strong>Procesflow</strong>:
+            <p><code>RFC indienen → Registreren &amp; Filteren (type bepalen) → Risk &amp; Impact-analyse (CMDB) → Autorisatie (Pre-approved / Change Manager / CAB / ECAB) → Inplannen in FSC → Bouwen &amp; Testen → Implementeren (incl. Back-out plan gereed) → Review/PIR &amp; Afsluiten</code></p>
+          </li>
+        </ul>
+        <p><strong>De 3 typen wijzigingen (Cruciaal voor Casus BRES!):</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Type</th><th>Kenmerk &amp; Risico</th><th>Autorisatie</th><th>Voorbeeld</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Standaardwijziging</strong> (<em>Standard Change</em>)</td><td>Laag risico, vaak voorkomend, vooraf gedocumenteerde procedure</td><td><strong>Vooraf goedgekeurd</strong> (geen losse CAB-goedkeuring meer nodig)</td><td>Extra geheugen plaatsen volgens checklist, standaard printer toevoegen</td></tr>
+              <tr><td><strong>Normale wijziging</strong> (<em>Normal Change</em>)</td><td>Gemiddeld tot hoog risico, niet-alledaags</td><td><strong>Change Authority / CAB</strong> beoordeelt impact, kosten en planning</td><td>Nieuwe server uitrollen, migratie naar nieuw VLAN/firewall</td></tr>
+              <tr><td><strong>Noodwijziging</strong> (<em>Emergency Change</em>)</td><td>Zeer urgent (bijv. kritiek beveiligingslek of Major Incident)</td><td><strong>ECAB</strong> (Emergency CAB / aangewezen manager), versneld achteraf documenteren</td><td>Direct patchen zero-day lek, spoedherstel uitgevallen core-router</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Taken / activiteiten</strong>:
+            <ul>
+              <li>Beoordelen van RFC's op volledigheid, risico, impact (via CMDB) en <strong>back-out plan</strong> (terugvalplan).</li>
+              <li>Opstellen van standaardprocedures voor standaardwijzigingen (koppeling naar punt 3.8 SLA!).</li>
+              <li>Voorzitten van het <strong>CAB</strong> en bijhouden van het <strong>Change Schedule (FSC)</strong>.</li>
+              <li>Evalueren van uitgevoerde changes (Post-Implementation Review).</li>
+            </ul>
+          </li>
+          <li><strong>Begrippen</strong>:
+            <ul>
+              <li><strong>Change</strong>: toevoegen, wijzigen of verwijderen van iets dat direct of indirect invloed heeft op een dienst.</li>
+              <li><strong>RFC (Request for Change)</strong>: formeel voorstel voor een wijziging.</li>
+              <li><strong>CAB (Change Advisory Board)</strong>: adviesgroep die normale wijzigingen beoordeelt op risico en impact.</li>
+              <li><strong>Change Schedule (FSC)</strong>: planning/kalender van alle goedgekeurde wijzigingen (voorkomt botsende changes).</li>
+              <li><strong>Back-out / Rollback plan</strong>: plan om terug te keren naar de oude situatie als de change mislukt.</li>
+              <li><strong>PIR (Post-Implementation Review)</strong>: evaluatie achteraf of de wijziging geslaagd is.</li>
+            </ul>
+          </li>
+          <li><strong>KPI's, Metrics &amp; Rapportages</strong>:
+            <ul>
+              <li><em>KPI</em>: % succesvolle wijzigingen zonder verstoring (&gt; 95%), % standaardwijzigingen vs normale wijzigingen. <em>Metrics</em>: aantal veroorzaakte incidenten door changes, aantal noodwijzigingen, gemiddelde doorlooptijd per changetype.</li>
+              <li><em>Rapportage</em>: wekelijkse Change Schedule + maandelijkse rapportage mislukte/teruggedraaide changes.</li>
+            </ul>
+          </li>
+        </ul>
+        <h3>Practice 5: Problem Management (<em>Problemmanagement</em>)</h3>
+        <ul>
+          <li><strong>Doel</strong>: De kans op en impact van incidenten verkleinen door <strong>werkelijke onderliggende oorzaken (root causes)</strong> te achterhalen en workarounds of permanente oplossingen te beheren.</li>
+          <li><strong>Omschrijving &amp; procedures</strong>: Werkt <strong>reactief</strong> (naar aanleiding van terugkerende incidenten of een Major Incident) en <strong>proactief</strong> (trendanalyse in rapportages vóórdat gebruikers klagen). Zodra de oorzaak bekend is wordt het probleem een <strong>Known Error</strong> in de <strong>KEDB</strong>. Voor een structurele aanpassing aan de omgeving dient Problem Management een <strong>RFC</strong> in bij Change Enablement.</li>
+          <li><strong>Procesflow</strong>:
+            <p><code>Problem detecteren (trend/Major Incident) → Registreren &amp; Prioriteren → Onderzoek &amp; Root Cause Analysis (5-Why / Visgraat) → Workaround vastleggen → Known Error in KEDB → Oplossing vereist aanpassing? (RFC naar Change Enablement) → Structureel opgelost → Afsluiten</code></p>
+          </li>
+          <li><strong>Taken / activiteiten</strong>:
+            <ul>
+              <li>Analyseren van incidentrapportages (wekelijkse trends) om herhalende storingen te spotten.</li>
+              <li>Uitvoeren van Root Cause Analysis (RCA).</li>
+              <li>Documenten van werkbare workarounds voor de 1e lijn (Kennisbank / KEDB).</li>
+              <li>Aanvragen van definitieve oplossingen via Change Enablement.</li>
+            </ul>
+          </li>
+          <li><strong>Begrippen</strong>:
+            <ul>
+              <li><strong>Problem</strong>: de (vaak nog onbekende) onderliggende oorzaak van één of meer incidenten.</li>
+              <li><strong>Known Error</strong>: een problem waarvan de root cause is vastgesteld en waarvoor een workaround bestaat.</li>
+              <li><strong>KEDB (Known Error Database)</strong>: database waarin bekende fouten en hun workarounds staan (in TOPdesk vaak onderdeel van Kennisbeheer).</li>
+              <li><strong>RCA (Root Cause Analysis)</strong>: onderzoeksmethode (bijv. 5x Waarom, Ishikawa/visgraatdiagram) naar de echte bronoorzaak.</li>
+            </ul>
+          </li>
+          <li><strong>KPI's, Metrics &amp; Rapportages</strong>:
+            <ul>
+              <li><em>KPI</em>: daling van het aantal terugkerende incidenten, aantal geregistreerde Known Errors met bruikbare workaround. <em>Metrics</em>: gemiddelde doorlooptijd van een problem, % opgeloste problems, aantal incidenten voorkomen door proactief problem management.</li>
+              <li><em>Rapportage</em>: maandelijkse trend- en root-cause rapportage voor IT-management en servicedesk.</li>
+            </ul>
+          </li>
+        </ul>
+        <h3>Practice 6: Monitoring and Event Management (<em>Event management</em>)</h3>
+        <ul>
+          <li><strong>Doel</strong>: Systematisch observeren van diensten en CI's, en het vastleggen en rapporteren van toestandsveranderingen (<strong>events</strong>) zodat tijdig actie wordt ondernomen (vaak vóórdat gebruikers iets merken).</li>
+          <li><strong>Omschrijving &amp; procedures</strong>: Monitoringtools bewaken servers, netwerkapparatuur en applicaties continu. Binnenkomende meldingen worden gefilterd en gecorreleerd in drie categorieën. Op basis van regels wordt automatisch een logregel geschreven, een incident aangemaakt in TOPdesk of een script gestart.</li>
+          <li><strong>Procesflow</strong>:
+            <p><code>Monitoring-agent meet drempelwaarde → Event gegenereerd → Event-correlatie &amp; filtering (ruis weghalen) → Classificatie (Informational / Warning / Exception) → Automatische actie (Log / Incident / Escalatie / Auto-herstel) → Review</code></p>
+          </li>
+        </ul>
+        <p><strong>De 3 typen Events:</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Type Event</th><th>Betekenis</th><th>Actie</th><th>Voorbeeld</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Informational</strong></td><td>Normale gebeurtenis binnen verwachte grenzen</td><td>Alleen loggen voor rapportage/audit</td><td>Gebruiker ingelogd, automatische backup succesvol afgerond</td></tr>
+              <tr><td><strong>Warning</strong></td><td>Drempelwaarde nadert; nog geen storing, maar actie gewenst</td><td>Waarschuwing naar beheer / preventief incident of problem</td><td>Schijfruimte op <code>NAS01</code> is 85% vol, CPU-piek houdt langer aan</td></tr>
+              <tr><td><strong>Exception</strong></td><td>Abnormale situatie / storing; SLA wordt geraakt</td><td>Direct <strong>Incident</strong> aanmaken &amp; alarmeren</td><td>Webserver down, switchpoort uitgevallen, backup mislukt</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Taken / activiteiten</strong>:
+            <ul>
+              <li>Bepalen welke CI's en drempelwaarden (thresholds) gemonitord moeten worden.</li>
+              <li>Instellen van filters zodat de servicedesk niet overspoeld wordt door valse alarmen (<em>alert fatigue</em>).</li>
+              <li>Koppelen van monitoring-alerts aan automatische ticketcreatie in TOPdesk.</li>
+            </ul>
+          </li>
+          <li><strong>Begrippen</strong>:
+            <ul>
+              <li><strong>Event</strong>: elke waarneembare toestandsverandering die van belang is voor het beheer van een CI of dienst.</li>
+              <li><strong>Monitoring</strong>: actief en continu meten van beschikbaarheid, performance en capaciteit.</li>
+              <li><strong>Threshold (Drempelwaarde)</strong>: grenswaarde waarbij een event omslaat van normaal naar Warning of Exception.</li>
+            </ul>
+          </li>
+          <li><strong>KPI's, Metrics &amp; Rapportages</strong>:
+            <ul>
+              <li><em>KPI</em>: % incidenten dat proactief via monitoring wordt ontdekt vóórdat de gebruiker belt. <em>Metrics</em>: aantal valse alarmen (false positives), reactietijd op Exception-events, beschikbaarheidspercentage van kritieke CI's (uptime).</li>
+              <li><em>Rapportage</em>: dagelijkse/maandelijkse beschikbaarheids- en capaciteitsrapportages.</li>
+            </ul>
+          </li>
+        </ul>
+        <h3>Practice 7: Service Level Management (<em>SLM</em>)</h3>
+        <ul>
+          <li><strong>Doel</strong>: Duidelijke bedrijfsdoelen stellen voor serviceniveaus en zorgen dat het leveren van diensten aantoonbaar wordt gemeten, bewaakt en gerapporteerd aan deze doelen.</li>
+          <li><strong>Omschrijving &amp; procedures</strong>: SLM is de brug tussen IT en de business (dhr. Groenendijk / locatiemanagers). Samen worden haalbare en meetbare afspraken vastgelegd in de <strong>SLA</strong>. Achterliggende interne teams krijgen een <strong>OLA</strong> en externe leveranciers een <strong>UC</strong>. Periodiek vinden <strong>SLA-reviews</strong> plaats; bij achterblijven volgt een verbeterplan (<strong>SIP</strong>).</li>
+          <li><strong>Procesflow</strong>:
+            <p><code>Behoefte klant inventariseren (SLR) → Onderhandelen (met OLA/UC checks) → SLA opstellen &amp; ondertekenen → Diensten meten (KPI&#x27;s &amp; KTO) → Periodieke rapportage &amp; SLA-review met klant → Bij afwijking: SIP (Service Improvement Plan)</code></p>
+          </li>
+          <li><strong>Taken / activiteiten</strong>:
+            <ul>
+              <li>Opstellen, onderhouden en updaten van de SLA (zoals punt 3.7 &amp; 3.8 in SLA Breekgoed).</li>
+              <li>Verzamelen van feedback (SLA-gesprekken en KTO) om het <strong>Watermelon-effect</strong> te voorkomen.</li>
+              <li>Bewaken van onderliggende OLA's en UC's zodat deze op de SLA aansluiten (als SLA 4 uur is, mag OLA van 2e lijn niet 8 uur zijn).</li>
+            </ul>
+          </li>
+          <li><strong>Begrippen</strong>:
+            <ul>
+              <li><strong>SLA (Service Level Agreement)</strong>: formele overeenkomst tussen IT-dienstverlener en <strong>klant</strong> over o.a. openingstijden, respons- en oplostijden en KPI's.</li>
+              <li><strong>OLA (Operational Level Agreement)</strong>: interne werkafspraak tussen <strong>IT-teams onderling</strong> (bijv. 1e lijn servicedesk en 2e lijn systeembeheer).</li>
+              <li><strong>UC (Underpinning Contract)</strong>: formeel contract met een <strong>externe leverancier</strong> (bijv. ISP of hardware-leverancier) dat aansluit op de SLA.</li>
+              <li><strong>SLR (Service Level Requirements)</strong>: de wensen en eisen van de klant voordat de SLA wordt getekend.</li>
+              <li><strong>SIP (Service Improvement Plan)</strong>: formeel plan om achterblijvende serviceniveaus weer op norm te krijgen.</li>
+              <li><strong>Watermelon-effect</strong>: aan de buitenkant (alle SLA-cijfers) lijkt alles <em>groen</em>, maar vanbinnen (ervaring van de gebruikers / KTO) is de dienstverlening <em>rood</em> omdat verkeerde metrics gemeten worden.</li>
+            </ul>
+          </li>
+          <li><strong>KPI's, Metrics &amp; Rapportages</strong>:
+            <ul>
+              <li><em>KPI</em>: % behaalde SLA-doelstellingen, klanttevredenheidsscore (KTO). <em>Metrics</em>: aantal SLA-breaches per categorie/locatie, aantal actieve SIP-acties, % op tijd afgehandelde reviewgesprekken.</li>
+              <li><em>Rapportage</em>: maandelijkse/kwartaal SLA-rapportage besproken met de opdrachtgever.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+      <section id="h4">
+        <h2>4. Implementatievoorstel ITIL 4 Practices – Het "HOE?" (Sprint 4)</h2>
+        <div class="note">
+          <p>In het tweede deel van Opdracht 4-1 geef je het IT-management concrete handvatten om de 7 practices uit te rollen door alle <strong>8 "HOE?"-vragen</strong> te beantwoorden.</p>
+        </div>
+        <h3>De 8 verplichte vragen uitgewerkt (Kader voor BRES / Breekgoed)</h3>
+        <ol>
+          <li><strong>Waarom? (Doel)</strong>
+            <ul>
+              <li>Eenduidige werkwijze over alle locaties, kortere doorlooptijden van meldingen en standaardwijzigingen, hogere First Time Fix, betere communicatie met gebruikers en meetbare sturing via SLA en KPI's.</li>
+            </ul>
+          </li>
+          <li><strong>Wat? (Resultaten / Deliverables)</strong>
+            <ul>
+              <li>Ingericht TOPdesk-proces voor Incident, Request, Change, Problem &amp; CMDB; vastgestelde SLA (incl. 3.7 en 3.8); werkende IT Service Catalogus; gevulde Kennisbank/KEDB; actieve monitoring met alerts en maandelijkse KPI-rapportages.</li>
+            </ul>
+          </li>
+          <li><strong>Wie? (Rollen &amp; RACI)</strong>
+            <ul>
+              <li><strong>Projectleider / IT-manager</strong> (eindverantwoordelijk, budget &amp; sturing), <strong>Service Level Manager</strong> (SLA/KPI's/KTO), <strong>Process Owners</strong> (per practice), <strong>Servicedeskmedewerkers</strong> (1e lijn), <strong>Systeem-/Netwerkbeheerders</strong> (2e/3e lijn &amp; monitoring), <strong>CAB-leden</strong> en <strong>locatie-ambassadeurs / key users</strong>.</li>
+            </ul>
+          </li>
+          <li><strong>Wanneer? (Gefaseerde planning – voorbeeld 12 weken)</strong>
+            <ul>
+              <li><em>Fase 1 (Week 1–3) – Basis &amp; Stabilisatie</em>: SLA afronden (3.7 &amp; 3.8), Incident- en Request Management + Service Catalogus en werkinstructies standaardiseren.</li>
+              <li><em>Fase 2 (Week 4–7) – Beheer &amp; Grip</em>: CMDB vullen &amp; koppelen (Configuration Mgmt) en Change Enablement (incl. standaardwijzigingen) activeren.</li>
+              <li><em>Fase 3 (Week 8–10) – Proactief</em>: Problem Management (KEDB/trends) en Monitoring &amp; Event Management inrichten + koppelen aan TOPdesk.</li>
+              <li><em>Fase 4 (Week 11–12) – Borging</em>: Eerste KTO, eerste SLA-review met dhr. Groenendijk en bijsturen (Continual Improvement).</li>
+            </ul>
+          </li>
+          <li><strong>Waar? (Locatie / Scope)</strong>
+            <ul>
+              <li>Op de centrale ICT-afdeling / centrale servicedesk én uitgerold naar alle BRES-locaties en de in TOPdesk werkende teams (eventueel eerst pilot op 1 locatie, daarna rest).</li>
+            </ul>
+          </li>
+          <li><strong>Welke wijze? (Aanpak)</strong>
+            <ul>
+              <li><strong>Gefaseerd &amp; iteratief</strong> (ITIL Guiding Principle: <em>Start where you are</em> + <em>Progress iteratively with feedback</em>). Niet alle 7 practices in één keer ("Big Bang"), maar starten met de hoogste pijn (Incident/Request/SLA) en per fase evalueren. Gebruik werkinstructies, korte trainingen per lijn en duidelijke communicatie naar medewerkers.</li>
+            </ul>
+          </li>
+          <li><strong>Waarmee? (Hulpmiddelen &amp; Methoden)</strong>
+            <ul>
+              <li><strong>Tooling</strong>: TOPdesk (behandelaarsgedeelte + SelfServiceDesk + Kennisbank + CMDB + Rapportages), monitoringtool (bijv. PRTG/Zabbix/Nagios gekoppeld aan TOPdesk), Visio voor procesflows, Excel/Power BI voor KPI-dashboards, en MS Teams/Forms voor training &amp; KTO.</li>
+              <li><strong>Methoden</strong>: ITIL 4 Continual Improvement, RACI-matrix, PDCA (Plan-Do-Check-Act).</li>
+            </ul>
+          </li>
+          <li><strong>Whoops! (Risico's &amp; Tegenmaatregelen)</strong></li>
+        </ol>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Risico (<em>Whoops!</em>)</th><th>Kans / Impact</th><th>Tegenmaatregel</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Weerstand bij medewerkers</strong> ("te veel bureaucratie / nieuw gedoe")</td><td>Hoog / Groot</td><td>Betrek sleutelgebruikers vroeg, leg het <em>waarom</em> uit, maak formulieren simpel (<em>Keep it simple</em>) en bied training.</td></tr>
+              <tr><td><strong>Big Bang-falen</strong> (alles tegelijk willen invoeren → chaos)</td><td>Gemiddeld / Groot</td><td>Werk gefaseerd (4 fasen) en start eerst met Incident, Request &amp; SLA.</td></tr>
+              <tr><td><strong>CMDB veroudert direct na vullen</strong></td><td>Hoog / Gemiddeld</td><td>Koppel CMDB verplicht aan Change Enablement (geen change afsluiten zonder CMDB-update) + periodieke audit.</td></tr>
+              <tr><td><strong>Alert fatigue door Event Management</strong></td><td>Hoog / Gemiddeld</td><td>Stel goede filters en drempelwaarden in; maak alleen tickets aan voor echte <em>Exceptions</em>.</td></tr>
+              <tr><td><strong>Geen tijd / capaciteit bij beheerders</strong></td><td>Gemiddeld / Groot</td><td>Reserveer vaste projecturen in de planning en automatiseer eerst de standaardrequests/changes om werkdruk te verlagen.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="h5">
+        <h2>5. Servicedesk Inrichten &amp; Adviesvoorstel (Sprint 2 – Opdracht 2-1)</h2>
+        <h3>Rol van de Servicedesk</h3>
+        <p>De servicedesk is het <strong>Single Point of Contact (SPOC)</strong> tussen de IT-organisatie en alle eindgebruikers. Doel: vragen en verstoringen zo snel mogelijk aannemen, registreren, classificeren en oplossen (of gericht doorzetten) met duidelijke communicatie.</p>
+        <h3>Soorten Servicedesks (Vergelijking)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Type</th><th>Beschrijving</th><th>Voordelen</th><th>Nadelen</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Lokaal</strong></td><td>Op elke vestiging een eigen fysieke desk</td><td>Dicht bij de gebruiker, kent lokale mensen/apparatuur</td><td>Duur (meer FTE's nodig), inconsistente werkwijze &amp; slechte kennisdeling</td></tr>
+              <tr><td><strong>Centraal</strong></td><td>Eén fysieke plek voor alle vestigingen</td><td>Kostenbesparend, eenduidige procedures, betere FTF &amp; bezetting</td><td>Fysieke afstand voor remote locaties (lokaal hand-and-feet werk lastiger)</td></tr>
+              <tr><td><strong>Virtueel</strong></td><td>Medewerkers zitten verspreid (of thuis), maar werken als één desk via telefoon/TOPdesk/Teams</td><td>Zeer flexibel, lagere huisvestingskosten, lokaal aanspreekpunt mogelijk mét centrale sturing</td><td>Vereist goede ICT-tooling, strakke aansturing en goede teamcommunicatie</td></tr>
+              <tr><td><strong>Follow-the-sun</strong></td><td>Meerdere virtuele desks verspreid over tijdzones</td><td>24/7 ondersteuning zonder nachtdiensten</td><td>Alleen zinvol voor internationale organisaties, hoge taal-/overdrachtseisen</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>1e, 2e en 3e lijn + Vaardigheidsniveaus</h3>
+        <ul>
+          <li><strong>1e lijn (Servicedesk)</strong>: Eerste aanspreekpunt (telefoon, mail, SelfServiceDesk). Registreert alles, lost standaardmeldingen/requests op met Kennisbank (doel: hoge FTF, vaak 70–80%) en bewaakt voortgang.</li>
+          <li><strong>2e lijn (Systeem-/Netwerk-/Applicatiebeheerders)</strong>: Behandelt complexere incidenten en problems die de 1e lijn functioneel escaleert, en voert normale changes uit.</li>
+          <li><strong>3e lijn (Specialisten / Externe leveranciers / Ontwikkelaars)</strong>: Diepgaande specialistische problemen, bugs in software, garantie/hardware-leveranciers (UC).</li>
+          <li><strong>Vaardigheidsniveaus (ITIL)</strong>:
+            <ul>
+              <li><em>Call-logging</em>: noteert alleen en zet alles door (slechte FTF, niet aanbevolen).</li>
+              <li><em>Unskilled</em>: gebruikt alleen vaste scripts en checklists.</li>
+              <li><em>Skilled</em> (meest gebruikelijk voor 1e lijn): beschikt over brede IT-basiskennis + Kennisbank om zelfstandig veel op te lossen.</li>
+              <li><em>Expert</em>: diepgaande technische kennis (2e/3e lijn).</li>
+            </ul>
+          </li>
+        </ul>
+        <h3>Verplichte onderdelen in Opdracht 2-1 (3 Adviezen + Vergelijking)</h3>
+        <p>Per advies (3 duidelijk verschillende scenario's, bijv. <em>Advies 1: Centraal 8–17u</em>, <em>Advies 2: Virtueel met verruimde tijden</em>, <em>Advies 3: Hybride/Centraal + lokale ondersteuning op piekdagen</em>) werk je uit:</p>
+        <ol>
+          <li><strong>Soort servicedesk</strong>: keuze + onderbouwing.</li>
+          <li><strong>Openingstijden</strong>: bijv. ma–vr 08:00–17:00, verruimd 07:30–18:00, of weekend/bereikbaarheidsdienst (afgestemd op de zorg/organisatie).</li>
+          <li><strong>Vaardigheidsniveaus</strong>: bijv. verhouding <em>skilled</em> medewerkers in 1e lijn en <em>experts</em> in 2e lijn.</li>
+          <li><strong>Organisatie 1e, 2e en 3e lijn</strong>: wie zit waar, wanneer wordt geëscaleerd en hoe wordt het eigenaarschap bewaakt?</li>
+          <li><strong>Bezettingsplanning (ma t/m zo) &amp; aantal FTE's</strong>:
+            <ul>
+              <li><strong>FTE (Full Time Equivalent)</strong>: <code>1 FTE = volledige werkweek</code> (meestal 36, 38 of 40 uur). Voorbeeld: 2 medewerkers van 20 uur = <code>40 / 40 = 1,0 FTE</code>.</li>
+              <li>Vergeet in een realistische planning niet <strong>ziekte, verlof en training (~15–20% toeslag)</strong> en <strong>pauzes/piekuren</strong> (maandagochtend tussen 08:30–11:00 is het vaak het drukst).</li>
+              <li>Maak een overzichtelijke tabel van <strong>maandag t/m zondag</strong> met bezetting per tijdvak (ochtend/middag/avond) en totale FTE's.</li>
+            </ul>
+          </li>
+          <li><strong>Hulpmiddelen / Tooling</strong>: TOPdesk (SelfServiceDesk, Kennisbank, CMDB), telefoniesysteem (VoIP/wachtrij/ACD), remote support tool (TeamViewer/AnyDesk/MS Quick Assist/Intune), monitoring.</li>
+          <li><strong>Plattegrond</strong>: tekening (Visio/Draw.io) van de servicedeskruimte (ergonomie, akoestiek/belzones, 1e/2e lijn bij elkaar voor snelle overdracht, afsluitbare deur i.v.m. AVG/beveiliging).</li>
+          <li><strong>Taken servicedesk</strong>: aannemen/registreren, classificeren/prioriteren, 1e-lijns oplossen (FTF), informeren/terugkoppelen, escaleren &amp; bewaken, Kennisbank bijwerken, wachtwoordresets &amp; standaard requests uitvoeren.</li>
+        </ol>
+        <h3>Vergelijkingstabel &amp; Eindconclusie (Sjabloon)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Criterium</th><th>Advies 1 (bijv. Centraal basis)</th><th>Advies 2 (bijv. Virtueel verruimd)</th><th>Advies 3 (bijv. Centraal + Bereikbaarheid)</th></tr></thead>
+            <tbody>
+              <tr><td>Soort &amp; Openingstijden</td><td>...</td><td>...</td><td>...</td></tr>
+              <tr><td>Benodigde FTE's</td><td>...</td><td>...</td><td>...</td></tr>
+              <tr><td>Verwachte FTF &amp; Wachttijd</td><td>...</td><td>...</td><td>...</td></tr>
+              <tr><td>Kosten (Laag/Midden/Hoog)</td><td>...</td><td>...</td><td>...</td></tr>
+              <tr><td>Klanttevredenheid &amp; Flexibiliteit</td><td>...</td><td>...</td><td>...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Sluit af met een <strong>Eindconclusie &amp; Aanbeveling</strong>: leg uit welk advies het beste past bij de casus van dhr. Groenendijk (rekening houdend met budget, kwaliteit, locatieverschillen en werkbaarheid).</p>
+      </section>
+      <section id="h6">
+        <h2>6. Kengetallen (KPI's), SLA-aanpassingen &amp; Standaardwijzigingen (Sprint 2-2 &amp; 3-1)</h2>
+        <h3>Verschil KPI vs Metric</h3>
+        <ul>
+          <li><strong>Metric (Kengetal)</strong>: een ruwe meting of getal (bijv. <em>gemiddelde wachttijd = 45 seconden</em>, <em>120 incidenten opgelost</em>).</li>
+          <li><strong>KPI (Key Performance Indicator)</strong>: een belangrijke metric gekoppeld aan een <strong>afgesproken norm/doel</strong> om te beoordelen of het proces goed presteert (bijv. <em>90% van de telefoontjes binnen 30 seconden opgenomen</em>).</li>
+        </ul>
+        <h3>Opdracht 2-2: Kengetallen (<code>Kengetallen BRES.xlsx</code>) analyseren</h3>
+        <p>Werk elke KPI uit in de vaste, overzichtelijke structuur uit de opdracht:</p>
+        <ol>
+          <li><strong>Analyse</strong>: wat zeggen de cijfers uit Excel precies? (Maak berekeningen per locatie/categorie, arceer afwijkingen en voeg printscreens van je Excel-grafieken toe).</li>
+          <li><strong>Conclusie</strong>: wordt de KPI-norm wel of niet gehaald? Waar zitten de grootste uitschieters?</li>
+          <li><strong>Advies</strong>: welke concrete actie lost de afwijking op?</li>
+        </ol>
+        <p><strong>De 5 verplichte BRES-KPI's uit Opdracht 2-2:</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>KPI</th><th>Waarop letten bij analyse</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1</strong></td><td><strong>Doorlooptijd van meldingen</strong> (bereken voor alle locaties in 3 categorieën: <em>a. Kwaliteit en Zorg</em>, <em>b. Services en ondersteunende diensten</em>, <em>c. Externe partijen</em>)</td><td>Vergelijk gemiddelde doorlooptijd / % op tijd per locatie én categorie met de norm. Vaak scoren <em>Externe partijen</em> of bepaalde locaties te hoog door gebrekkige UC-afspraken of overdracht.</td></tr>
+              <tr><td><strong>2</strong></td><td><strong>First Time Fix (FTF) per medewerker</strong></td><td>Haalt elke medewerker de FTF-norm? Grote verschillen tussen medewerkers wijzen op gebrek aan Kennisbankgebruik, coaching of verkeerd vaardigheidsniveau.</td></tr>
+              <tr><td><strong>3</strong></td><td><strong>Aantal doorzettingen (Re-assignments)</strong></td><td>Hoe vaker een ticket heen-en-weer schuift tussen behandelaarsgroepen (<em>pingpong-effect</em>), hoe langer de doorlooptijd en hoe lager de klanttevredenheid.</td></tr>
+              <tr><td><strong>4</strong></td><td><strong>Wachttijd aan de telefoon</strong></td><td>Wordt de norm gehaald over de hele week, of zijn er piekmomenten (bijv. maandagochtend) waarop te weinig mensen beschikbaar zijn?</td></tr>
+              <tr><td><strong>5</strong></td><td><strong>Klanttevredenheid</strong></td><td>Let op het gemiddelde cijfer én op lage scores per locatie (denk aan het <em>Watermelon-effect</em>: gemiddelde lijkt oké, maar één locatie is ontevreden).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Excel-tips</strong>: gebruik <code>=GEMIDDELDE()</code>, <code>=AANTAL.ALS()</code>, <code>=ALS(cel&gt;norm;&quot;Niet gehaald&quot;;&quot;Gehaald&quot;)</code>, Draaitabellen (<em>Pivot Tables</em>) per locatie/categorie, <strong>Voorwaardelijke opmaak</strong> (rood/groen arceren) en staaf-/lijngrafieken voor in het verslag.</li>
+        </ul>
+        <h3>Opdracht 3-1: Aanpassingen in SLA Breekgoed (Punt 3.7 &amp; 3.8)</h3>
+        <h4>Punt 3.7 SLA – Procedure voor meten van KPI's + voorbeelden van Metrics</h4>
+        <p><em>Wat moet er in punt 3.7 staan (HOE gaan we meten?)</em>:</p>
+        <ul>
+          <li><strong>Bron</strong>: gegevens worden automatisch geregistreerd in <strong>TOPdesk</strong> (en het telefoniesysteem/KTO).</li>
+          <li><strong>Frequentie &amp; Verantwoordelijke</strong>: wekelijkse operationele check door de <strong>Servicedesk-coördinator</strong> en maandelijkse/kwartaalrapportage door de <strong>Service Level Manager</strong> richting opdrachtgever (dhr. Groenendijk).</li>
+          <li><strong>Actie bij afwijking</strong>: bij overschrijding van een drempelwaarde wordt de oorzaak geanalyseerd (evt. via Problem Management) en wordt een verbeterplan (<strong>SIP</strong>) opgesteld tijdens het maandelijkse SLA-overleg.</li>
+        </ul>
+        <p><strong>De 5 voorgestelde KPI's uit Opdracht 3-1 met voorbeelden van Metrics (WAT gaan we meten?):</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>KPI (Opdracht 3-1)</th><th>Voorbeeld-Metrics (minimaal 2 per KPI)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1</strong></td><td><strong>Prestatie Servicedesk &amp; medewerkers</strong></td><td>1) <strong>First Time Fix (FTF)</strong> percentage (bijv. ≥ 75%)<br>2) <strong>Gemiddelde telefoonwachttijd</strong> &amp; % gesprekken binnen 30 sec opgenomen<br>3) <strong>Klanttevredenheidsscore</strong> (bijv. ≥ 7,5 of 4/5)</td></tr>
+              <tr><td><strong>2</strong></td><td><strong>Prestatie Incident afhandeling</strong></td><td>1) <strong>% incidenten opgelost binnen SLA-tijd</strong> per prioriteit (P1–P4)<br>2) <strong>Gemiddelde oplostijd (MTTR)</strong> &amp; aantal <strong>re-assignments</strong> (doorzettingen)</td></tr>
+              <tr><td><strong>3</strong></td><td><strong>Prestatie Wijzigingsverzoeken afhandelen</strong></td><td>1) <strong>% succesvolle wijzigingen</strong> zonder nieuwe incidenten (≥ 95%)<br>2) <strong>Gemiddelde doorlooptijd</strong> per changetype (Standaard vs Normaal)</td></tr>
+              <tr><td><strong>4</strong></td><td><strong>Prestatie Gebruikersvragen afhandelen</strong></td><td>1) <strong>Responstijd</strong> op gebruikersvragen (eerste reactie binnen bijv. 2 uur)<br>2) <strong>% gebruikersvragen</strong> in één keer beantwoord zonder vervolgvraag / escalatie</td></tr>
+              <tr><td><strong>5</strong></td><td><strong>Prestatie Service Requesten afhandelen</strong></td><td>1) <strong>% Service Requests</strong> binnen afgesproken doorlooptijd afgerond<br>2) <strong>% standaardrequests</strong> dat via de SelfServiceDesk wordt ingediend</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>Punt 3.8 SLA – Procedure voor Standaardwijzigingen + 4 Voorbeelden</h4>
+        <p><em>Wat moet er in punt 3.8 staan</em>:</p>
+        <ul>
+          <li><strong>Procedure (koppeling Change Enablement &amp; Request Beheer)</strong>:
+            <ol>
+              <li>De gebruiker of beheerder vraagt de wijziging aan via het standaardformulier in de <strong>SelfServiceDesk</strong> (gekoppeld aan de <strong>IT Service Catalogus</strong>).</li>
+              <li>Het systeem/de behandelaar controleert of de aanvraag op de lijst met <strong>vooraf goedgekeurde standaardwijzigingen</strong> staat (laag risico, lage impact, getest draaiboek aanwezig).</li>
+              <li>Omdat de <strong>CAB</strong> dit type wijziging vooraf al heeft goedgekeurd, hoeft deze niet te wachten op het wekelijkse CAB-overleg; eventueel volstaat alleen managerautorisatie voor kosten/rechten.</li>
+              <li>De 1e of 2e lijn voert de wijziging direct uit volgens het vaste <strong>stappenplan/instructie</strong> binnen de afgesproken standaarddoorlooptijd.</li>
+              <li>Het wijzigingsticket en de <strong>CMDB</strong> worden bijgewerkt en het verzoek wordt afgemeld bij de gebruiker.</li>
+            </ol>
+          </li>
+          <li><strong>4 voorbeelden van Standaardwijzigingen</strong> <em>(verwijs in de tekst expliciet naar de <strong>IT Service Catalogus</strong> voor exacte voorwaarden en doorlooptijden)</em>:
+            <ol>
+              <li><strong>Aanmaken / wijzigen van een gebruikersaccount en rechten</strong> (nieuwe medewerker onboarding / maptoegang).</li>
+              <li><strong>Installeren van vooraf goedgekeurde standaardsoftware</strong> (bijv. Adobe Reader, MS Teams, browser).</li>
+              <li><strong>Uitgeven of vervangen van standaard werkplekhardware</strong> (muis, toetsenbord, headset, extra monitor).</li>
+              <li><strong>Koppelen of toevoegen van een netwerkprinter / werkgeheugen-upgrade</strong> volgens standaardprocedure.</li>
+            </ol>
+          </li>
+        </ul>
+      </section>
+      <section id="h7">
+        <h2>7. Klanttevredenheidsonderzoek – KTO (Sprint 3 – Opdracht 3-2)</h2>
+        <h3>Antwoordkader voor het advies (Alle vragen uit Opdracht 3-2)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Vraag</th><th>Uitwerking voor BRES / Breekgoed</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Wie is de doelgroep?</strong></td><td>Alle eindgebruikers (medewerkers op alle locaties van BRES) die contact hebben gehad met de Servicedesk, plus periodiek afdelingshoofden/klantvertegenwoordigers.</td></tr>
+              <tr><td><strong>Wat wil je meten?</strong></td><td><strong>CSAT</strong> (tevredenheid per afgehandeld ticket: snelheid, vriendelijkheid, communicatie, kwaliteit oplossing), <strong>CES</strong> (Customer Effort Score: hoe makkelijk was het melden?) en algemene tevredenheid over bereikbaarheid &amp; SelfServiceDesk.</td></tr>
+              <tr><td><strong>Hoe / op welke wijze?</strong></td><td><strong>Kort en laagdrempelig</strong> (max. 4–5 vragen, invultijd &lt; 1 minuut) zodat het responspercentage hoog blijft. Optioneel anoniem bij de bredere kwartaalenquête.</td></tr>
+              <tr><td><strong>Wanneer?</strong></td><td>1) <strong>Transactioneel</strong>: direct bij het <strong>afsluiten</strong> van een melding/request.<br>2) <strong>Periodiek</strong>: eens per kwartaal/halfjaar onder alle medewerkers (voor het bredere beeld).</td></tr>
+              <tr><td><strong>Waarmee?</strong></td><td>Geïntegreerd in <strong>TOPdesk</strong> (automatische afmeldmail met smiley/sterren-link) voor ticket-metingen, en <strong>Microsoft Forms</strong> voor het periodieke onderzoek.</td></tr>
+              <tr><td><strong>Hoe vaak?</strong></td><td>Doorlopend bij gesloten tickets (maandelijks rapporteren in KPI-overzicht) + 2× tot 4× per jaar een kort totaalonderzoek.</td></tr>
+              <tr><td><strong>Wat doe je met de uitkomsten?</strong></td><td>1) Lage scores (&lt; 3/5) binnen 48 uur nabellen door coördinator.<br>2) Resultaten bespreken in teamoverleg &amp; maandelijkse SLA-review met dhr. Groenendijk.<br>3) Structurele klachten omzetten in <strong>SIP</strong> (verbeterplan) of <strong>Problem Management</strong>, en terugkoppelen aan gebruikers ("You said, we did").</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Voorbeeldopzet KTO-enquête (bijlage bij het advies)</h3>
+        <p><em>Schaal 1 (Zeer ontevreden) t/m 5 (Zeer tevreden):</em></p>
+        <ol>
+          <li>Hoe tevreden bent u over de <strong>bereikbaarheid</strong> en <strong>vriendelijkheid</strong> van de servicedesk? <em>(1–5)</em></li>
+          <li>Hoe tevreden bent u over de <strong>duidelijkheid van de communicatie</strong> tijdens de afhandeling? <em>(1–5)</em></li>
+          <li>Hoe tevreden bent u over de <strong>snelheid</strong> en de <strong>kwaliteit van de oplossing</strong>? <em>(1–5)</em></li>
+          <li>Hoe gemakkelijk vond u het om uw melding in te dienen (telefoon / SelfServiceDesk)? <em>(1–5)</em></li>
+          <li><em>(Open vraag)</em> Wat kunnen wij volgens u verbeteren aan onze dienstverlening?</li>
+        </ol>
+      </section>
+      <section id="h8">
+        <h2>8. Informatieanalyse, Mindmap &amp; TOPdesk (Sprint 1 &amp; Sprint 3-3)</h2>
+        <h3>Informatieanalyse / Mindmap (Opdracht 1-1)</h3>
+        <ul>
+          <li><strong>Doel</strong>: Hoofd- en bijzaken scheiden uit een grote lap tekst (<code>Casus ITS-BRES</code>) en overzichtelijk op <strong>1 pagina</strong> (bijv. in Visio) zetten.</li>
+          <li><strong>5 Verplichte hoofdtakken</strong>:
+            <ol>
+              <li><strong>Projectnaam &amp; Doel</strong> (ITS-BRES, vernieuwen servicedesk &amp; ITIL4-werkwijze)</li>
+              <li><strong>Organisatie</strong> (locaties, afdelingen, opdrachtgever dhr. Groenendijk, gebruikers)</li>
+              <li><strong>Facts &amp; Figures</strong> (aantal medewerkers, locaties, meldingen per week, KPI-normen, FTE's)</li>
+              <li><strong>Huidige situatie / Problemen</strong> (lange doorlooptijd, geen SLA/KPI's, wisselende werkwijze, slechte communicatie)</li>
+              <li><strong>Gewenste situatie / Projectdoel</strong> (eenduidige servicedesk, TOPdesk goed ingericht, SLA op orde, 7 ITIL4 practices)</li>
+            </ol>
+          </li>
+          <li><strong>Mindmap-regels</strong>: onderwerp in het midden, korte trefwoorden (geen hele alinea's!), subtakken gebruiken, <strong>kleuren</strong> per hoofdtak.</li>
+        </ul>
+        <h3>TOPdesk Behandelaarsgedeelte (Opdracht 1-2 &amp; Toets 3-3)</h3>
+        <p>In TOPdesk (<code>https://deltion-ict-test.topdesk.net/</code>, behandelaar <code>paulm</code>) moet je de 5 kernonderdelen beheersen en duidelijk met <strong>horizontale printscreens</strong> kunnen uitleggen:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Onderdeel</th><th>Wat moet je kunnen / beschrijven?</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1</strong></td><td><strong>Meldingen (Incidentbeheer)</strong></td><td>Nieuwe <strong>1e-lijns</strong> of <strong>2e-lijns melding</strong> aanmaken; aanmelder, object (<strong>CI</strong>), categorie/subcategorie, <strong>soort melding</strong> (Incident / Vraag / Request), <strong>impact &amp; urgentie</strong> (geeft prioriteit) en behandelaarsgroep invullen; <strong>voortgang/acties</strong> bijwerken; <strong>escaleren</strong> naar 2e lijn; <strong>afmelden &amp; sluiten</strong> (incl. actie voor kennisitem).</td></tr>
+              <tr><td><strong>2</strong></td><td><strong>CMDB (Configuratiebeheer)</strong></td><td><strong>Object/CI</strong> opzoeken en aanpassen (serienummer, locatie, status, persoonskoppeling); nieuw CI aanmaken; <strong>relaties</strong> leggen (bijv. werkstation ↔ gebruiker of server ↔ applicatie) en controleren welke meldingen/changes aan een CI gekoppeld zijn.</td></tr>
+              <tr><td><strong>3</strong></td><td><strong>Kennisbank &amp; Nieuwsitems</strong></td><td><strong>Kennisitem</strong> zoeken tijdens een melding en direct overnemen in het actieveld; nieuw <strong>kennisitem</strong> aanmaken (symptoom, oorzaak, oplossing, zichtbaar voor behandelaars en/of SelfServiceDesk); <strong>nieuwsitem</strong> aanmaken en publiceren op de SelfServiceDesk (bijv. bij een storing).</td></tr>
+              <tr><td><strong>4</strong></td><td><strong>Wekelijkse incidentrapportages</strong></td><td>Via <strong>Rapportages / Selecties</strong> een overzicht maken (bijv. openstaande meldingen, opgeloste meldingen per categorie/behandelaar van de afgelopen week), groeperen, grafiek toevoegen, opslaan en <strong>exporteren</strong> (PDF/Excel) of automatisch laten mailen.</td></tr>
+              <tr><td><strong>5</strong></td><td><strong>SelfServiceDesk inrichten</strong></td><td>Via het behandelaarsgedeelte (Instellingen / Formulieren / Kennis &amp; Nieuws): <strong>tegelfunctionaliteit</strong>, <strong>nieuwsberichten</strong>, zichtbare <strong>kennisitems</strong> en <strong>standaard formulieren</strong> voor Service Requests / wijzigingen beheren en testen via de knop <em>SelfServiceDesk gebruiken</em>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Eisen gebruikersinstructie &amp; Toets 3-3</strong>: zakelijke opmaak (voorblad, inhoudsopgave, doelgroep, inleiding), duidelijke genummerde stappen, <strong>horizontale printscreens</strong> met pijltjes/kaders op knoppen die ingedrukt moeten worden, en bij Toets 3-3 altijd <strong>naam, klas en opdrachtnummers</strong> vermelden.</li>
+        </ul>
+      </section>
+      <section id="h9">
+        <h2>9. Veelgemaakte Examen- &amp; Praktijkfouten (Quick-Check)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Verwarring / Valkuil</th><th>Juiste betekenis &amp; verschil</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Incident vs Service Request</strong></td><td><strong>Incident</strong> = iets werkt niet meer / storing (verhelpen). <strong>Service Request</strong> = geplande vraag om iets nieuws (account, muis, toegang).</td></tr>
+              <tr><td><strong>Incident vs Problem</strong></td><td><strong>Incident</strong> = het symptoom ("e-mail ligt eruit") → zo snel mogelijk herstellen (mag met workaround). <strong>Problem</strong> = de onderliggende oorzaak ("waarom valt de mail steeds uit?") → blijvend oplossen.</td></tr>
+              <tr><td><strong>Standaard vs Normale wijziging</strong></td><td><strong>Standaardwijziging</strong> = laag risico, vast stappenplan, <em>vooraf goedgekeurd</em> (geen CAB nodig). <strong>Normale wijziging</strong> = risico/impact eerst laten beoordelen door CAB/Change Authority.</td></tr>
+              <tr><td><strong>SLA vs OLA vs UC</strong></td><td><strong>SLA</strong> = met de <em>klant</em>. <strong>OLA</strong> = tussen <em>interne IT-teams</em>. <strong>UC</strong> = met een <em>externe leverancier</em>.</td></tr>
+              <tr><td><strong>Utility vs Warranty</strong></td><td><strong>Utility</strong> = <em>wat</em> de dienst doet (functie). <strong>Warranty</strong> = <em>hoe goed/betrouwbaar/veilig</em> hij werkt.</td></tr>
+              <tr><td><strong>Functionele vs Hiërarchische escalatie</strong></td><td><strong>Functioneel</strong> = naar meer technische kennis (1e → 2e → 3e lijn). <strong>Hiërarchisch</strong> = naar manager/directie (bij SLA-dreiging of conflict).</td></tr>
+              <tr><td><strong>First Time Fix (FTF) vs Re-assignment</strong></td><td><strong>FTF</strong> = 1e lijn lost het direct zelf op bij eerste contact. <strong>Re-assignment</strong> = ticket wordt doorgeschoven naar andere groep (verlaagt FTF en vertraagt oplossing).</td></tr>
+              <tr><td><strong>Watermelon-effect</strong></td><td>Alle cijfers/SLA's staan op <em>groen</em>, maar de klant/gebruiker is <em>ontevreden</em> (rood) — daarom altijd KTO naast KPI's gebruiken.</td></tr>
+              <tr><td><strong>Metric vs KPI</strong></td><td>Elke KPI is een metric, maar niet elke metric is een KPI. Een KPI meet een <em>belangrijk strategisch doel</em> met een duidelijke norm.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="site-footer">&copy; 2026 Kennisbank</footer>
+    </article>
+  </main>
+</body>
+</html>
