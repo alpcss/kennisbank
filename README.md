@@ -20,8 +20,8 @@ css/style.css                             Stylesheet
 js/menu.js                                Mobiel menu, kopieerknoppen en filter
 categorieen/datacom-networking.html       Basis Datacom / Networking
 categorieen/ccna-commands-theorie.html    CCNA Commands & Theorie (25 hoofdstukken)
-categorieen/cybersecurity.html            Cybersecurity & Windows Server (7 hoofdstukken)
-categorieen/its-itil4.html                ITIL 4 & Servicedesk (9 hoofdstukken)
+categorieen/cybersecurity.html            Cybersecurity & Windows Server (9 hoofdstukken)
+categorieen/its-itil4.html                ITIL 4 & Servicedesk (8 hoofdstukken)
 ```
 
 Gehost via GitHub Pages.

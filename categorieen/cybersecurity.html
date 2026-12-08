@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cybersecurity | Kennisbank</title>
-  <meta name="description" content="VM Security Project (Companyx), netwerkinventarisatie, Linux- &amp; Windows Server-beveiliging en Cyber Security-examenbegrippen.">
+  <meta name="description" content="Algemene kennisbank Cybersecurity &amp; Windows Server: netwerkinventarisatie, Linux- &amp; Windows-beveiliging, malware-onderzoek, hardening, AVG en CIA-triad.">
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/menu.js" defer></script>
 </head>
@@ -26,13 +26,15 @@
         <a href="cybersecurity.html" class="active">Cybersecurity</a>
         <input type="search" class="sidebar-filter" placeholder="Filter onderwerpen..." aria-label="Filter onderwerpen">
         <ul class="nav subnav">
-          <li><a href="#h1">1. Overzicht VM Security Project (<code>Companyx</code>)</a></li>
-          <li><a href="#h2">2. Opdracht 1: Inventariseer het netwerk (Wat &amp; Hoe)</a></li>
-          <li><a href="#h3">3. Opdracht 2: Webserver security – <code>Companyx-WEB01</code> (Wat &amp; Hoe)</a></li>
-          <li><a href="#h4">4. Overige projectmachines: <code>Companyx-NAS01</code> &amp; <code>Companyx-RTR01</code> (Wat &amp; Hoe)</a></li>
-          <li><a href="#h5">5. Windows Server (<code>Companyx-SRV01</code>) – Beheer, Rollen &amp; Security (Wat &amp; Hoe)</a></li>
-          <li><a href="#h6">6. Cyber Security Basistheorie (Examenbegrippen)</a></li>
-          <li><a href="#h7">7. Troubleshooting (VM-omgeving, Linux &amp; Windows Server)</a></li>
+          <li><a href="#h1">1. Netwerkinventarisatie &amp; Scanning</a></li>
+          <li><a href="#h2">2. Linux Webserver Security Audit</a></li>
+          <li><a href="#h3">3. NAS, Bestandsdeling &amp; Router Security</a></li>
+          <li><a href="#h4">4. Windows Server – Beheer, Rollen &amp; Security</a></li>
+          <li><a href="#h5">5. Malware-, Ransomware- &amp; Incidentonderzoek</a></li>
+          <li><a href="#h6">6. Security Baseline, Risicomatrix &amp; Veilige Netwerkarchitectuur</a></li>
+          <li><a href="#h7">7. AVG &amp; Meldplicht Datalekken</a></li>
+          <li><a href="#h8">8. Cybersecurity Basistheorie</a></li>
+          <li><a href="#h9">9. Troubleshooting (Netwerk, Linux &amp; Windows Server)</a></li>
         </ul>
       </li>
       <li><a href="its-itil4.html">ITIL 4</a></li>
@@ -47,79 +49,22 @@
   <main class="main">
     <article class="content">
       <h1 class="page-title">Cybersecurity &amp; Windows Server</h1>
-      <p class="page-intro">VM Security Project (Companyx), Linux- &amp; Windows Server-beveiliging en examenbegrippen.</p>
-      <div class="note">Naslagwerk en leeroverzicht op basis van de projecttoelichting (<em>VM Security Project</em>), de opdrachten (<em>Inventariseer het netwerk</em> &amp; <em>Webserver security</em>), Linux-serverbeveiliging, Windows Server-beheer en Cyber Security-examentheorie.</div>
+      <p class="page-intro">Netwerkinventarisatie, Linux- &amp; Windows Server-beveiliging, malware-onderzoek, hardening, AVG en beveiligingsmodellen.</p>
+      <div class="note">Algemene IT-beveiligingskennisbank: commando's, auditchecklists en architectuurprincipes voor het in kaart brengen, auditen, beveiligen en onderhouden van Windows- en Linux-omgevingen.</div>
 
       <section id="h1">
-        <h2>1. Overzicht VM Security Project (<code>Companyx</code>)</h2>
-        <h3>Netwerktopologie &amp; VM's</h3>
-        <p>De projectomgeving bestaat uit 5 virtuele machines verspreid over drie virtuele netwerken (<code>VMnet10</code>, <code>VMNET4</code>, <code>VMNET6</code>):</p>
-        <pre><code>[Internet]
-    │
-(VMnet10 - NAT)
-    │
-[Companyx-RTR01]  ── (Router: 2 NIC's)
-    │
-(VMNET4 - WAN/DMZ-segment)
-    │
-[Companyx-SRV01]  ── (Windows Server: WAN op VMNET4, LAN op VMNET6)
-    │
-(VMNET6 - Intern LAN)
-    ├── [Companyx-WEB01]  (Linux Webserver)
-    ├── [Companyx-NAS01]  (Linux NAS server)
-    └── [Companyx-WS01]   (Werkstation)</code></pre>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Volgorde (start)</th><th>Machine</th><th>OS / Rol</th><th>Netwerkinterfaces (VMnet)</th></tr></thead>
-            <tbody>
-              <tr><td><strong>1</strong></td><td><code>Companyx-RTR01</code></td><td>Router</td><td>NIC 1: <code>VMnet10 (NAT)</code> (internet), NIC 2: <code>VMNET4</code></td></tr>
-              <tr><td><strong>2</strong></td><td><code>Companyx-WEB01</code></td><td>Linux Webserver</td><td><code>VMNET6</code></td></tr>
-              <tr><td><strong>3</strong></td><td><code>Companyx-NAS01</code></td><td>Linux NAS server</td><td><code>VMNET6</code></td></tr>
-              <tr><td><strong>4</strong></td><td><code>Companyx-SRV01</code></td><td>Windows Server</td><td>WAN: <code>VMNET4</code>, LAN: <code>VMNET6</code></td></tr>
-              <tr><td><strong>5</strong></td><td><code>Companyx-WS01</code></td><td>Werkstation</td><td><code>VMNET6</code></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <h3>Opstarten &amp; Afsluiten (Waarom en Hoe)</h3>
-        <ul>
-          <li><strong>Opstartvolgorde (1 → 5)</strong>: <code>RTR01</code> → <code>WEB01</code> → <code>NAS01</code> → <code>SRV01</code> → <code>WS01</code>.
-            <ul>
-              <li><em>Waarom</em>: Netwerkdiensten (routing, internettoegang, shares/mounts en Windows Server-services zoals DNS/DHCP/AD/routing) moeten beschikbaar zijn voordat afhankelijke machines en het werkstation opstarten.</li>
-            </ul>
-          </li>
-          <li><strong>Afsluitvolgorde (5 → 1, omgekeerd)</strong>: <code>WS01</code> → <code>SRV01</code> → <code>NAS01</code> → <code>WEB01</code> → <code>RTR01</code>.
-            <ul>
-              <li><em>Hoe</em>: Altijd netjes via het besturingssysteem zelf afsluiten (<code>Shutdown</code> in Windows, <code>sudo shutdown -h now</code> / <code>sudo poweroff</code> in Linux), <strong>niet</strong> via VMware "Power Off" / harde shutdown.</li>
-              <li><em>Waarom</em>: Voorkomt dat lopende netwerkverbindingen abrupt breken, open bestanden/databases beschadigen of filesystems en virtuele schijven corrupt raken.</li>
-            </ul>
-          </li>
-        </ul>
-        <h3>Standaard inloggegevens &amp; Tools</h3>
-        <ul>
-          <li><strong>Accounts</strong>: <code>administrator</code>, <code>admin</code> of <code>root</code></li>
-          <li><strong>Standaard wachtwoord</strong>: <code>Welkom01</code>
-            <ul>
-              <li><em>Security-context</em>: Bewust zo ingesteld voor het practicum, maar in een echte omgeving (en in je bevindingen) is één gedeeld/zwak standaardwachtwoord zonder MFA of unieke accounts een ernstig risico.</li>
-            </ul>
-          </li>
-          <li><strong>Tools</strong>: In de uitgepakte projectmap staat een map <strong>Tools</strong> met scan- en beheertools (zoals Nmap/Zenmap, PuTTY, Wireshark, etc.). Je mag ook een eigen machine zoals <strong>Kali Linux</strong> (gekoppeld aan het juiste VMnet) of ingebouwde OS-tools gebruiken.</li>
-        </ul>
-      </section>
-      <section id="h2">
-        <h2>2. Opdracht 1: Inventariseer het netwerk (Wat &amp; Hoe)</h2>
-        <div class="note">
-          <p><strong>Opdrachtdoel</strong>: Breng vanuit je werkstation (<code>Companyx-WS01</code>) het hele bereikbare netwerk in kaart. <strong>Bewaar altijd je exacte commando's en de relevante output als bewijs.</strong></p>
-        </div>
+        <h2>1. Netwerkinventarisatie &amp; Scanning</h2>
         <div class="theory-box">
           <h3>Theorie</h3>
           <ul>
-            <li><strong>Subnetbepaling</strong>: Voordat je gaat scannen moet je weten in welk(e) IP-subnet(ten) je zit en welke andere subnetten via de default gateway of router bereikbaar zijn.</li>
-            <li><strong>Host Discovery (Ping Sweep)</strong>: Controleert welke IP-adressen in een subnet actief ("up") zijn zonder direct alle poorten te scannen. Let op: als een host ICMP (ping) blokkeert via de firewall (vaak bij Windows), lijkt hij offline; gebruik dan <code>-Pn</code> of ARP-scans op het lokale LAN.</li>
-            <li><strong>Poortscan (TCP)</strong>: Onderzoekt welke TCP-poorten open staan om te bepalen welke services/functies een host draait.
+            <li><strong>Subnetbepaling</strong>: Voordat je gaat scannen breng je in kaart in welk(e) IP-subnet(ten) het werkstation zit en welke andere netwerken via de default gateway of router bereikbaar zijn.</li>
+            <li><strong>Host Discovery (Ping Sweep)</strong>: Controleert welke IP-adressen in een subnet actief ("up") zijn zonder direct alle poorten te scannen. Als een host ICMP (ping) blokkeert via de firewall (vaak bij Windows), gebruik dan <code>-Pn</code> of ARP-scans (<code>-PR</code>) op het lokale LAN.</li>
+            <li><strong>Poortscan (TCP &amp; UDP)</strong>: Onderzoekt welke poorten open staan om te bepalen welke services en applicaties draaien.
               <ul>
                 <li><strong>SYN-scan (<code>-sS</code>)</strong>: "Half-open" scan (stuurt <code>SYN</code>, wacht op <code>SYN-ACK</code>, stuurt <code>RST</code>). Snel, vereist admin/root-rechten.</li>
                 <li><strong>TCP Connect-scan (<code>-sT</code>)</strong>: Volledige 3-way handshake (<code>SYN</code> → <code>SYN-ACK</code> → <code>ACK</code>). Werkt zonder root-rechten.</li>
-                <li><strong>Service/versiedetectie (<code>-sV</code>)</strong> &amp; <strong>OS-detectie (<code>-O</code>)</strong>: Leest banners/responses uit om exacte software (bijv. Apache 2.4.x, OpenSSH, IIS) en besturingssysteem te herkennen.</li>
+                <li><strong>UDP-scan (<code>-sU</code>)</strong>: Controleert UDP-services (zoals DNS, DHCP, NTP, SNMP).</li>
+                <li><strong>Service/versiedetectie (<code>-sV</code>)</strong> &amp; <strong>OS-detectie (<code>-O</code>)</strong>: Leest banners/responses uit om softwareversies (bijv. Apache, OpenSSH, IIS) en besturingssysteem te herkennen.</li>
               </ul>
             </li>
             <li><strong>Port-statussen in Nmap</strong>:
@@ -131,115 +76,120 @@
             </li>
           </ul>
         </div>
-        <h3>Stap 1 – Bereikbare subnetten bepalen vanaf <code>WS01</code></h3>
-        <p>Bepaal je eigen IP, subnetmasker, default gateway, ARP-tabel en routetabel.</p>
-        <p><strong>Windows (<code>WS01</code> Command Prompt / PowerShell):</strong></p>
+
+        <h3>Stap 1 – Bereikbare subnetten bepalen</h3>
+        <p><strong>Windows (Command Prompt / PowerShell):</strong></p>
         <pre><code>ipconfig /all                    :: Eigen IP, subnetmasker, gateway, DNS-server en DNS-suffix
 route print                      :: Actieve routes en bereikbare netwerken
-arp -a                           :: Reeds bekende IP &lt;-&gt; MAC-koppelingen op VMNET6
-tracert 8.8.8.8                  :: Laat alle tussenliggende hops (SRV01 op VMNET4, RTR01 op VMnet10) zien</code></pre>
-        <ul>
-          <li><em>Tip</em>: Via <code>tracert</code> naar een extern IP of via <code>ipconfig</code> + DNS-queries zie je meestal het IP-adres van <code>SRV01</code> (LAN + WAN-zijde op <code>VMNET4</code>) en <code>RTR01</code> (<code>VMNET4</code>). Zo weet je welk subnet <code>VMNET4</code> gebruikt naast je eigen <code>VMNET6</code>-subnet.</li>
-        </ul>
-        <p><strong>Linux / Kali:</strong></p>
+arp -a                           :: Bekende IP &lt;-&gt; MAC-koppelingen op het lokale segment
+tracert 8.8.8.8                  :: Laat tussenliggende hops en achterliggende subnetten zien</code></pre>
+        <p><strong>Linux:</strong></p>
         <pre><code>ip a                             # Interfaces, IP-adressen en subnetmaskers (CIDR)
 ip route                         # Routingtabel en default gateway
 ip neigh                         # ARP-tabel (buren op hetzelfde L2-segment)
 traceroute -n 8.8.8.8            # Hops richting internet (ontdekt tussenliggende subnetten)</code></pre>
+
         <h3>Stap 2 – Host discovery uitvoeren</h3>
-        <p>Scan zowel het lokale LAN-subnet (<code>VMNET6</code>, bijv. <code>192.168.x.0/24</code>) als het WAN-subnet (<code>VMNET4</code>, bijv. <code>10.x.x.0/24</code> of <code>172.16.x.0/24</code>). <em>(Vervang <code>&lt;subnet&gt;</code> door het echte netwerkadres uit Stap 1).</em></p>
         <pre><code># 1. Standaard host discovery (geen poortscan, snelle inventarisatie)
-nmap -sn &lt;subnet&gt;/24 -oN discovery_vmnet6.txt
+nmap -sn 192.168.10.0/24 -oN discovery_lan.txt
 
-# 2. Als hosts ICMP blokkeren (bijv. Windows Firewall op SRV01/WS01):
-#    Lokaal LAN met ARP-discovery (werkt bijna altijd op VMNET6):
-nmap -sn -PR &lt;subnet&gt;/24
+# 2. Als hosts ICMP blokkeren (bijv. Windows Firewall):
+#    Lokaal LAN met ARP-discovery:
+nmap -sn -PR 192.168.10.0/24
 #    Of scan top-poorten zonder ping vooraf (-Pn):
-nmap -Pn --top-ports 20 &lt;subnet&gt;/24 -oN discovery_nopings.txt
+nmap -Pn --top-ports 20 192.168.10.0/24 -oN discovery_nopings.txt
 
-# 3. Vanaf Kali op lokaal L2-netwerk:
+# 3. Vanaf Linux op lokaal L2-netwerk:
 sudo arp-scan --localnet</code></pre>
         <p><strong>Windows PowerShell (alternatief zonder Nmap):</strong></p>
         <pre><code>1..254 | ForEach-Object {
     $ip = "192.168.10.$_"
     if (Test-Connection -ComputerName $ip -Count 1 -Quiet -TimeoutSeconds 1) { $ip }
 }</code></pre>
-        <h3>Stap 3 – Gevonden hosts scannen op open TCP-poorten</h3>
-        <p>Scan elke gevonden host om open poorten, draaiende services, hostnames en OS te achterhalen:</p>
+
+        <h3>Stap 3 – Open TCP- en UDP-poorten scannen</h3>
         <pre><code># Snelle scan op standaard top-1000 TCP-poorten + versie + standaard scripts
 nmap -sS -sV -sC -O &lt;IP&gt; -oN scan_&lt;IP&gt;.txt
 
-# Volledige TCP-poortscan (alle 65535 poorten - belangrijk zodat hoge poorten niet gemist worden!)
+# Volledige TCP-poortscan (alle 65535 poorten)
 nmap -sS -p- -T4 &lt;IP&gt; -oN fullscan_&lt;IP&gt;.txt
 
-# Scan vanuit Windows zonder raw-socket problemen (-sT) en met -Pn als ping geblokkeerd wordt:
-nmap -sT -sV -Pn -p- &lt;IP&gt; -oA bewijs_&lt;host&gt;</code></pre>
+# Top-50 UDP-poorten scannen (DNS 53, DHCP 67/68, NTP 123, SNMP 161)
+sudo nmap -sU --top-ports 50 &lt;IP&gt; -oN udp_&lt;IP&gt;.txt
+
+# Scan vanuit Windows zonder raw-socket problemen (-sT) en met -Pn:
+nmap -sT -sV -Pn -p- &lt;IP&gt; -oA inventarisatie_&lt;host&gt;</code></pre>
         <ul>
-          <li><code>-oN &lt;bestand&gt;</code>: Slaat leesbare tekstoutput op als bewijs.</li>
-          <li><code>-oA &lt;naam&gt;</code>: Slaat op in <code>.nmap</code>, <code>.gnmap</code> en <code>.xml</code> tegelijk.</li>
+          <li><code>-oN &lt;bestand&gt;</code>: Slaat leesbare tekstoutput op.</li>
+          <li><code>-oA &lt;naam&gt;</code>: Slaat output op in <code>.nmap</code>, <code>.gnmap</code> en <code>.xml</code> tegelijk.</li>
         </ul>
-        <h3>Veelvoorkomende poorten &amp; vermoedelijke functie</h3>
+
+        <h3>Veelvoorkomende poorten &amp; functies</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Poort (TCP)</th><th>Service / Protocol</th><th>Vermoedelijke functie in <code>Companyx</code></th></tr></thead>
+            <thead><tr><th>Poort (TCP/UDP)</th><th>Service / Protocol</th><th>Typische serverfunctie</th></tr></thead>
             <tbody>
-              <tr><td><code>21</code></td><td>FTP</td><td>Bestandsoverdracht (onversleuteld) → mogelijk <code>NAS01</code> / <code>WEB01</code></td></tr>
-              <tr><td><code>22</code></td><td>SSH</td><td>Beheer Linux-machines (<code>WEB01</code>, <code>NAS01</code>, <code>RTR01</code>)</td></tr>
-              <tr><td><code>23</code></td><td>Telnet</td><td>Onversleuteld beheer (groot risico indien open)</td></tr>
-              <tr><td><code>53</code></td><td>DNS</td><td>Naamresolutie (<code>SRV01</code> of <code>RTR01</code>)</td></tr>
-              <tr><td><code>80</code></td><td>HTTP</td><td>Webserver / webinterface (<code>WEB01</code>, <code>NAS01</code>, <code>RTR01</code>)</td></tr>
-              <tr><td><code>88</code></td><td>Kerberos</td><td>Active Directory Domain Controller (<code>SRV01</code>)</td></tr>
-              <tr><td><code>111 / 2049</code></td><td>RPC / NFS</td><td>Linux bestandsdeling (<code>NAS01</code>)</td></tr>
-              <tr><td><code>135 / 139 / 445</code></td><td>MSRPC / NetBIOS / SMB</td><td>Windows Server (<code>SRV01</code>) of Samba-shares (<code>NAS01</code>)</td></tr>
-              <tr><td><code>389 / 636</code></td><td>LDAP / LDAPS</td><td>Active Directory (<code>SRV01</code>)</td></tr>
-              <tr><td><code>443</code></td><td>HTTPS</td><td>Versleutelde webserver / beheerinterface</td></tr>
-              <tr><td><code>3306 / 5432</code></td><td>MySQL / PostgreSQL</td><td>Database voor webserver (<code>WEB01</code>)</td></tr>
-              <tr><td><code>3389</code></td><td>RDP</td><td>Remote Desktop (<code>SRV01</code> / <code>WS01</code>)</td></tr>
-              <tr><td><code>5985 / 5986</code></td><td>WinRM</td><td>Windows Remote Management (<code>SRV01</code>)</td></tr>
-              <tr><td><code>8080 / 8443</code></td><td>HTTP-Alt / HTTPS-Alt</td><td>Alternatieve webapplicatie of beheerpaneel</td></tr>
+              <tr><td><code>21</code> (TCP)</td><td>FTP</td><td>Bestandsoverdracht (onversleuteld)</td></tr>
+              <tr><td><code>22</code> (TCP)</td><td>SSH / SFTP</td><td>Versleuteld beheer op afstand &amp; bestandsoverdracht</td></tr>
+              <tr><td><code>23</code> (TCP)</td><td>Telnet</td><td>Onversleuteld beheer (verouderd / hoog risico)</td></tr>
+              <tr><td><code>53</code> (TCP/UDP)</td><td>DNS</td><td>Naamresolutie</td></tr>
+              <tr><td><code>80</code> (TCP)</td><td>HTTP</td><td>Onversleutelde webserver / webinterface</td></tr>
+              <tr><td><code>88</code> (TCP/UDP)</td><td>Kerberos</td><td>Active Directory Domain Controller</td></tr>
+              <tr><td><code>111 / 2049</code> (TCP/UDP)</td><td>RPC / NFS</td><td>Linux bestandsdeling</td></tr>
+              <tr><td><code>135 / 139 / 445</code> (TCP)</td><td>MSRPC / NetBIOS / SMB</td><td>Windows Server of Samba-shares</td></tr>
+              <tr><td><code>389 / 636</code> (TCP)</td><td>LDAP / LDAPS</td><td>Directory Services (Active Directory / OpenLDAP)</td></tr>
+              <tr><td><code>443</code> (TCP)</td><td>HTTPS</td><td>Versleutelde webserver / beheerinterface</td></tr>
+              <tr><td><code>3306 / 5432</code> (TCP)</td><td>MySQL / PostgreSQL</td><td>Relationele database</td></tr>
+              <tr><td><code>3389</code> (TCP/UDP)</td><td>RDP</td><td>Remote Desktop (Windows)</td></tr>
+              <tr><td><code>5985 / 5986</code> (TCP)</td><td>WinRM</td><td>Windows Remote Management</td></tr>
+              <tr><td><code>8080 / 8443</code> (TCP)</td><td>HTTP-Alt / HTTPS-Alt</td><td>Alternatieve webapplicatie of beheerpaneel</td></tr>
             </tbody>
           </table>
         </div>
-        <h3>Stap 4 – Resultaten vastleggen per host (Invultabel)</h3>
-        <p>Noteer per host: <strong>IP-adres</strong>, <strong>hostname</strong> (via <code>nmap</code> rDNS/NetBIOS/SMB-script, <code>nslookup &lt;ip&gt;</code>, <code>nbtstat -A &lt;ip&gt;</code>), <strong>open poorten/services</strong> en <strong>vermoedelijke functie</strong>.</p>
+
+        <h3>Stap 4 – Hostnames, OS &amp; geïnstalleerde software inventariseren</h3>
         <pre><code>nslookup &lt;IP&gt;                    :: Hostname via DNS opvragen
 nbtstat -A &lt;IP&gt;                  :: Hostname &amp; werkgroep/domein via NetBIOS (Windows)</code></pre>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>IP-adres</th><th>Hostname</th><th>Subnet (VMnet)</th><th>Open TCP-poorten &amp; versies</th><th>Vermoedelijke functie</th><th>Bewijsbestand</th></tr></thead>
-            <tbody>
-              <tr><td><code>...</code></td><td><code>Companyx-RTR01</code></td><td><code>VMNET4</code></td><td>bijv. <code>22, 80/443, 53</code></td><td>Router / Firewall</td><td><code>scan_rtr01.txt</code></td></tr>
-              <tr><td><code>...</code></td><td><code>Companyx-SRV01</code></td><td><code>VMNET4</code> &amp; <code>VMNET6</code></td><td>bijv. <code>53, 88, 135, 389, 445, 3389</code></td><td>Windows Server (AD/DNS/Routing)</td><td><code>scan_srv01.txt</code></td></tr>
-              <tr><td><code>...</code></td><td><code>Companyx-WEB01</code></td><td><code>VMNET6</code></td><td>bijv. <code>22, 80</code></td><td>Linux Webserver</td><td><code>scan_web01.txt</code></td></tr>
-              <tr><td><code>...</code></td><td><code>Companyx-NAS01</code></td><td><code>VMNET6</code></td><td>bijv. <code>22, 139, 445, 2049</code></td><td>Linux NAS Server</td><td><code>scan_nas01.txt</code></td></tr>
-              <tr><td><code>...</code></td><td><code>Companyx-WS01</code></td><td><code>VMNET6</code></td><td>lokaal werkstation</td><td>Werkstation</td><td><code>ipconfig_ws01.txt</code></td></tr>
-            </tbody>
-          </table>
-        </div>
+        <p><strong>Windows (OS, geïnstalleerde software &amp; poorten per proces):</strong></p>
+        <pre><code>systeminfo | findstr /B /C:"OS Name" /C:"OS Version"
+
+Get-ItemProperty HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*,
+                 HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* |
+    Where-Object {$_.DisplayName} |
+    Select-Object DisplayName, DisplayVersion, Publisher | Sort-Object DisplayName
+
+winget list                      # Overzicht geïnstalleerde pakketten (Windows 10/11)
+
+Get-NetTCPConnection -State Listen | Select LocalPort, @{N='Proc';E={(Get-Process -Id $_.OwningProcess).ProcessName}}
+Get-NetUDPEndpoint | Select LocalPort, @{N='Proc';E={(Get-Process -Id $_.OwningProcess).ProcessName}}</code></pre>
+        <p><strong>Linux (OS, pakketten &amp; luisterende poorten):</strong></p>
+        <pre><code>cat /etc/os-release              # OS + exacte versie
+uname -r                         # Kernelversie
+dpkg -l                          # Geïnstalleerde pakketten (Debian/Ubuntu)
+apt list --installed             # Overzicht apt-pakketten
+rpm -qa                          # Pakketten op RHEL/Rocky/CentOS
+snap list                        # Snap-pakketten
+sudo ss -tulnp                   # Actieve TCP- en UDP-poorten + processen</code></pre>
       </section>
-      <section id="h3">
-        <h2>3. Opdracht 2: Webserver security – <code>Companyx-WEB01</code> (Wat &amp; Hoe)</h2>
+
+      <section id="h2">
+        <h2>2. Linux Webserver Security Audit</h2>
         <div class="note">
-          <p><strong>Belangrijke regels bij deze opdracht</strong>:</p>
-          <ol>
-            <li><strong>Werk je bevindingen compleet uit zonder advies</strong>: beschrijf feitelijk wat je aantreft, welke commando's/bewijzen dat aantonen en wat de status is. Geef in het bevindingenrapport <strong>geen</strong> aanbevelingen of oplossingen (tenzij later apart gevraagd).</li>
-            <li><strong>Maak scherp onderscheid tussen "niet gevonden" en "aantoonbaar niet ingesteld"</strong>:
-              <ul>
-                <li><strong>Niet gevonden</strong>: Je hebt gezocht (bijv. in standaardpaden), maar kunt niet met zekerheid bewijzen of iets elders of via een andere tool draait. <em>(Bijv.: "Geen backup-script gevonden in <code>/root</code> of <code>/home</code>; mogelijk bestaat er elders een extern mechanisme.")</em></li>
-                <li><strong>Aantoonbaar niet ingesteld</strong>: Je hebt de configuratie of status uitgelezen en kunt met output aantonen dat de functie uit staat of ontbreekt. <em>(Bijv.: "<code>sudo ufw status</code> geeft <code>Status: inactive</code> en <code>iptables -L</code> toont alleen lege <code>ACCEPT</code>-policies; host-firewall is aantoonbaar niet ingericht.")</em></li>
-              </ul>
-            </li>
-          </ol>
+          <p><strong>Auditmethodiek</strong>: Scheid feiten van advies en maak een scherp onderscheid tussen <strong>"niet gevonden"</strong> en <strong>"aantoonbaar niet ingesteld"</strong>:</p>
+          <ul>
+            <li><strong>Niet gevonden</strong>: Je hebt gezocht (bijv. in standaardpaden), maar kunt niet met zekerheid uitsluiten dat iets elders draait. <em>(Bijv.: "Geen backup-script gevonden in <code>/root</code> of <code>/home</code>.")</em></li>
+            <li><strong>Aantoonbaar niet ingesteld</strong>: Je hebt de configuratie of status uitgelezen en kunt met output aantonen dat de functie uit staat of ontbreekt. <em>(Bijv.: "<code>sudo ufw status</code> geeft <code>Status: inactive</code> en <code>iptables -L</code> toont alleen lege <code>ACCEPT</code>-policies.")</em></li>
+          </ul>
         </div>
-        <h3>Stap 1 – Accounts, updates en host-firewall controleren</h3>
+
+        <h3>1. Accounts, updates en host-firewall controleren</h3>
         <h4>A. Accounts &amp; rechten</h4>
-        <p><em>Wat controleer je</em>: Welke gebruikers bestaan er, wie heeft shell-toegang, wie mag <code>sudo</code>/root gebruiken, zijn er wachtwoordloze of gedeelde accounts, welk wachtwoordbeleid geldt?</p>
         <pre><code># Gebruikers met een login-shell (geen nologin/false)
 cat /etc/passwd | grep -vE 'nologin|false'
 
 # Controleren op lege wachtwoorden of vergrendelde accounts (! / * / !! in kolom 2)
 sudo awk -F: '($2 == "") {print $1 " heeft GEEN wachtwoord"}' /etc/shadow
-sudo cat /etc/shadow             # Kijk naar hash-type ($6$ = SHA-512, $y$ = yescrypt, etc.)
+sudo cat /etc/shadow             # Hash-type controleren ($6$ = SHA-512, $y$ = yescrypt)
 
 # Wie heeft sudo- of root-rechten?
 getent group sudo                # Debian/Ubuntu
@@ -252,29 +202,29 @@ sudo -l                          # Rechten van huidige gebruiker
 grep -v '^#' /etc/login.defs | grep -E 'PASS_MAX_DAYS|PASS_MIN_DAYS|PASS_MIN_LEN|PASS_WARN_AGE'
 sudo chage -l &lt;gebruikersnaam&gt;
 
-# Recente aanmeldingen en mislukte pogingen
+# Recente aanmeldingen
 last -n 20
 lastlog | grep -v "Never logged in"</code></pre>
+
         <h4>B. Updates &amp; softwareversies</h4>
-        <p><em>Wat controleer je</em>: OS-versie (end-of-life?), kernelversie, openstaande beveiligingsupdates, automatische updates en versie van de webserver/database/PHP.</p>
-        <pre><code>cat /etc/os-release              # Distributie en versie (check of versie nog support heeft)
+        <pre><code>cat /etc/os-release              # Distributie en versie (end-of-life check)
 uname -a                         # Kernelversie
 
 # Debian / Ubuntu:
 sudo apt update
-apt list --upgradable            # Beschikbare updates (kijk of het er veel of security-updates zijn)
-cat /etc/apt/apt.conf.d/20auto-upgrades   # Staan unattended-upgrades aan?
+apt list --upgradable            # Beschikbare updates
+cat /etc/apt/apt.conf.d/20auto-upgrades   # Automatische updates ingeschakeld?
 
-# RHEL / Rocky / CentOS (indien van toepassing):
+# RHEL / Rocky / CentOS:
 sudo dnf check-update            # of: sudo yum check-update
 
-# Webserver &amp; applicatieversies (vergelijk met bekende CVE's)
+# Webserver &amp; applicatieversies (vergelijken met bekende CVE's)
 apache2 -v                       # of: httpd -v
 nginx -v
 php -v
 mysql --version                  # of: mariadb --version</code></pre>
+
         <h4>C. Host-firewall</h4>
-        <p><em>Wat controleer je</em>: Draait er een lokale firewall op <code>WEB01</code>, wat is het standaardbeleid (default policy) en welke poorten staan open?</p>
         <pre><code># UFW (Ubuntu/Debian)
 sudo ufw status verbose
 systemctl status ufw
@@ -286,20 +236,16 @@ sudo nft list ruleset
 # firewalld (RHEL/CentOS/Rocky)
 sudo firewall-cmd --state
 sudo firewall-cmd --list-all</code></pre>
-        <ul>
-          <li><em>Bewijs</em>: Als <code>ufw</code> inactive is, <code>firewalld</code> niet draait én <code>iptables -L -n -v</code> alleen <code>Chain INPUT (policy ACCEPT)</code> zonder blokkeerregels toont → <strong>aantoonbaar niet ingesteld</strong>.</li>
-        </ul>
-        <h3>Stap 2 – Onderzoeken of gebruikte netwerkprotocollen versleuteld zijn</h3>
-        <p><em>Wat controleer je</em>: Welke poorten staan open op de server, gebruiken webverkeer (HTTP vs HTTPS), bestandsbeheer (FTP vs SFTP/SCP), remote beheer (Telnet vs SSH) en databaseverbindingen encryptie?</p>
-        <pre><code># 1. Alle luisterende netwerkservices en bijbehorende processen bekijken
-sudo ss -tulnp                   # Vervanger van netstat (TCP/UDP, listening, numeric, process)
-# of: sudo netstat -tulnp
 
-# 2. HTTP vs HTTPS testen (vanaf WS01/Kali én lokaal op WEB01)
-curl -I http://&lt;IP-WEB01&gt;        # Geeft hij 200 OK op HTTP zonder redirect naar HTTPS?
-curl -vk https://&lt;IP-WEB01&gt;      # Werkt HTTPS? Is het certificaat self-signed of verlopen?
+        <h3>2. Versleuteling van netwerkprotocollen onderzoeken</h3>
+        <pre><code># 1. Alle luisterende netwerkservices en processen
+sudo ss -tulnp                   # of: sudo netstat -tulnp
 
-# 3. Webserver configuratie bekijken (welke VirtualHosts en SSL-instellingen staan aan?)
+# 2. HTTP vs HTTPS testen
+curl -I http://&lt;IP-webserver&gt;    # 200 OK zonder redirect naar HTTPS?
+curl -vk https://&lt;IP-webserver&gt;  # Werkt HTTPS? Certificaat geldig of self-signed/verlopen?
+
+# 3. Webserver SSL/TLS-configuratie bekijken
 # Apache:
 ls -la /etc/apache2/sites-enabled/
 cat /etc/apache2/sites-enabled/*.conf
@@ -310,55 +256,40 @@ ls -la /etc/nginx/sites-enabled/
 cat /etc/nginx/sites-enabled/*
 
 # 4. TLS-versies en ciphers inspecteren (zwakke TLS 1.0/1.1 of SSLv3?)
-openssl s_client -connect &lt;IP-WEB01&gt;:443
-nmap --script ssl-enum-ciphers -p 443 &lt;IP-WEB01&gt;
+openssl s_client -connect &lt;IP-webserver&gt;:443
+nmap --script ssl-enum-ciphers -p 443 &lt;IP-webserver&gt;
 
 # 5. SSH-configuratie controleren
 sudo grep -iE 'Port|Protocol|PermitRootLogin|PasswordAuthentication|PermitEmptyPasswords|PubkeyAuthentication' /etc/ssh/sshd_config
 
-# 6. Plaintext verkeer aantonen (bijv. wachtwoord of HTTP-inhoud in Wireshark / tcpdump)
+# 6. Plaintext verkeer inspecteren (bijv. HTTP, FTP, Telnet)
 sudo tcpdump -i any -A port 80 or port 21 or port 23 -c 50</code></pre>
-        <ul>
-          <li><em>Wat toon je aan</em>:
-            <ul>
-              <li>Poort 80 open zonder redirect naar 443 of poort 443 helemaal niet open → <strong>HTTP wordt onversleuteld aangeboden (aantoonbaar geen TLS-versleuteling)</strong>.</li>
-              <li>OpenSSH actief op poort 22 → <strong>SSH is versleuteld</strong>, maar check wel <code>PermitRootLogin yes</code> en <code>PasswordAuthentication yes</code>.</li>
-              <li>FTP (21), Telnet (23) of database (3306) open op <code>0.0.0.0</code> → <strong>onversleutelde/onbeschermde netwerkprotocollen</strong>.</li>
-            </ul>
-          </li>
-        </ul>
-        <h3>Stap 3 – Logging, bestandsrechten en backupmechanismen controleren</h3>
-        <h4>A. Logging</h4>
-        <p><em>Wat controleer je</em>: Worden systeem-, authenticatie- en webserverlogs vastgelegd, hoe lang blijven ze bewaard (logrotate) en worden ze lokaal of ook centraal opgeslagen?</p>
-        <pre><code># Systeemlogging actief?
-systemctl status rsyslog systemd-journald
 
-# Inhoud van /var/log bekijken (zijn logbestanden aanwezig en actueel?)
+        <h3>3. Logging, bestandsrechten en backupmechanismen</h3>
+        <h4>A. Logging</h4>
+        <pre><code>systemctl status rsyslog systemd-journald
 ls -lah /var/log/
 ls -lah /var/log/apache2/        # of /var/log/nginx/ (access.log &amp; error.log)
 
-# Voorbeeld van recente auth-logs en weblogs
 sudo tail -n 20 /var/log/auth.log        # Debian/Ubuntu (RHEL: /var/log/secure)
 sudo tail -n 20 /var/log/apache2/access.log
 sudo tail -n 20 /var/log/apache2/error.log
 
-# Logrotatie en bewaartermijn
 cat /etc/logrotate.conf
 ls -la /etc/logrotate.d/
 
-# Worden logs doorgestuurd naar een externe syslog-server?
+# Doorsturen naar externe syslog-server controleren
 grep -rnE '@|@@' /etc/rsyslog.conf /etc/rsyslog.d/</code></pre>
+
         <h4>B. Bestandsrechten</h4>
-        <p><em>Wat controleer je</em>: Wie is eigenaar van de webroot, staan rechten te ruim (<code>777</code> / world-writable), staan er gevoelige bestanden (wachtwoorden, <code>.env</code>, <code>.git</code>, backups) in de webroot, en hoe staan de rechten op kritieke systeembestanden?</p>
-        <pre><code># Rechten en eigenaar van de webroot
-ls -la /var/www/
+        <pre><code>ls -la /var/www/
 ls -la /var/www/html/
 
-# Zoeken naar world-writable bestanden of mappen in /var/www (rechten xx2 of xx6 of 777)
+# World-writable bestanden of mappen in /var/www (rechten xx2, xx6 of 777)
 find /var/www -type f -perm -0002 -ls
 find /var/www -type d -perm -0002 -ls
 
-# Zoeken naar gevoelige bestanden in de webroot (configs, database-wachtwoorden, backups)
+# Gevoelige bestanden in de webroot (configs, backups, .env, .git)
 find /var/www -maxdepth 3 -iname "*config*" -o -iname "*.bak" -o -iname "*.sql" -o -iname ".env" -o -iname ".git"
 
 # Rechten van kritieke systeembestanden en SSH-sleutels
@@ -368,142 +299,109 @@ ls -la ~/.ssh /root/.ssh 2&gt;/dev/null
 # Ongebruikelijke SUID-binaries (privilege escalation risico)
 find / -perm -4000 -type f 2&gt;/dev/null</code></pre>
         <ul>
-          <li><em>Leeswijzer rechten</em>: <code>rwx r-x r-x</code> (<code>755</code> voor mappen), <code>rw- r-- r--</code> (<code>644</code> voor bestanden). Heeft een map of bestand <code>rwxrwxrwx</code> (<code>777</code>) of is <code>www-data</code> eigenaar van bestanden die hij niet mag aanpassen → feitelijk vastleggen.</li>
+          <li><em>Richtlijn rechten</em>: <code>rwx r-x r-x</code> (<code>755</code> voor mappen), <code>rw- r-- r--</code> (<code>644</code> voor bestanden). Let op bestanden met <code>777</code> of schrijfrechten voor <code>www-data</code> op bestanden die alleen gelezen horen te worden.</li>
         </ul>
+
         <h4>C. Backupmechanismen</h4>
-        <p><em>Wat controleer je</em>: Bestaan er geplande taken (<code>cron</code>, <code>systemd timers</code>), backup-scripts, backup-mappen of netwerkkoppelingen naar <code>Companyx-NAS01</code>?</p>
-        <pre><code># Cronjobs van huidige gebruiker, root en systeem
-crontab -l
+        <pre><code>crontab -l
 sudo crontab -l
 cat /etc/crontab
 ls -la /etc/cron.d/ /etc/cron.daily/ /etc/cron.hourly/ /etc/cron.weekly/ /etc/cron.monthly/
 cat /etc/cron.d/* 2&gt;/dev/null
 
-# Systemd timers (moderne vervanger van cron)
 systemctl list-timers --all
-
-# Netwerk-mounts / externe opslag (bijv. naar NAS01)
 mount | grep -vE 'cgroup|proc|sysfs|tmpfs|devpts'
 cat /etc/fstab
 
-# Zoeken naar backup-mappen, scripts of bekende tools (rsync, tar, borg, restic)
 ls -la /backup /var/backups 2&gt;/dev/null
 find / -maxdepth 3 -iname "*backup*" 2&gt;/dev/null
 which rsync borg restic duplicity 2&gt;/dev/null</code></pre>
-        <h3>Stap 4 – Sjabloon feitelijke bevindingen (zonder advies)</h3>
-        <p>Gebruik voor het opleveren een heldere structuur per onderdeel:</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Onderdeel</th><th>Constatering (feit)</th><th>Classificatie</th><th>Bewijs (commando + kernoutput)</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Accounts</strong></td><td>Gebruiker <code>root</code> en <code>admin</code> actief; wachtwoordbeleid minimaal/verouderd</td><td>Aantoonbaar ingesteld / zwak</td><td><code>/etc/passwd</code>, <code>/etc/login.defs</code></td></tr>
-              <tr><td><strong>Updates</strong></td><td>X pakketten met openstaande updates gevonden</td><td>Aantoonbaar achterstallig</td><td><code>apt list --upgradable</code></td></tr>
-              <tr><td><strong>Host-firewall</strong></td><td><code>ufw</code> staat op <code>inactive</code>; lege <code>iptables</code> chains</td><td>Aantoonbaar niet ingesteld</td><td><code>sudo ufw status verbose</code>, <code>sudo iptables -L</code></td></tr>
-              <tr><td><strong>Versleuteling</strong></td><td>Alleen HTTP (poort 80) actief, geen HTTPS (443); SSH (22) wel actief</td><td>Aantoonbaar niet ingesteld (HTTP)</td><td><code>ss -tulnp</code>, <code>curl -I http://...</code></td></tr>
-              <tr><td><strong>Logging</strong></td><td>Lokale logs in <code>/var/log/apache2/</code> aanwezig; geen externe syslog-server geconfigureerd</td><td>Aantoonbaar deels / lokaal</td><td><code>ls -la /var/log/apache2/</code>, <code>grep @ /etc/rsyslog*</code></td></tr>
-              <tr><td><strong>Bestandsrechten</strong></td><td>Bestanden in <code>/var/www/html</code> hebben rechten <code>...</code></td><td>Feitelijke status</td><td><code>ls -la /var/www/html</code></td></tr>
-              <tr><td><strong>Backups</strong></td><td>Geen cronjobs, systemd timers of backup-mounts naar <code>NAS01</code> aangetroffen</td><td>Niet gevonden / aantoonbaar niet ingericht</td><td><code>sudo crontab -l</code>, <code>/etc/fstab</code>, <code>systemctl list-timers</code></td></tr>
-            </tbody>
-          </table>
-        </div>
       </section>
-      <section id="h4">
-        <h2>4. Overige projectmachines: <code>Companyx-NAS01</code> &amp; <code>Companyx-RTR01</code> (Wat &amp; Hoe)</h2>
-        <p>Hoewel de tweede slide focust op de webserver, kunnen dezelfde security-principes in het project of op het examen terugkomen voor de NAS en de router.</p>
-        <h3><code>Companyx-NAS01</code> (Linux NAS Server)</h3>
+
+      <section id="h3">
+        <h2>3. NAS, Bestandsdeling &amp; Router Security</h2>
+        <h3>Linux NAS / Fileserver</h3>
         <ul>
-          <li><strong>Wat controleer je</strong>:
+          <li><strong>Aandachtspunten</strong>:
             <ol>
-              <li>Welke bestandsdelingsprotocollen staan aan: <strong>SMB/Samba</strong> (poort 139/445), <strong>NFS</strong> (poort 111/2049), <strong>FTP</strong> (poort 21)?</li>
-              <li>Zijn shares toegankelijk zonder wachtwoord (<strong>anonymous / guest access</strong>) of voor iedereen lees-/schrijfbaar?</li>
-              <li>Staat <strong>SMBv1</strong> nog aan (kwetsbaar voor o.a. WannaCry / EternalBlue)?</li>
-              <li>Bestaan er accounts met <code>Welkom01</code>, een host-firewall, updates, logging en eigen backups?</li>
+              <li>Actieve protocollen: <strong>SMB/Samba</strong> (poort 139/445), <strong>NFS</strong> (poort 111/2049), <strong>FTP</strong> (poort 21).</li>
+              <li><strong>Anonymous / guest access</strong> of wereldwijd schrijfbare shares.</li>
+              <li><strong>SMBv1</strong> (verouderd en kwetsbaar voor o.a. EternalBlue / ransomware).</li>
+              <li>Sterke wachtwoorden, host-firewall, updates, logging en externe backups.</li>
             </ol>
           </li>
-          <li><strong>Hoe (commands)</strong>:</li>
         </ul>
-        <pre><code># Vanaf werkstation / Kali testen:
-smbclient -L //&lt;IP-NAS01&gt; -N             # Toont shares zonder inloggen (anonymous list)
-smbclient //&lt;IP-NAS01&gt;/&lt;share&gt; -N        # Proberen te verbinden als gast
-showmount -e &lt;IP-NAS01&gt;                  # Openstaande NFS-exports bekijken
-nmap --script smb-protocols -p 445 &lt;IP-NAS01&gt;   # Check op SMBv1
+        <pre><code># Vanaf werkstation testen:
+smbclient -L //&lt;IP-NAS&gt; -N               # Shares tonen zonder wachtwoord
+smbclient //&lt;IP-NAS&gt;/&lt;share&gt; -N          # Gasttoegang testen
+showmount -e &lt;IP-NAS&gt;                    # Openstaande NFS-exports bekijken
+nmap --script smb-protocols -p 445 &lt;IP-NAS&gt;   # Check op SMBv1
 
-# Op NAS01 zelf:
+# Op de NAS zelf:
 sudo ss -tulnp
 cat /etc/samba/smb.conf                  # Let op: guest ok = yes, writable = yes, min protocol
 cat /etc/exports                         # NFS-exports (let op: *(rw,no_root_squash))
 sudo pdbedit -L                          # Samba-gebruikers
 sudo ufw status verbose</code></pre>
-        <h3><code>Companyx-RTR01</code> (Router)</h3>
+
+        <h3>Router / Perimeterfirewall</h3>
         <ul>
-          <li><strong>Wat controleer je</strong>:
+          <li><strong>Aandachtspunten</strong>:
             <ol>
-              <li>Netwerkscheiding tussen <code>VMnet10 (NAT)</code> en <code>VMNET4</code>: staan alleen nodige poorten open richting buiten/binnen?</li>
-              <li>Beheertoegang: is de webinterface/CLI alleen intern bereikbaar en versleuteld (HTTPS/SSH i.p.v. HTTP/Telnet)?</li>
-              <li>Port forwarding / NAT-regels: wordt intern verkeer onbedoeld blootgesteld aan <code>VMnet10</code>?</li>
-              <li>Standaardwachtwoord (<code>Welkom01</code>), firewallregels, updates en logging.</li>
+              <li>Netwerkscheiding tussen extern (WAN), DMZ en intern (LAN): alleen strikt noodzakelijke poorten openen.</li>
+              <li>Beheertoegang: webinterface/CLI alleen vanaf management-netwerk of via VPN, en uitsluitend versleuteld (HTTPS/SSH i.p.v. HTTP/Telnet).</li>
+              <li>Port forwarding / NAT-regels: controleer of interne services niet onbedoeld vanaf internet bereikbaar zijn.</li>
+              <li>Standaardwachtwoorden wijzigen, firmware up-to-date houden en firewall-logs centraal opslaan.</li>
             </ol>
           </li>
         </ul>
       </section>
-      <section id="h5">
-        <h2>5. Windows Server (<code>Companyx-SRV01</code>) – Beheer, Rollen &amp; Security (Wat &amp; Hoe)</h2>
+
+      <section id="h4">
+        <h2>4. Windows Server – Beheer, Rollen &amp; Security</h2>
         <div class="theory-box">
-          <h3>Theorie: De rol van <code>Companyx-SRV01</code> in het netwerk</h3>
+          <h3>Theorie: Kernrollen van een Windows Server</h3>
           <ul>
-            <li><code>SRV01</code> heeft <strong>2 NIC's</strong>: een <strong>WAN-interface (<code>VMNET4</code>)</strong> richting de router en een <strong>LAN-interface (<code>VMNET6</code>)</strong> richting de interne servers en werkstations.</li>
-            <li>Hiermee vervult <code>SRV01</code> typische Windows Server-kerntaken:
-              <ol>
-                <li><strong>Routing / RRAS (Routing and Remote Access)</strong>: Routeert verkeer tussen het interne LAN (<code>VMNET6</code>) en <code>VMNET4</code> (en eventueel NAT).</li>
-                <li><strong>Active Directory Domain Services (AD DS)</strong>: Centraal identiteits- en toegangsbeheer (gebruikers, computers, beveiligingsgroepen, Domain Controllers).</li>
-                <li><strong>DNS &amp; DHCP</strong>: Naamresolutie intern/extern en automatische IP-uitgifte op <code>VMNET6</code>.</li>
-                <li><strong>Group Policy Objects (GPO's)</strong>: Centrale beveiligings- en configuratieregels afdwingen op domeincomputers en gebruikers (wachtwoordbeleid, firewall, softwarebeperking, auditbeleid).</li>
-                <li><strong>File Services / SMB</strong>: Gedeelde mappen beveiligen met zowel <strong>Share-rechten</strong> als <strong>NTFS-rechten</strong>.</li>
-              </ol>
-            </li>
+            <li><strong>Routing / RRAS (Routing and Remote Access)</strong>: Verkeer routeren tussen meerdere netwerkinterfaces (bijv. WAN/DMZ en intern LAN).</li>
+            <li><strong>Active Directory Domain Services (AD DS)</strong>: Centraal identiteits- en toegangsbeheer (gebruikers, computers, beveiligingsgroepen, Domain Controllers).</li>
+            <li><strong>DNS &amp; DHCP</strong>: Interne/externe naamresolutie en automatische IP-uitgifte.</li>
+            <li><strong>Group Policy Objects (GPO's)</strong>: Centrale beveiligings- en configuratieregels afdwingen op domeincomputers en gebruikers (wachtwoordbeleid, firewall, softwarebeperking, auditbeleid).</li>
+            <li><strong>File Services / SMB</strong>: Gedeelde mappen beveiligen met <strong>Share-rechten</strong> en <strong>NTFS-rechten</strong>.</li>
           </ul>
         </div>
-        <h3>5.1 Netwerk &amp; Routing (2 NIC's / RRAS)</h3>
-        <ul>
-          <li><strong>Wat controleer je</strong>: Welke IP-adressen hebben beide NIC's, welke is WAN (<code>VMNET4</code>) en welke LAN (<code>VMNET6</code>), staat IP-forwarding / RRAS aan en welke routes bestaan er?</li>
-          <li><strong>Hoe (PowerShell / GUI)</strong>:</li>
-        </ul>
-        <pre><code>Get-NetAdapter                                   # Naam, status (Up/Down) en linkspeed van beide NIC's
+
+        <h3>4.1 Netwerk &amp; Routing (Multi-homed / RRAS)</h3>
+        <pre><code>Get-NetAdapter                                   # Naam, status (Up/Down) en linkspeed van NIC's
 Get-NetIPConfiguration                           # IP, prefix, default gateway en DNS per interface
-Get-NetRoute -AddressFamily IPv4                 # Routingtabel (check 0.0.0.0/0 naar RTR01)
-Get-NetIPInterface | Select InterfaceAlias, Forwarding   # Staat IP-forwarding aan op de NIC's?
+Get-NetRoute -AddressFamily IPv4                 # Routingtabel (check 0.0.0.0/0)
+Get-NetIPInterface | Select InterfaceAlias, Forwarding   # Staat IP-forwarding aan?
 Get-Service RemoteAccess                         # Draait Routing and Remote Access (RRAS)?</code></pre>
         <ul>
-          <li><strong>GUI</strong>: <em>Server Manager → Tools → Routing and Remote Access</em> (check IPv4 → General, Static Routes, NAT).</li>
+          <li><strong>GUI</strong>: <em>Server Manager → Tools → Routing and Remote Access</em> (IPv4 → General, Static Routes, NAT).</li>
         </ul>
-        <h3>5.2 Active Directory (AD DS), Gebruikers, Groepen &amp; GPO's</h3>
+
+        <h3>4.2 Active Directory (AD DS), Gebruikers, Groepen &amp; GPO's</h3>
         <ul>
-          <li><strong>Theorie</strong>:
-            <ul>
-              <li><strong>Domain Controller (DC)</strong> bewaart de AD-database (<code>NTDS.dit</code>).</li>
-              <li><strong>AGDLP-principe</strong>: <strong>A</strong>ccounts → <strong>G</strong>lobal groups → <strong>D</strong>omain <strong>L</strong>ocal groups → <strong>P</strong>ermissions.</li>
-              <li><strong>Least Privilege</strong>: Gebruik het <code>Administrator</code>-account niet voor dagelijks werk; controleer wie lid is van <strong>Domain Admins</strong> en <strong>Enterprise Admins</strong>.</li>
-              <li><strong>GPO-verwerkingsvolgorde (LSDOU)</strong>: <strong>L</strong>ocal → <strong>S</strong>ite → <strong>D</strong>omain → <strong>O</strong>U (later overschrijft eerder, tenzij <em>Enforced</em>).</li>
-            </ul>
-          </li>
-          <li><strong>Hoe (PowerShell / CMD / GUI)</strong>:</li>
+          <li><strong>Domain Controller (DC)</strong> bewaart de AD-database (<code>NTDS.dit</code>).</li>
+          <li><strong>AGDLP-principe</strong>: <strong>A</strong>ccounts → <strong>G</strong>lobal groups → <strong>D</strong>omain <strong>L</strong>ocal groups → <strong>P</strong>ermissions.</li>
+          <li><strong>Least Privilege</strong>: Gebruik het <code>Administrator</code>-account niet voor dagelijks werk; houd <strong>Domain Admins</strong> en <strong>Enterprise Admins</strong> zo klein mogelijk.</li>
+          <li><strong>GPO-verwerkingsvolgorde (LSDOU)</strong>: <strong>L</strong>ocal → <strong>S</strong>ite → <strong>D</strong>omain → <strong>O</strong>U (later overschrijft eerder, tenzij <em>Enforced</em>).</li>
         </ul>
-        <pre><code># Domein- en controllerinformatie
-Get-ADDomain
+        <pre><code>Get-ADDomain
 Get-ADDomainController
 
-# Alle gebruikers + status (Enabled, PasswordNeverExpires, LastLogonDate)
+# Alle gebruikers + eigenschappen (Enabled, PasswordNeverExpires, LastLogonDate)
 Get-ADUser -Filter * -Properties Enabled, PasswordNeverExpires, LastLogonDate |
     Select Name, SamAccountName, Enabled, PasswordNeverExpires, LastLogonDate
 
-# Geprivilegieerde groepen (Domain Admins / Administrators)
+# Geprivilegieerde groepen
 Get-ADGroupMember -Identity "Domain Admins"
 Get-ADGroupMember -Identity "Administrators"
 
 # Domein-wachtwoordbeleid
 Get-ADDefaultDomainPasswordPolicy
 
-# Lokaal (als server geen DC is / standalone):
+# Lokaal (standalone server):
 net user
 net localgroup Administrators</code></pre>
         <p><strong>GPO's controleren &amp; forceren:</strong></p>
@@ -511,202 +409,355 @@ net localgroup Administrators</code></pre>
 gpresult /r                      :: Overzicht van toegepaste GPO's voor gebruiker &amp; computer
 gpresult /h C:\gpo_rapport.html  :: Volledig HTML-rapport met exacte instellingen &amp; bron-GPO
 gpupdate /force                  :: GPO's direct opnieuw ophalen en toepassen</code></pre>
-        <h3>5.3 DNS &amp; DHCP</h3>
+
+        <h3>4.3 DNS &amp; DHCP</h3>
         <ul>
-          <li><strong>Theorie</strong>:
-            <ul>
-              <li><strong>DNS</strong> zet hostnames om in IP-adressen (<code>A</code>-record IPv4, <code>AAAA</code>-record IPv6, <code>PTR</code> reverse, <code>CNAME</code> alias, <code>SRV</code> voor AD-services). <strong>Forwarders</strong> sturen onbekende externe domeinen door (bijv. naar <code>RTR01</code> of <code>8.8.8.8</code>).</li>
-              <li><strong>DHCP</strong> deelt IP's uit via <strong>DORA</strong> (Discover, Offer, Request, Acknowledge). Een DHCP-server in AD moet <strong>geautoriseerd</strong> zijn.</li>
-            </ul>
-          </li>
-          <li><strong>Hoe (PowerShell / GUI)</strong>:</li>
+          <li><strong>DNS</strong> zet hostnames om in IP-adressen (<code>A</code>-record IPv4, <code>AAAA</code> IPv6, <code>PTR</code> reverse, <code>CNAME</code> alias, <code>SRV</code> voor AD-services). <strong>Forwarders</strong> sturen onbekende externe domeinen door.</li>
+          <li><strong>DHCP</strong> deelt IP's uit via <strong>DORA</strong> (Discover, Offer, Request, Acknowledge). Een DHCP-server in AD moet <strong>geautoriseerd</strong> zijn.</li>
         </ul>
         <pre><code># DNS
-Get-DnsServerZone                                # Bestaande Forward/Reverse Lookup Zones
-Get-DnsServerResourceRecord -ZoneName "companyx.local"
-Get-DnsServerForwarder                           # Waar gaan externe DNS-vragen heen?
-Resolve-DnsName companyx-web01.companyx.local    # Test lokale naamresolutie
+Get-DnsServerZone
+Get-DnsServerResourceRecord -ZoneName "voorbeeld.local"
+Get-DnsServerForwarder
+Resolve-DnsName server01.voorbeeld.local
 
 # DHCP
 Get-DhcpServerInDC                               # Geautoriseerde DHCP-servers in AD
 Get-DhcpServerv4Scope                            # Actieve scopes, subnetten en IP-ranges
 Get-DhcpServerv4ExclusionRange                   # Uitgesloten IP's (servers/routers)
 Get-DhcpServerv4OptionValue                      # Router (003), DNS-servers (006), domeinnaam (015)
-Get-DhcpServerv4Lease -ScopeId 192.168.x.0       # Uitgedeelde IP-leases (handig voor inventarisatie!)</code></pre>
-        <ul>
-          <li><strong>GUI</strong>: <em>Server Manager → Tools → DNS</em> (<code>dnsmgmt.msc</code>) en <em>DHCP</em> (<code>dhcpmgmt.msc</code>).</li>
-        </ul>
-        <h3>5.4 Windows Defender Firewall &amp; Open Poorten</h3>
-        <ul>
-          <li><strong>Theorie</strong>: Windows Firewall heeft 3 profielen: <strong>Domain</strong>, <strong>Private</strong> en <strong>Public</strong>. Als het juiste profiel uit staat of brede "Allow All"-regels bevat, is de host onbeschermd.</li>
-          <li><strong>Hoe (PowerShell / CMD / GUI)</strong>:</li>
-        </ul>
-        <pre><code># Status van alle drie de firewallprofielen
-Get-NetFirewallProfile | Select Name, Enabled, DefaultInboundAction, DefaultOutboundAction
+Get-DhcpServerv4Lease -ScopeId 192.168.10.0      # Uitgedeelde IP-leases</code></pre>
 
-# Actieve inkomende toestaan-regels bekijken
+        <h3>4.4 Windows Defender Firewall &amp; Open Poorten</h3>
+        <p>Windows Firewall heeft 3 profielen: <strong>Domain</strong>, <strong>Private</strong> en <strong>Public</strong>.</p>
+        <pre><code>Get-NetFirewallProfile | Select Name, Enabled, DefaultInboundAction, DefaultOutboundAction
+
 Get-NetFirewallRule -Direction Inbound -Enabled True -Action Allow |
     Select DisplayName, Profile | Sort DisplayName
 
-# Welke poorten luisteren er lokaal op SRV01 (en welk proces)?
 Get-NetTCPConnection -State Listen |
     Select LocalAddress, LocalPort, OwningProcess, @{N='Process';E={(Get-Process -Id $_.OwningProcess).ProcessName}} |
     Sort LocalPort</code></pre>
         <pre><code>netstat -ano                     :: Open poorten + PID (Process ID)
 wf.msc                           :: Windows Defender Firewall with Advanced Security</code></pre>
-        <h3>5.5 Updates, Rollen &amp; Services</h3>
-        <ul>
-          <li><strong>Wat controleer je</strong>: Welke Windows Server-versie draait er, zijn beveiligingspatches geïnstalleerd, welke rollen/features en onnodige services draaien?</li>
-          <li><strong>Hoe (PowerShell / CMD)</strong>:</li>
-        </ul>
+
+        <h3>4.5 Updates, Rollen &amp; Services</h3>
         <pre><code>winver                           # OS-versie en buildnummer
 systeminfo | findstr /B /C:"OS Name" /C:"OS Version" /C:"Hotfix"
-Get-HotFix | Sort InstalledOn -Descending | Select -First 15   # Laatste geïnstalleerde updates
+Get-HotFix | Sort InstalledOn -Descending | Select -First 15
 
-# Geïnstalleerde Windows Server rollen en features
 Get-WindowsFeature | Where-Object {$_.Installed -eq $true} | Select Name, DisplayName
-
-# Draaiende services (controleer op onnodige/onveilige services zoals FTP, Telnet, Spooler op DC)
 Get-Service | Where-Object {$_.Status -eq "Running"}</code></pre>
         <ul>
-          <li><code>sconfig</code> (CMD/PowerShell): Snelle tekstinterface voor computername, netwerk, updates, RDP en afsluiten (ideaal op Server Core).</li>
+          <li><code>sconfig</code>: Tekstinterface voor computernaam, netwerk, updates, RDP en afsluiten (ideaal op Server Core).</li>
         </ul>
-        <h3>5.6 Protocollen, Shares &amp; Rechten (SMB, RDP)</h3>
-        <ul>
-          <li><strong>Theorie – Share-rechten vs NTFS-rechten</strong>:
-            <ul>
-              <li><strong>Share-rechten</strong> gelden alleen bij toegang over het netwerk (<code>Read</code>, <code>Change</code>, <code>Full Control</code>). Best practice: Share = <code>Authenticated Users</code> → <code>Change</code> (of <code>Full Control</code>), en de echte beperking regelen via <strong>NTFS</strong>.</li>
-              <li><strong>NTFS-rechten</strong> gelden zowel lokaal als over het netwerk en zijn veel fijner (<code>Read &amp; Execute</code>, <code>Modify</code>, <code>Full Control</code>, overerving).</li>
-              <li><strong>Combinatieregel</strong>: Bij toegang via het netwerk geldt altijd de <strong>meest restrictieve</strong> combinatie van Share- en NTFS-rechten (en <code>Deny</code> gaat altijd boven <code>Allow</code>).</li>
-            </ul>
-          </li>
-          <li><strong>Theorie – SMB &amp; RDP</strong>:
-            <ul>
-              <li><strong>SMBv1</strong> moet uit staan (ernstig verouderd en kwetsbaar). <strong>SMB Signing / Encryption</strong> beschermt tegen afluisteren en relay-aanvallen.</li>
-              <li><strong>RDP (poort 3389)</strong> moet bij voorkeur <strong>NLA (Network Level Authentication)</strong> gebruiken en niet onbeschermd naar internet open staan.</li>
-            </ul>
-          </li>
-        </ul>
-        <pre><code># SMB-beveiliging (SMBv1 uit? SMB Signing aan?)
-Get-SmbServerConfiguration | Select EnableSMB1Protocol, EnableSMB2Protocol, RequireSecuritySignature, EncryptData
 
-# Bestaande shares + wie toegang heeft
+        <h3>4.6 Protocollen, Shares &amp; Rechten (SMB, RDP)</h3>
+        <ul>
+          <li><strong>Share-rechten vs NTFS-rechten</strong>:
+            <ul>
+              <li><strong>Share-rechten</strong> gelden alleen over het netwerk (<code>Read</code>, <code>Change</code>, <code>Full Control</code>). Best practice: Share = <code>Authenticated Users: Change</code> (of <code>Full Control</code>) en de echte beperking regelen via <strong>NTFS</strong>.</li>
+              <li><strong>NTFS-rechten</strong> gelden lokaal én via het netwerk (<code>Read &amp; Execute</code>, <code>Modify</code>, <code>Full Control</code>, overerving).</li>
+              <li><strong>Combinatieregel</strong>: Via het netwerk geldt altijd de <strong>meest restrictieve</strong> combinatie van Share- en NTFS-rechten (<code>Deny</code> gaat boven <code>Allow</code>).</li>
+            </ul>
+          </li>
+          <li><strong>SMB &amp; RDP</strong>: Zet <strong>SMBv1</strong> altijd uit en schakel <strong>SMB Signing / Encryption</strong> in. Beveilig <strong>RDP (poort 3389)</strong> met <strong>NLA (Network Level Authentication)</strong> en stel RDP nooit direct open op internet.</li>
+        </ul>
+        <pre><code>Get-SmbServerConfiguration | Select EnableSMB1Protocol, EnableSMB2Protocol, RequireSecuritySignature, EncryptData
 Get-SmbShare
 Get-SmbShareAccess -Name "&lt;ShareNaam&gt;"
-
-# NTFS-rechten van een map bekijken
 icacls "C:\Shares\&lt;Map&gt;"
 
-# RDP-status &amp; NLA controleren
+# RDP-status &amp; NLA controleren (0 = aan voor fDenyTSConnections? Let op: 0 = RDP ingeschakeld, UserAuthentication 1 = NLA aan)
 Get-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name fDenyTSConnections
 Get-ItemProperty -Path "HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp" -Name UserAuthentication</code></pre>
-        <ul>
-          <li><code>fsmgmt.msc</code>: GUI voor Shared Folders, actieve sessies en open bestanden.</li>
-        </ul>
-        <h3>5.7 Logging (Event Viewer) &amp; Auditing</h3>
-        <ul>
-          <li><strong>Theorie</strong>: Windows slaat logs op in <strong>Event Viewer</strong> (<code>eventvwr.msc</code>), verdeeld in o.a. <strong>System</strong>, <strong>Application</strong> en <strong>Security</strong> (plus <strong>Directory Service</strong> en <strong>DNS Server</strong>). Standaard logt Windows lang niet alles; via <strong>Audit Policy</strong> (in GPO) schakel je Success/Failure-logging in.</li>
-        </ul>
+
+        <h3>4.7 Logging (Event Viewer) &amp; Auditing</h3>
+        <p>Windows slaat logs op in <strong>Event Viewer</strong> (<code>eventvwr.msc</code>: System, Application, Security, Directory Service, DNS). Via <strong>Audit Policy</strong> (in GPO) schakel je Success/Failure-logging in.</p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Event ID (Security)</th><th>Betekenis</th><th>Waarop letten bij audit/onderzoek</th></tr></thead>
+            <thead><tr><th>Event ID (Security)</th><th>Betekenis</th><th>Waarop letten</th></tr></thead>
             <tbody>
-              <tr><td><code>4624</code></td><td>Succesvolle aanmelding</td><td>Type 2 = lokaal, Type 3 = netwerk/SMB, Type 10 = RDP</td></tr>
+              <tr><td><code>4624</code></td><td>Succesvolle aanmelding</td><td>Logon Type 2 = lokaal, Type 3 = netwerk/SMB, Type 10 = RDP</td></tr>
               <tr><td><code>4625</code></td><td>Mislukte aanmelding</td><td>Veel 4625's achter elkaar = brute-force poging</td></tr>
               <tr><td><code>4648</code></td><td>Aanmelding met expliciete inloggegevens</td><td><code>runas</code> of lateral movement</td></tr>
               <tr><td><code>4720 / 4726</code></td><td>Gebruikersaccount aangemaakt / verwijderd</td><td>Ongeautoriseerde nieuwe accounts</td></tr>
-              <tr><td><code>4728 / 4732</code></td><td>Lid toegevoegd aan globale / lokale beveiligingsgroep</td><td>Bijv. iemand toegevoegd aan <code>Administrators</code></td></tr>
+              <tr><td><code>4728 / 4732</code></td><td>Lid toegevoegd aan globale / lokale beveiligingsgroep</td><td>Bijv. toevoegen aan <code>Administrators</code> of <code>Domain Admins</code></td></tr>
               <tr><td><code>4740</code></td><td>Account vergrendeld (lockout)</td><td>Account Lockout Policy getriggerd</td></tr>
-              <tr><td><code>1102</code></td><td>Security-log gewist</td><td>Sterk signaal van sporen wissen</td></tr>
+              <tr><td><code>1102</code></td><td>Security-log gewist</td><td>Sterk signaal dat iemand sporen wist</td></tr>
             </tbody>
           </table>
         </div>
-        <pre><code># Huidige audit-instellingen bekijken
-auditpol /get /category:*
+        <pre><code>auditpol /get /category:*
 
-# Laatste 20 mislukte inlogpogingen (Event ID 4625) uitlezen
-Get-WinEvent -FilterHashtable @{LogName='Security'; ID=4625} -MaxEvents 20 |
-    Select TimeCreated, Message
+Get-WinEvent -FilterHashtable @{LogName='Security'; ID=4625} -MaxEvents 20 | Select TimeCreated, Message
+Get-WinEvent -FilterHashtable @{LogName='Security'; ID=4624} -MaxEvents 20 | Select TimeCreated, Message</code></pre>
 
-# Laatste 20 succesvolle inlogpogingen (Event ID 4624)
-Get-WinEvent -FilterHashtable @{LogName='Security'; ID=4624} -MaxEvents 20 |
-    Select TimeCreated, Message</code></pre>
-        <h3>5.8 Backups op Windows Server</h3>
-        <ul>
-          <li><strong>Wat controleer je</strong>: Is de feature <em>Windows Server Backup</em> geïnstalleerd, bestaat er een geplande backup (<code>wbadmin</code> / Task Scheduler) en wordt er geback-upt naar een andere schijf of externe locatie (zoals <code>NAS01</code>, niet op <code>C:\</code> zelf)?</li>
-        </ul>
-        <pre><code>Get-WindowsFeature Windows-Server-Backup         # Is de backup-tool geïnstalleerd?
-Get-WBPolicy                                     # Actieve backup-planning (indien module aanwezig)
-Get-WBSummary                                    # Status van laatste en volgende backup
-wbadmin get versions                             # Beschikbare backup-versies tonen
-taskschd.msc                                     # Task Scheduler controleren op eigen backup-scripts</code></pre>
+        <h3>4.8 Backups op Windows Server</h3>
+        <pre><code>Get-WindowsFeature Windows-Server-Backup
+Get-WBPolicy
+Get-WBSummary
+wbadmin get versions
+taskschd.msc</code></pre>
       </section>
+
+      <section id="h5">
+        <h2>5. Malware-, Ransomware- &amp; Incidentonderzoek</h2>
+        <h3>Wat onderzoek je bij een beveiligingsincident?</h3>
+        <ol>
+          <li><strong>Ransomware-indicatoren</strong>: Losgeldmeldingen (<code>README.txt</code>, <code>HOW_TO_DECRYPT.txt</code>), bestanden met vreemde extensies (<code>.locked</code>, <code>.enc</code>, <code>.crypt</code>), onverwacht hoog schijf-/CPU-gebruik.</li>
+          <li><strong>Malware &amp; persistentie</strong>: Onbekende processen, verdachte services, opstartitems (Registry Run-keys), Scheduled Tasks (Windows) of Cronjobs/systemd-services (Linux), onbekende accounts.</li>
+          <li><strong>Netwerk &amp; Exfiltratie</strong>: Verdachte uitgaande verbindingen (C2-servers, vreemde DNS-queries), grote datastromen in <code>netstat</code>/Wireshark, openstaande shares of RDP/FTP.</li>
+          <li><strong>Datalek-sporen</strong>: Locaties met persoonsgegevens (databases, netwerkshares), recente bestandsdownloads/archivering (<code>.zip</code>, <code>.tar.gz</code>) en toegangslogs.</li>
+          <li><strong>Kwetsbaarheden (CVE's)</strong>: Via welke bekende zwakke plek (zwak wachtwoord, open RDP, SMBv1, ongepatchte webserver) kon de inbraak plaatsvinden?</li>
+        </ol>
+
+        <h3>Windows-onderzoek (PowerShell &amp; Tools)</h3>
+        <pre><code># 1. Virusscan &amp; detectiegeschiedenis (Windows Defender)
+Start-MpScan -ScanType FullScan
+Get-MpComputerStatus             # Staat RealTimeProtection aan?
+Get-MpThreatDetection            # Eerder gedetecteerde dreigingen
+
+# 2. Processen &amp; actieve externe verbindingen
+Get-Process | Sort CPU -Descending | Select -First 20
+Get-NetTCPConnection -State Established | Select LocalAddress, LocalPort, RemoteAddress, RemotePort, @{N='Proc';E={(Get-Process -Id $_.OwningProcess).ProcessName}}
+
+# 3. Persistentie (Scheduled Tasks &amp; Registry Run-keys)
+Get-ScheduledTask | Where-Object {$_.State -ne "Disabled"} | Select TaskName, TaskPath, State
+Get-ItemProperty HKLM:\Software\Microsoft\Windows\CurrentVersion\Run
+Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Run
+
+# 4. Recent gewijzigde bestanden zoeken
+Get-ChildItem -Path C:\Shares, C:\Users -Recurse -ErrorAction SilentlyContinue |
+    Where-Object {$_.LastWriteTime -gt (Get-Date).AddDays(-7)} |
+    Select FullName, Length, LastWriteTime
+
+# 5. Event Viewer sporen (nieuwe service 7045, brute force 4625, log gewist 1102)
+Get-WinEvent -FilterHashtable @{LogName='System'; ID=7045} -MaxEvents 20 | Select TimeCreated, Message
+Get-WinEvent -FilterHashtable @{LogName='Security'; ID=4625,4624,4720,1102} -MaxEvents 30</code></pre>
+        <ul>
+          <li><strong>Aanvullende tools</strong>: <strong>Sysinternals Autoruns</strong> (alle opstartlocaties), <strong>Process Explorer</strong> (processen + VirusTotal-check) en <strong>Wireshark</strong> (netwerkverkeer inspecteren).</li>
+        </ul>
+
+        <h3>Linux-onderzoek</h3>
+        <pre><code># 1. Malware- en rootkit-scans
+sudo apt update &amp;&amp; sudo apt install -y clamav rkhunter chkrootkit
+sudo freshclam
+sudo clamscan -r --infected /home /var/www /tmp /srv
+sudo rkhunter --check --skip-keypress
+sudo chkrootkit
+
+# 2. Processen, verbindingen &amp; cronjobs
+ps auxf
+sudo ss -tulnp
+sudo ss -antp
+sudo crontab -l &amp;&amp; ls -la /etc/cron* /var/spool/cron/crontabs/
+
+# 3. Recent gewijzigde bestanden &amp; verdachte extensies
+sudo find /var/www /home /tmp -mtime -7 -ls
+sudo find / -type f \( -iname "*readme*decrypt*" -o -iname "*.locked" -o -iname "*.enc" \) 2&gt;/dev/null
+
+# 4. Inbraak- en exfiltratiesporen in logs
+sudo grep -iE "failed|invalid|accepted|sudo" /var/log/auth.log | tail -n 40
+sudo grep -iE "POST|wget|curl|base64|union|select|../" /var/log/apache2/access.log | tail -n 40</code></pre>
+
+        <h3>Kwetsbaarheden (CVE's) scannen</h3>
+        <pre><code>nmap -sV --script vuln &lt;IP&gt; -oN vuln_&lt;host&gt;.txt</code></pre>
+        <ul>
+          <li><strong>Referentiebronnen</strong>: NVD (<code>nvd.nist.gov</code>), NCSC (<code>ncsc.nl</code>), STIG Viewer (<code>stigviewer.com</code>) en Microsoft Security Compliance Toolkit (MSCT).</li>
+        </ul>
+      </section>
+
       <section id="h6">
-        <h2>6. Cyber Security Basistheorie (Examenbegrippen)</h2>
+        <h2>6. Security Baseline, Risicomatrix &amp; Veilige Netwerkarchitectuur</h2>
+        <h3>De 18 Basis Securitymaatregelen (Security Baseline)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Maatregel</th><th>Wat controleer je</th><th>Richting technische &amp; beleidsmaatregel</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1</strong></td><td><strong>Wachtwoorden &amp; usernames</strong></td><td>Standaardwachtwoorden, lengte, complexiteit, verloop, lockout</td><td>Min. 12–14 tekens, account lockout (5 pogingen / 15 min), unieke accounts, MFA</td></tr>
+              <tr><td><strong>2</strong></td><td><strong>Rechten (inlog, mappen, printers)</strong></td><td>Wie mag lokaal/remote inloggen, NTFS- en Linux-rechten</td><td><strong>Least Privilege</strong> via groepen (AGDLP), geen <code>Everyone</code>/<code>777</code> op gevoelige data</td></tr>
+              <tr><td><strong>3</strong></td><td><strong>Shares + rechten</strong></td><td>Openstaande SMB/NFS-shares, gasttoegang, SMBv1</td><td>Gasttoegang &amp; SMBv1 uit, Share op <code>Authenticated Users: Change</code> + strikt NTFS, SMB Signing</td></tr>
+              <tr><td><strong>4</strong></td><td><strong>Accounts (user / admin)</strong></td><td>Ongebruikte accounts, <code>PasswordNeverExpires</code>, te veel admins</td><td>Apart admin-account naast dagelijks user-account, oude accounts uit, <code>PermitRootLogin no</code></td></tr>
+              <tr><td><strong>5</strong></td><td><strong>Policies (GPO / lokaal beleid)</strong></td><td>Wachtwoord-, firewall-, USB-, schermvergrendeling- en softwarepolicies</td><td>Centrale GPO's per OU (werkstations vs servers), schermvergrendeling (5–10 min), AppLocker</td></tr>
+              <tr><td><strong>6</strong></td><td><strong>Backup &amp; restore</strong></td><td>Frequentie, opslaglocatie en of restore periodiek getest wordt</td><td><strong>3-2-1 backupstrategie</strong> (3 kopieën, 2 media, 1 <strong>offline/immutable</strong> tegen ransomware)</td></tr>
+              <tr><td><strong>7</strong></td><td><strong>Malware protectie</strong></td><td>AV/EDR actief, definities actueel, real-time protection aan</td><td>Centraal beheerde AV/EDR via GPO, automatische updates en periodieke volledige scans</td></tr>
+              <tr><td><strong>8</strong></td><td><strong>Beveiligde verbindingen</strong></td><td>Gebruik van HTTP/FTP/Telnet i.p.v. HTTPS/SFTP/SSH/VPN</td><td>Alleen versleutelde protocollen (TLS 1.2/1.3, SSHv2 met keys, LDAPS, VPN voor extern beheer)</td></tr>
+              <tr><td><strong>9</strong></td><td><strong>Updates &amp; patching</strong></td><td>Achterstallige OS- en applicatiepatches, end-of-life software</td><td>WSUS/Windows Update via GPO + <code>unattended-upgrades</code> op Linux; kritieke patches binnen 48–72 uur</td></tr>
+              <tr><td><strong>10</strong></td><td><strong>Firewall (netwerk &amp; host)</strong></td><td>Host-firewalls (Windows Firewall / <code>ufw</code>) en perimeterfirewallregels</td><td>Default Deny inbound op alle hosts; alleen strikt benodigde poorten per rol openen</td></tr>
+              <tr><td><strong>11</strong></td><td><strong>Encryptie (at rest &amp; in transit)</strong></td><td>Schijfencryptie (BitLocker/LUKS), TLS-certificaten, wachtwoordhashes</td><td>BitLocker op werkstations/laptops, geldige TLS-certificaten, sterke hashing (geen platte tekst)</td></tr>
+              <tr><td><strong>12</strong></td><td><strong>IDS / IPS</strong></td><td>Detectie en blokkade van scans, exploits en afwijkend netwerkverkeer</td><td>Netwerk-IDS/IPS (bijv. Suricata/Snort op de firewall) gekoppeld aan centrale alerting</td></tr>
+              <tr><td><strong>13</strong></td><td><strong>Logging &amp; monitoring</strong></td><td>Wat wordt gelogd, bewaartermijn en centrale opslag</td><td>Audit Policy via GPO + centrale <strong>Syslog / SIEM</strong> (bijv. Wazuh/Graylog) tegen log-manipulatie</td></tr>
+              <tr><td><strong>14</strong></td><td><strong>Functiescheiding &amp; segmentatie</strong></td><td>Publieke servers in zelfde LAN als AD/werkstations, rolscheiding</td><td><strong>DMZ</strong> voor publieke servers, aparte <strong>VLANs</strong> (Users, Servers, Mgmt) + strikte firewallregels</td></tr>
+              <tr><td><strong>15</strong></td><td><strong>Geïnstalleerde software</strong></td><td>Onnodige, ongeautoriseerde of verouderde software</td><td>Minimalistische servers (attack surface verkleinen), overbodige software verwijderen, whitelisting</td></tr>
+              <tr><td><strong>16</strong></td><td><strong>Bekende kwetsbaarheden</strong></td><td>Aanwezige CVE's in OS, services of firmware</td><td>Periodieke vulnerability scans en tijdige mitigatie/patching</td></tr>
+              <tr><td><strong>17</strong></td><td><strong>Gebruikers awareness</strong></td><td>Kennis van phishing, wachtwoordhygiëne en meldprocedures</td><td>Periodieke awareness-training, phishing-simulaties en laagdrempelig meldpunt</td></tr>
+              <tr><td><strong>18</strong></td><td><strong>AVG (persoonsgegevens)</strong></td><td>Opslag, beveiliging, bewaartermijnen en meldplicht datalekken</td><td>Verwerkingsregister, dataminimalisatie, versleuteling, toegangsbeheer, 72-uurs meldprocedure</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Risicomatrix (<code>Risico = Kans × Impact</code>)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Kans ↓ / Impact →</th><th>Niet merkbaar</th><th>Klein</th><th>Gemiddeld</th><th>Groot</th><th>Desastreus</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Dagelijks</strong></td><td>Laag</td><td>Midden</td><td>Hoog</td><td><strong>Kritiek</strong></td><td><strong>Kritiek</strong></td></tr>
+              <tr><td><strong>Wekelijks</strong></td><td>Laag</td><td>Midden</td><td>Hoog</td><td>Hoog</td><td><strong>Kritiek</strong></td></tr>
+              <tr><td><strong>Maandelijks</strong></td><td>Laag</td><td>Laag</td><td>Midden</td><td>Hoog</td><td><strong>Kritiek</strong></td></tr>
+              <tr><td><strong>Jaarlijks</strong></td><td>Laag</td><td>Laag</td><td>Midden</td><td>Hoog</td><td>Hoog</td></tr>
+              <tr><td><strong>&gt; Jaarlijks</strong></td><td>Laag</td><td>Laag</td><td>Laag</td><td>Midden</td><td>Hoog</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Adviesstructuur (Technisch &amp; Beleid)</h3>
+        <p>Een volledig beveiligingsadvies per bevinding bevat altijd drie onderdelen:</p>
+        <ol>
+          <li><strong>Constatering</strong>: Wat is wel, niet of gedeeltelijk geregeld (plus risicoscore).</li>
+          <li><strong>Gewenste situatie</strong>: Concreet voorstel op zowel technisch als beleidsmatig vlak (bijv. exacte wachtwoordlengte, protocol, retentietermijn).</li>
+          <li><strong>Implementatie</strong>: Op welke systemen/accounts, hoe in te stellen (bijv. exacte GPO in <code>gpmc.msc</code> of Linux-configuratie) en welke tools nodig zijn.</li>
+        </ol>
+
+        <h3>Veilige Netwerkarchitectuur (Gesegmenteerd model)</h3>
+        <p>Plaats publiek bereikbare servers (zoals een webserver) nooit in hetzelfde platte LAN als domeincontrollers, fileservers en werkstations:</p>
+        <pre><code>[Internet]
+    │
+(WAN)
+    │
+[Firewall / Router met IDS/IPS (bijv. pfSense/OPNsense + Suricata)]
+    ├── (DMZ-segment) ──────────► [Webserver] (Alleen HTTPS 443 extern, SSH alleen via Mgmt)
+    │
+    ├── (VLAN 10: Servers) ─────► [Windows Server (AD / DNS / DHCP / WSUS / GPO)]
+    │                             [Fileserver / NAS (Shares + versleutelde opslag)]
+    │
+    ├── (VLAN 20: Werkstations) ► [Werkstations] (Geen directe toegang tot Mgmt/DMZ-beheer)
+    │
+    ├── (VLAN 99: Management) ──► (Beheertoegang SSH/RDP/Syslog/SIEM, alleen via VPN + MFA)
+    │
+    └── (Offline / Immutable Backup) ► (Geïsoleerde / read-only backup tegen ransomware)</code></pre>
+      </section>
+
+      <section id="h7">
+        <h2>7. AVG &amp; Meldplicht Datalekken</h2>
+        <h3>Belangrijkste wettelijke regels (AVG)</h3>
+        <ul>
+          <li><strong>Persoonsgegevens</strong>: Alle informatie over een geïdentificeerde of identificeerbare natuurlijke persoon (naam, adres, e-mail, telefoon, IP-adres).</li>
+          <li><strong>Bijzondere persoonsgegevens</strong>: Gezondheid, afkomst, religie, politieke voorkeur, biometrie, strafrechtelijke gegevens (extra streng beschermd; voor het <strong>BSN</strong> geldt eveneens strenge wettelijke bescherming).</li>
+          <li><strong>Artikel 32 AVG</strong>: Verplichting tot passende <strong>technische en organisatorische maatregelen</strong> (encryptie, toegangsbeheer, testen van beveiliging).</li>
+          <li><strong>Meldplicht Datalekken (Artikel 33 &amp; 34 AVG)</strong>:
+            <ol>
+              <li><strong>Melden bij Autoriteit Persoonsgegevens (AP)</strong>: Binnen <strong>72 uur</strong> na ontdekking, tenzij een risico voor de rechten en vrijheden van betrokkenen onwaarschijnlijk is.</li>
+              <li><strong>Melden aan betrokkenen</strong>: Onverwijld en in duidelijke taal informeren als het datalek waarschijnlijk een <strong>hoog risico</strong> inhoudt (bijv. identiteitsfraude, gelekte wachtwoorden of bijzondere persoonsgegevens). Verstuur massamails altijd via <strong>BCC</strong> om een tweede datalek te voorkomen.</li>
+              <li><strong>Datalekregister</strong>: Elke organisatie moet <em>alle</em> datalekken intern registreren (ook incidenten die niet gemeld hoefden te worden bij de AP).</li>
+            </ol>
+          </li>
+        </ul>
+
+        <h3>Incidentrespons bij Ransomware &amp; Datalek</h3>
+        <ol>
+          <li><strong>Isoleren</strong>: Koppel getroffen systemen los van het netwerk (niet direct uitschakelen i.v.m. vluchtig geheugen/forensisch bewijs).</li>
+          <li><strong>Toegang intrekken &amp; resetten</strong>: Reset alle domein-, server- en applicatiewachtwoorden en schakel MFA in.</li>
+          <li><strong>Onderzoek &amp; aangifte</strong>: Stel oorzaak en omvang van exfiltratie vast; betaal geen losgeld en doe aangifte bij de politie.</li>
+          <li><strong>Wettelijke melding</strong>: Meld binnen 72 uur bij de AP, werk het datalekregister bij en informeer betrokkenen (met advies: wachtwoord wijzigen, MFA aanzetten, alert op phishing).</li>
+          <li><strong>Schone restore &amp; hardening</strong>: Herstel vanuit een gecontroleerde, schone backup en los de onderliggende kwetsbaarheden op vóór heraansluiting.</li>
+        </ol>
+      </section>
+
+      <section id="h8">
+        <h2>8. Cybersecurity Basistheorie</h2>
         <h3>De CIA-triad (BIV-classificatie)</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Begrip</th><th>Nederlands</th><th>Betekenis</th><th>Voorbeeld uit het project</th></tr></thead>
+            <thead><tr><th>Begrip</th><th>Nederlands</th><th>Betekenis</th><th>Voorbeeld</th></tr></thead>
             <tbody>
               <tr><td><strong>Confidentiality</strong></td><td>Vertrouwelijkheid</td><td>Alleen geautoriseerden kunnen data lezen</td><td>HTTPS/SSH i.p.v. HTTP/FTP, NTFS-rechten, sterke wachtwoorden</td></tr>
-              <tr><td><strong>Integrity</strong></td><td>Integriteit</td><td>Data is juist en niet ongeoorloofd gewijzigd</td><td>File permissions (<code>755</code>/<code>644</code>, geen <code>777</code>), hashing, SMB signing</td></tr>
-              <tr><td><strong>Availability</strong></td><td>Beschikbaarheid</td><td>Systemen en data zijn beschikbaar wanneer nodig</td><td>Backups op <code>NAS01</code>, juiste opstart/afsluitvolgorde, updates/firewall</td></tr>
+              <tr><td><strong>Integrity</strong></td><td>Integriteit</td><td>Data is juist en niet ongeoorloofd gewijzigd</td><td>Bestandsrechten (<code>755</code>/<code>644</code>, geen <code>777</code>), hashing, SMB signing</td></tr>
+              <tr><td><strong>Availability</strong></td><td>Beschikbaarheid</td><td>Systemen en data zijn beschikbaar wanneer nodig</td><td>3-2-1 backups, redundante infrastructuur, updates/firewall</td></tr>
             </tbody>
           </table>
         </div>
-        <h3>Kernprincipes van Beveiliging</h3>
+
+        <h3>Het AAA-proces (+ Identificatie)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Stap</th><th>Betekenis</th><th>Praktijkvoorbeeld (Windows / Linux)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Identificatie</strong></td><td>Wie ben je? (Unieke gebruikersnaam claimen)</td><td>Persoonlijk account (<code>j.jansen</code>), geen gedeeld <code>admin</code>-account</td></tr>
+              <tr><td><strong>Authenticatie</strong></td><td>Bewijs dat je het bent</td><td>Wachtwoord, SSH-key, certificaat, <strong>MFA</strong></td></tr>
+              <tr><td><strong>Autorisatie</strong></td><td>Wat mag je na het inloggen?</td><td>NTFS- &amp; Share-rechten, AD-groepen (AGDLP), <code>sudoers</code></td></tr>
+              <tr><td><strong>Accounting</strong></td><td>Vastleggen wat je hebt gedaan (Auditing)</td><td>Security Event Log (<code>4624</code>/<code>4625</code>), <code>/var/log/auth.log</code>, centrale Syslog/SIEM</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>De Beveiligingscyclus (Preventie – Detectie – Repressie – Correctie)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Fase</th><th>Doel</th><th>Voorbeelden</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. Preventie</strong></td><td>Aanvallen en fouten vooraf <strong>voorkomen</strong></td><td>Firewall, DMZ/VLANs, sterk wachtwoordbeleid, MFA, updates, awareness, Least Privilege</td></tr>
+              <tr><td><strong>2. Detectie</strong></td><td>Incidenten zo snel mogelijk <strong>opmerken</strong></td><td>IDS/IPS (Suricata), Antivirus/EDR, centrale logging/SIEM, monitoring op Event ID <code>4625</code>/<code>1102</code></td></tr>
+              <tr><td><strong>3. Repressie</strong></td><td>Schade tijdens een incident <strong>beperken / stoppen</strong></td><td>Besmette host isoleren van het netwerk, account vergrendelen, poort/IP blokkeren</td></tr>
+              <tr><td><strong>4. Correctie</strong></td><td>Systemen <strong>herstellen</strong> en herhaling voorkomen</td><td>Schone backup terugzetten, malware verwijderen, kwetsbaarheid patchen, datalek melden (AP)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Kernprincipes &amp; Menselijke factor</h3>
         <ul>
-          <li><strong>Defense in Depth (Gelaagde beveiliging)</strong>: Meerdere beveiligingslagen na elkaar (netwerkfirewall op <code>RTR01</code> → segmentatie <code>VMNET4</code>/<code>VMNET6</code> → host-firewall → authenticatie → encryptie → bestandsrechten → logging). Faalt één laag, dan vangt de volgende het op.</li>
-          <li><strong>Principle of Least Privilege</strong>: Gebruikers en services krijgen <strong>alleen</strong> de rechten die strikt nodig zijn voor hun taak (geen <code>www-data</code> met sudo, niet standaard inloggen als <code>root</code> of <code>Domain Admin</code>).</li>
-          <li><strong>Hardening</strong>: Het verkleinen van de <strong>Attack Surface (aanvalsoppervlak)</strong> door onnodige poorten/services te sluiten, standaardwachtwoorden (<code>Welkom01</code>) te vervangen, updates te draaien en veilige configuraties toe te passen.</li>
-          <li><strong>Segregatie / Netwerksegmentatie</strong>: Het scheiden van netwerken op basis van vertrouwen (buitenzijde <code>VMnet10</code>, tussensegment <code>VMNET4</code>, intern LAN <code>VMNET6</code>) met firewalls ertussen.</li>
+          <li><strong>De mens als zwakste schakel</strong>: Phishing, zwakke wachtwoorden en fouten zijn vaak de ingang voor aanvallen. Beveiliging moet werkbaar blijven (balans <strong>veiligheid vs gebruiksvriendelijkheid</strong>): te onhandige maatregelen leiden tot omzeiling (<em>Shadow IT</em>).</li>
+          <li><strong>Defense in Depth (Gelaagde beveiliging)</strong>: Meerdere beveiligingslagen na elkaar (perimeterfirewall → DMZ/VLANs → host-firewall → authenticatie/MFA → encryptie → bestandsrechten → logging).</li>
+          <li><strong>Principle of Least Privilege</strong>: Gebruikers en services krijgen alleen de strikt noodzakelijke rechten.</li>
+          <li><strong>Hardening</strong>: Het verkleinen van de <strong>Attack Surface (aanvalsoppervlak)</strong> door onnodige poorten/software te sluiten, standaardwachtwoorden te vervangen en patches toe te passen.</li>
         </ul>
-        <h3>Encryptie &amp; Authenticatie</h3>
+
+        <h3>Encryptie, Hashing &amp; Authenticatie</h3>
         <ul>
           <li><strong>Encryptie in transit vs at rest</strong>:
             <ul>
-              <li><em>In transit</em>: Beschermt data onderweg over het netwerk (TLS/HTTPS, SSH, IPsec, LDAPS).</li>
+              <li><em>In transit</em>: Beschermt data onderweg over het netwerk (TLS/HTTPS, SSH, VPN/IPsec, LDAPS).</li>
               <li><em>At rest</em>: Beschermt opgeslagen data op schijf of backup (BitLocker, LUKS, versleutelde backups).</li>
             </ul>
           </li>
           <li><strong>Symmetrische encryptie</strong> (AES): Zelfde sleutel voor versleutelen en ontsleutelen → snel, gebruikt voor bulkdata.</li>
           <li><strong>Asymmetrische encryptie</strong> (RSA, ECC): Publieke + privésleutel → gebruikt voor sleuteluitwisseling, SSH-authenticatie en TLS-certificaten.</li>
-          <li><strong>Hashing</strong> (SHA-256, SHA-512, bcrypt): Eenrichtingsfunctie voor integriteitscontrole (checksum) en wachtwoordopslag (met <strong>salt</strong> tegen rainbow tables).</li>
-          <li><strong>Authenticatie-factoren (MFA)</strong>: Iets wat je <strong>weet</strong> (wachtwoord), iets wat je <strong>hebt</strong> (token/telefoon) en iets wat je <strong>bent</strong> (biometrie).</li>
-          <li><strong>Logging &amp; Monitoring (Non-repudiation)</strong>: Zorgt dat achteraf aantoonbaar is wie wat heeft gedaan (<code>auth.log</code>, Security Event Log, centrale Syslog/SIEM).</li>
+          <li><strong>Hashing</strong> (SHA-256, SHA-512, bcrypt/yescrypt): Eenrichtingsfunctie voor integriteitscontrole (checksum) en wachtwoordopslag (met <strong>salt</strong> tegen rainbow tables).</li>
+          <li><strong>Authenticatie-factoren (MFA)</strong>: Iets wat je <strong>weet</strong> (wachtwoord), iets wat je <strong>hebt</strong> (token/authenticator) en iets wat je <strong>bent</strong> (biometrie).</li>
         </ul>
-        <h3>Veelvoorkomende kwetsbaarheden (direct te koppelen aan audits)</h3>
+
+        <h3>Veelvoorkomende kwetsbaarheden</h3>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Kwetsbaarheid</th><th>Risico</th></tr></thead>
             <tbody>
-              <tr><td>Standaard-/zwakke wachtwoorden (<code>Welkom01</code>)</td><td>Eenvoudig overnemen van accounts</td></tr>
+              <tr><td>Standaard-/zwakke wachtwoorden</td><td>Eenvoudig overnemen van accounts (brute force / credential stuffing)</td></tr>
               <tr><td>Onversleutelde protocollen (HTTP, FTP, Telnet, SMBv1)</td><td>Afluisteren van wachtwoorden en data (sniffing / MITM)</td></tr>
-              <tr><td>Geen host-firewall</td><td>Alle luisterende services vrij bereikbaar binnen het LAN</td></tr>
+              <tr><td>Geen host-firewall</td><td>Alle luisterende services vrij bereikbaar binnen het netwerk</td></tr>
               <tr><td>Verouderde software / ontbrekende patches</td><td>Bekende kwetsbaarheden (CVE's) zijn direct misbruikbaar</td></tr>
-              <tr><td>Te ruime bestands-/sharerechten (<code>777</code> / <code>Everyone Full Control</code>)</td><td>Onbevoegden kunnen configs lezen of bestanden/malware plaatsen</td></tr>
-              <tr><td>Geen logging / alleen lokale logging</td><td>Aanvallen worden niet opgemerkt; aanvaller kan lokale logs wissen</td></tr>
-              <tr><td>Geen geteste/externe backups</td><td>Dataverlies bij crash, fout of ransomware</td></tr>
+              <tr><td>Te ruime bestands-/sharerechten (<code>777</code> / <code>Everyone Full Control</code>)</td><td>Onbevoegden kunnen configs lezen of malware plaatsen</td></tr>
+              <tr><td>Geen logging / alleen lokale logging</td><td>Aanvallen blijven onopgemerkt; aanvaller kan lokale logs wissen</td></tr>
+              <tr><td>Geen geteste/offline backups</td><td>Permanent dataverlies bij crash, fout of ransomware</td></tr>
             </tbody>
           </table>
         </div>
       </section>
-      <section id="h7">
-        <h2>7. Troubleshooting (VM-omgeving, Linux &amp; Windows Server)</h2>
+
+      <section id="h9">
+        <h2>9. Troubleshooting (Netwerk, Linux &amp; Windows Server)</h2>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Probleem / Symptoom</th><th>Mogelijke oorzaak</th><th>Check-commando / actie</th><th>Oplossing</th></tr></thead>
             <tbody>
-              <tr><td><strong>Geen verbinding of diensten ontbreken na opstarten</strong></td><td>Verkeerde opstartvolgorde aangehouden</td><td>Check of <code>RTR01</code> en <code>SRV01</code> volledig opgestart waren vóór <code>WS01</code></td><td>Sluit omgekeerd af (<code>WS01</code> → <code>RTR01</code>) en start in volgorde <code>1 → 5</code> opnieuw op</td></tr>
-              <tr><td><strong>VM's zien elkaar niet op het netwerk</strong></td><td>Verkeerde VMnet-koppeling in VMware</td><td>VMware <em>VM Settings → Network Adapter</em></td><td>Controleer: <code>RTR01</code> (<code>VMnet10</code> + <code>VMNET4</code>), <code>SRV01</code> (<code>VMNET4</code> + <code>VMNET6</code>), rest (<code>VMNET6</code>)</td></tr>
-              <tr><td><strong>Geen internet vanuit <code>VMNET6</code> (<code>WS01</code>/<code>WEB01</code>)</strong></td><td><code>SRV01</code> routeert niet tussen <code>VMNET6</code> en <code>VMNET4</code>, of <code>RTR01</code> mist NAT/route</td><td><code>tracert 8.8.8.8</code> op <code>WS01</code>; <code>Get-Service RemoteAccess</code> en <code>Get-NetRoute</code> op <code>SRV01</code></td><td>Start/herstel RRAS op <code>SRV01</code>, check default gateway op <code>WS01</code> (<code>SRV01</code> LAN-IP) en op <code>SRV01</code> (<code>RTR01</code> WAN-IP)</td></tr>
+              <tr><td><strong>Hosts zien elkaar niet op het netwerk</strong></td><td>Verkeerd VLAN / virtueel netwerksegment of verkeerd subnetmasker</td><td><code>ipconfig /all</code> / <code>ip a</code> + switch-/hypervisor-instellingen</td><td>Zet interfaces in hetzelfde netwerksegment en controleer IP + subnetmasker</td></tr>
+              <tr><td><strong>Geen internet vanuit intern LAN</strong></td><td>Server/router routeert niet tussen LAN en WAN, of NAT ontbreekt</td><td><code>tracert 8.8.8.8</code>; op Windows Server <code>Get-Service RemoteAccess</code> &amp; <code>Get-NetRoute</code></td><td>Routing/RRAS en NAT controleren en default gateway op clients &amp; servers verifiëren</td></tr>
               <tr><td><strong>Nmap zegt "Host seems down"</strong></td><td>Host blokkeert ICMP Echo (Windows Firewall)</td><td><code>ping &lt;IP&gt;</code> vs <code>arp -a</code></td><td>Scan met <code>nmap -Pn &lt;IP&gt;</code> of gebruik lokaal <code>nmap -sn -PR &lt;subnet&gt;/24</code></td></tr>
-              <tr><td><strong>Poortscan vanaf <code>WS01</code> toont <code>filtered</code> of duurt heel lang</strong></td><td>Firewall op doelhost dropt pakketten of scant alle 65535 poorten traag</td><td><code>nmap -sT --top-ports 100 -v &lt;IP&gt;</code></td><td>Gebruik <code>-T4</code> en test eerst top-poorten; check firewall op de doelmachine</td></tr>
-              <tr><td><strong>Kan niet via SSH op <code>WEB01</code>/<code>NAS01</code></strong></td><td>SSH-service staat uit, host-firewall blokkeert, of <code>PermitRootLogin no</code></td><td><code>systemctl status ssh</code>, <code>sudo ufw status</code>, <code>/etc/ssh/sshd_config</code></td><td><code>sudo systemctl start ssh</code>, poort 22 toestaan of inloggen als gewone gebruiker (<code>admin</code>)</td></tr>
-              <tr><td><strong>RDP naar <code>SRV01</code> lukt niet</strong></td><td>RDP uitgeschakeld, firewallblokkade, of verkeerd NIC-IP</td><td><code>Get-NetFirewallRule -DisplayGroup &quot;Remote Desktop&quot;</code>, <code>Get-NetTCPConnection -LocalPort 3389</code></td><td>RDP inschakelen in <code>sconfig</code> / System Properties en Firewallregel voor juiste profiel aanzetten</td></tr>
-              <tr><td><strong>DNS-naamresolutie werkt niet, IP-ping wel</strong></td><td>Client wijst naar verkeerde DNS-server of DNS-service op <code>SRV01</code> is down</td><td><code>ipconfig /all</code>, <code>nslookup &lt;host&gt;</code>, <code>Get-Service DNS</code></td><td>Zet DNS op <code>WS01</code> op het LAN-IP van <code>SRV01</code>; check Forwarders op <code>SRV01</code> voor externe namen</td></tr>
+              <tr><td><strong>Poortscan toont <code>filtered</code> of duurt heel lang</strong></td><td>Firewall op doelhost dropt pakketten of scant alle 65535 poorten traag</td><td><code>nmap -sT --top-ports 100 -v &lt;IP&gt;</code></td><td>Gebruik <code>-T4</code> en test eerst top-poorten; controleer firewall op de doelmachine</td></tr>
+              <tr><td><strong>Kan niet via SSH op Linux-server</strong></td><td>SSH-service staat uit, host-firewall blokkeert, of <code>PermitRootLogin no</code></td><td><code>systemctl status ssh</code>, <code>sudo ufw status</code>, <code>/etc/ssh/sshd_config</code></td><td><code>sudo systemctl start ssh</code>, poort 22 toestaan of inloggen als normaal account met <code>sudo</code></td></tr>
+              <tr><td><strong>RDP naar Windows Server lukt niet</strong></td><td>RDP uitgeschakeld, firewallblokkade, of verkeerd interface-IP</td><td><code>Get-NetFirewallRule -DisplayGroup &quot;Remote Desktop&quot;</code>, <code>Get-NetTCPConnection -LocalPort 3389</code></td><td>RDP inschakelen in <code>sconfig</code> / System Properties en firewallregel voor juiste profiel aanzetten</td></tr>
+              <tr><td><strong>DNS-naamresolutie werkt niet, IP-ping wel</strong></td><td>Client wijst naar verkeerde DNS-server of DNS-service is down</td><td><code>ipconfig /all</code>, <code>nslookup &lt;host&gt;</code>, <code>Get-Service DNS</code></td><td>Zet DNS-adres op client naar interne DNS-server en check Forwarders voor externe namen</td></tr>
               <tr><td><strong>GPO wordt niet toegepast op client</strong></td><td>Client niet in domein, verkeerde OU, of cache nog niet vernieuwd</td><td><code>gpresult /r</code> op client, <code>dcdiag</code> op DC</td><td>Controleer OU-koppeling in <code>gpmc.msc</code> en voer <code>gpupdate /force</code> uit</td></tr>
-              <tr><td><strong>Gebruiker krijgt "Access Denied" op Windows Share</strong></td><td>Conflict tussen Share-rechten en NTFS-rechten (strengste wint)</td><td><code>Get-SmbShareAccess</code> en <code>icacls &lt;pad&gt;</code></td><td>Geef Share voldoende rechten (bijv. <code>Change</code>) en beheer de exacte toegang op NTFS-niveau</td></tr>
+              <tr><td><strong>Gebruiker krijgt "Access Denied" op Windows Share</strong></td><td>Conflict tussen Share-rechten en NTFS-rechten (strengste wint)</td><td><code>Get-SmbShareAccess</code> en <code>icacls &lt;pad&gt;</code></td><td>Geef Share voldoende rechten (bijv. <code>Change</code>) en beheer exacte toegang op NTFS-niveau</td></tr>
             </tbody>
           </table>
         </div>

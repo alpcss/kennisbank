@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CCNA Commands &amp; Theorie | Kennisbank</title>
-  <meta name="description" content="Complete CCNA Datacom samenvatting met theorievakken en Cisco IOS-commands voor examen en configuratie.">
+  <meta name="description" content="Complete CCNA Datacom samenvatting met theorievakken en Cisco IOS-commands voor netwerkconfiguratie en troubleshooting.">
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/menu.js" defer></script>
 </head>
@@ -48,7 +48,7 @@
           <li><a href="#h21">21. CDP, LLDP, NTP, Syslog en SNMP</a></li>
           <li><a href="#h22">22. Configuratie opslaan, IOS-bestanden en wachtwoordherstel</a></li>
           <li><a href="#h23">23. Verificatie en troubleshooting</a></li>
-          <li><a href="#h24">24. WLAN (kort – SRWE)</a></li>
+          <li><a href="#h24">24. WLAN (kort)</a></li>
           <li><a href="#h25">25. Handige tabellen</a></li>
         </ul>
       </li>
@@ -66,7 +66,7 @@
     <article class="content">
       <h1 class="page-title">CCNA Commands &amp; Theorie</h1>
       <p class="page-intro">Volledig overzicht van Cisco IOS-commando's en netwerktheorie voor Datacom.</p>
-      <div class="note">Gebaseerd op de CCNA-curriculum (ITN, SRWE, ENSA). Interfacenamen (<code>g0/0</code>, <code>g0/0/0</code>, <code>f0/1</code>) verschillen per model – check met <code>show ip interface brief</code>.</div>
+      <div class="note">Overzicht van Cisco IOS-commands, netwerktheorie en troubleshooting. Interfacenamen (<code>g0/0</code>, <code>g0/0/0</code>, <code>f0/1</code>) verschillen per model – controleer met <code>show ip interface brief</code>.</div>
 
       <section id="h1">
         <h2>1. IOS-basis en modi</h2>
@@ -1172,8 +1172,8 @@ logging source-interface g0/0/1
 show logging
 
 ! SNMP (v2c, kort)
-snmp-server community NETACAD ro
-snmp-server location Lokaal-A1
+snmp-server community PUBLIC_RO ro
+snmp-server location Serverruimte-A1
 snmp-server contact admin@cisco.com</code></pre>
       </section>
       <section id="h22">
@@ -1227,6 +1227,26 @@ copy running-config startup-config</code></pre>
         <div class="theory-box">
           <h3>Theorie</h3>
           <ul>
+            <li><strong>6-stappen CCNA-troubleshootingproces</strong>:
+              <ol>
+                <li><strong>Probleem vaststellen</strong> (symptomen verzamelen, gebruikers bevragen, wat is er veranderd?).</li>
+                <li><strong>Oorzaak vermoeden</strong> (theorie opstellen: top-down, bottom-up of divide-and-conquer).</li>
+                <li><strong>Theorie testen</strong> (controleer met <code>show</code>-commands en testen om de oorzaak te bevestigen).</li>
+                <li><strong>Actieplan maken</strong> (impact bepalen, backup/rollback bedenken).</li>
+                <li><strong>Uitvoeren &amp; verifiëren</strong> (één wijziging tegelijk, werking testen).</li>
+                <li><strong>Documenteren</strong> (probleem, oorzaak en oplossing vastleggen).</li>
+              </ol>
+            </li>
+            <li><strong>Systematische ping-volgorde</strong>:
+              <ol>
+                <li><code>127.0.0.1</code> / <code>::1</code> (eigen TCP/IP-stack)</li>
+                <li>Eigen IP-adres (NIC werkt)</li>
+                <li>Default gateway (lokaal LAN / VLAN / trunk werkt)</li>
+                <li>Remote gateway / next-hop (routing tussen routers werkt)</li>
+                <li>Remote host op IP (end-to-end routing + ACL/NAT werkt)</li>
+                <li>Domeinnaam pingen/resolven (<code>nslookup</code> → DNS werkt)</li>
+              </ol>
+            </li>
             <li><strong>Interfacestatus</strong> (<code>show ip interface brief</code>):
               <div class="table-wrap">
                 <table>
@@ -1234,8 +1254,8 @@ copy running-config startup-config</code></pre>
                   <tbody>
                     <tr><td>up / up</td><td>Werkt</td></tr>
                     <tr><td>administratively down / down</td><td><code>shutdown</code> staat aan → <code>no shutdown</code></td></tr>
-                    <tr><td>down / down</td><td>Geen kabel / probleem Layer 1</td></tr>
-                    <tr><td>up / down</td><td>Layer 2-probleem (encapsulation, clock rate, keepalive)</td></tr>
+                    <tr><td>down / down</td><td>Geen kabel / probleem Layer 1 / poort andere kant uit</td></tr>
+                    <tr><td>up / down</td><td>Layer 2-probleem (encapsulation, clock rate, keepalive, duplex/speed)</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -1243,17 +1263,50 @@ copy running-config startup-config</code></pre>
             <li><strong>Troubleshootingmethoden</strong>: bottom-up (vanaf Layer 1), top-down, divide-and-conquer, follow-the-path, substitutie, vergelijken.</li>
             <li><strong>Ping-symbolen</strong>: <code>!</code> = succes, <code>.</code> = time-out, <code>U</code> = destination unreachable.</li>
             <li>De eerste ping faalt vaak (<code>.!!!!</code>) door ARP.</li>
-            <li><strong>traceroute / tracert</strong>: laat elke hop (router) zien tot aan de bestemming.</li>
+            <li><strong>traceroute / tracert</strong>: laat elke hop (router) zien tot aan de bestemming; handig om te zien waar pakketten stoppen of een routing-loop zit.</li>
           </ul>
         </div>
+        <h3>Veelvoorkomende problemen per onderwerp</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Onderwerp</th><th>Probleem / Symptoom</th><th>Oorzaak</th><th>Check-commando</th><th>Oplossing</th></tr></thead>
+            <tbody>
+              <tr><td><strong>SSH</strong></td><td>Verbinding geweigerd / geen SSH</td><td>Standaard hostname, geen <code>ip domain-name</code>, geen RSA-sleutel (of &lt; 768 bit), geen <code>transport input ssh</code>, geen <code>login local</code>/<code>username</code>, SVI down of geen <code>ip default-gateway</code>, VTY ACL blokkeert</td><td><code>show ip ssh</code>, <code>show crypto key mypubkey rsa</code>, <code>show ip interface brief</code>, <code>show run | section line vty</code></td><td>Hostname + domeinnaam instellen, <code>crypto key generate rsa</code> (1024/2048), <code>username</code>, <code>transport input ssh</code>, <code>login local</code>, SVI + gateway fixen</td></tr>
+              <tr><td><strong>Poorten &amp; L1/L2</strong></td><td><code>administratively down/down</code></td><td>Interface staat uit</td><td><code>show ip interface brief</code></td><td><code>no shutdown</code></td></tr>
+              <tr><td><strong>Poorten &amp; L1/L2</strong></td><td><code>down/down</code> of <code>up/down</code></td><td>Losse/defecte kabel, andere kant uit, encapsulation/clock rate mismatch</td><td><code>show interfaces</code>, <code>show controllers</code></td><td>Kabel/poort checken, <code>no shutdown</code> beide kanten, L2-instellingen gelijkzetten</td></tr>
+              <tr><td><strong>Poorten &amp; L1/L2</strong></td><td>Traag netwerk, CRC-errors, late collisions</td><td>Speed/duplex mismatch</td><td><code>show interfaces g0/1</code></td><td>Beide kanten op <code>auto</code> of exact dezelfde <code>speed</code>/<code>duplex</code></td></tr>
+              <tr><td><strong>Poorten &amp; L1/L2</strong></td><td>Poort is <code>err-disabled</code></td><td>Port Security violation of BPDU Guard getriggerd</td><td><code>show interfaces status err-disabled</code></td><td>Oorzaak wegnemen, daarna <code>shutdown</code> en <code>no shutdown</code></td></tr>
+              <tr><td><strong>VLANs &amp; Trunks</strong></td><td>Apparaten in zelfde VLAN pingen niet</td><td>VLAN bestaat niet, poort in verkeerd VLAN, of trunk staat uit</td><td><code>show vlan brief</code>, <code>show interfaces f0/5 switchport</code></td><td>VLAN aanmaken (<code>vlan &lt;id&gt;</code>), poort toewijzen (<code>switchport access vlan &lt;id&gt;</code>)</td></tr>
+              <tr><td><strong>VLANs &amp; Trunks</strong></td><td>Trunk komt niet op</td><td>Beide kanten <code>dynamic auto</code>, of <code>access</code> tegenover <code>trunk</code></td><td><code>show interfaces trunk</code>, <code>show dtp interface g0/1</code></td><td>Beide kanten hard op <code>switchport mode trunk</code> + <code>switchport nonegotiate</code></td></tr>
+              <tr><td><strong>VLANs &amp; Trunks</strong></td><td>Native VLAN mismatch / VLAN bereikt overkant niet</td><td>Native VLAN verschilt tussen switches, of VLAN ontbreekt in <code>allowed vlan</code></td><td><code>show interfaces trunk</code></td><td><code>switchport trunk native vlan &lt;id&gt;</code> gelijkzetten, VLAN toevoegen via <code>allowed vlan add</code></td></tr>
+              <tr><td><strong>Inter-VLAN (RoaS)</strong></td><td>Geen verkeer tussen VLANs</td><td>Fysieke routerinterface <code>shutdown</code>, fout VLAN-ID bij <code>encapsulation dot1Q</code>, <code>native</code> vergeten, switchpoort geen trunk, foute gateway op host</td><td><code>show ip interface brief</code>, <code>show interfaces trunk</code>, <code>show run | section interface</code></td><td>Fysieke interface <code>no shutdown</code>, <code>encapsulation dot1Q &lt;id&gt;</code> corrigeren, switchpoort trunk maken, host-gateway checken</td></tr>
+              <tr><td><strong>Inter-VLAN (L3-switch)</strong></td><td>L3-switch routeert niet tussen SVI's</td><td><code>ip routing</code> vergeten, of SVI is down (VLAN bestaat niet / geen actieve poort in VLAN)</td><td><code>show ip route</code>, <code>show ip interface brief</code>, <code>show vlan brief</code></td><td><code>ip routing</code> aanzetten, VLAN aanmaken + actieve poort/trunk koppelen, SVI <code>no shutdown</code></td></tr>
+              <tr><td><strong>DHCPv4</strong></td><td>PC krijgt APIPA (<code>169.254.x.x</code>)</td><td><code>ip helper-address</code> vergeten/verkeerde interface, DHCP-pool vol/verkeerd subnet, of DHCP Snooping blokkeert</td><td><code>show ip dhcp pool</code>, <code>show ip dhcp binding</code>, <code>show ip interface</code></td><td><code>ip helper-address &lt;ip&gt;</code> op interface richting clients, pool/excluded-address fixen, uplink <code>ip dhcp snooping trust</code></td></tr>
+              <tr><td><strong>SLAAC &amp; DHCPv6</strong></td><td>Host krijgt geen IPv6-GUA of geen DNS</td><td><code>ipv6 unicast-routing</code> vergeten, foute M/O-flags in RA (<code>managed-config-flag</code> / <code>other-config-flag</code>)</td><td><code>show ipv6 interface</code>, <code>show ipv6 dhcp pool</code>, <code>show ipv6 dhcp interface</code></td><td><code>ipv6 unicast-routing</code> aanzetten en juiste ND-flags instellen voor Stateless (O=1) of Stateful (M=1)</td></tr>
+              <tr><td><strong>Statische routing &amp; IPv6</strong></td><td>Pakketten bereiken ander netwerk niet</td><td>Foute next-hop/interface, ontbrekende retourroute, geen <code>ipv6 unicast-routing</code>, link-local next-hop zonder uitgaande interface</td><td><code>show ip route</code>, <code>show ipv6 route</code>, <code>traceroute</code></td><td>Route corrigeren, retourroute op doelrouter toevoegen, bij LLA <code>ipv6 route &lt;prefix&gt; &lt;if&gt; &lt;fe80::...&gt;</code></td></tr>
+              <tr><td><strong>OSPFv2</strong></td><td>Buren worden geen <code>FULL</code> (blijven <code>INIT</code>/<code>2WAY</code>/<code>EXSTART</code>)</td><td>Area mismatch, subnet/masker mismatch, hello/dead-timers ongelijk, dubbele router-ID, <code>passive-interface</code> op routerlink, netwerktype mismatch, beide priority 0</td><td><code>show ip ospf neighbor</code>, <code>show ip ospf interface</code>, <code>show ip protocols</code></td><td>Parameters aan beide kanten gelijkzetten, unieke <code>router-id</code> + <code>clear ip ospf process</code>, <code>no passive-interface</code></td></tr>
+              <tr><td><strong>OSPFv2</strong></td><td>Netwerk ontbreekt in OSPF-routes</td><td>Fout wildcard-masker in <code>network</code>, of <code>default-information originate</code> vergeten</td><td><code>show ip protocols</code>, <code>show ip route ospf</code></td><td>Wildcard-masker (<code>0.0.0.255</code> etc.) corrigeren of <code>default-information originate</code> toevoegen</td></tr>
+              <tr><td><strong>STP</strong></td><td>Verkeerde root bridge of trage convergentie</td><td>Standaard priority 32768 op oudere switch, of 802.1D actief i.p.v. Rapid PVST+</td><td><code>show spanning-tree</code>, <code>show spanning-tree summary</code></td><td><code>spanning-tree vlan &lt;id&gt; root primary</code>, <code>spanning-tree mode rapid-pvst</code></td></tr>
+              <tr><td><strong>STP</strong></td><td>Poort in <code>err-disabled</code> op switch-link</td><td><code>bpduguard</code> actief en switch aangesloten, of <code>portfast</code> op een trunk gezet</td><td><code>show interfaces status err-disabled</code>, <code>show spanning-tree</code></td><td><code>portfast</code>/<code>bpduguard</code> alleen op access-poorten naar eindapparaten; herstel met <code>shutdown</code>/<code>no shutdown</code></td></tr>
+              <tr><td><strong>EtherChannel</strong></td><td>Bundel werkt niet (flags <code>I</code>, <code>D</code> of <code>s</code> i.p.v. <code>P</code>)</td><td>Mismatch in speed/duplex/VLAN/trunk/allowed VLANs, PAgP gemengd met LACP, beide kanten <code>passive</code> of <code>auto</code></td><td><code>show etherchannel summary</code>, <code>show interfaces trunk</code></td><td>Fysieke poorten gelijkconfigureren (<code>shutdown</code>, zelfde mode/VLANs, <code>no shutdown</code>), één kant <code>active</code> of <code>desirable</code></td></tr>
+              <tr><td><strong>Port Security &amp; Snooping</strong></td><td>Host heeft geen verbinding / poort <code>err-disabled</code></td><td>Onbekend of te veel MAC-adressen (<code>psecure-violation</code>), <code>switchport mode access</code> vergeten, of DHCP-serverpoort niet <code>trusted</code></td><td><code>show port-security interface f0/1</code>, <code>show ip dhcp snooping</code></td><td><code>shutdown</code>/<code>no shutdown</code> (en evt. <code>maximum</code>/MAC aanpassen), <code>ip dhcp snooping trust</code> op juiste uplink</td></tr>
+              <tr><td><strong>HSRP</strong></td><td>Beide routers <code>Active</code> of geen failover</td><td>Verkeerd groepsnummer/versie, L2-verbindingsprobleem tussen routers, <code>preempt</code> vergeten, of foute virtuele IP op hosts</td><td><code>show standby brief</code>, <code>show standby</code></td><td>Groep, versie en virtuele IP gelijkzetten, <code>standby &lt;nr&gt; preempt</code> toevoegen, gateway op hosts checken</td></tr>
+              <tr><td><strong>ACLs</strong></td><td>Verkeer onterecht geblokkeerd of doorgelaten</td><td>Impliciete <code>deny any</code> onderaan, verkeerde richting (<code>in</code>/<code>out</code>), verkeerde interface, standaard ACL te dicht bij bron, foute volgorde of fout wildcard-masker</td><td><code>show access-lists</code>, <code>show ip interface g0/0/1</code></td><td><code>permit</code> toevoegen, richting/interface aanpassen, specifieke regels bovenaan, wildcard checken</td></tr>
+              <tr><td><strong>NAT / PAT</strong></td><td>Interne hosts komen internet niet op</td><td><code>ip nat inside</code>/<code>outside</code> omgedraaid of vergeten, ACL matcht intern subnet niet, of <code>overload</code> vergeten bij enkel IP</td><td><code>show ip nat translations</code>, <code>show ip nat statistics</code></td><td><code>ip nat inside</code>/<code>outside</code> op juiste interfaces, ACL-wildcard fixen, <code>overload</code> toevoegen</td></tr>
+            </tbody>
+          </table>
+        </div>
         <h3>Commands</h3>
-        <pre><code>show ip interface brief
+        <pre><code>! Basisverificatie &amp; filters
+show ip interface brief
 show ipv6 interface brief
 show interfaces
 show interfaces g0/1
 show interfaces status
 show ip interface g0/1
 show running-config | include hostname
+show running-config | exclude !
+show running-config | begin line vty
 show running-config | section interface
 show version
 show flash
@@ -1261,12 +1314,31 @@ show history
 show arp
 show ip route
 show processes cpu
+
+! Testen (normaal &amp; extended)
 ping 192.168.1.1
 ping 192.168.1.1 source g0/0/1
+ping                                        ! Interactieve extended ping (source, count, size, timeout)
 traceroute 192.168.1.1
-terminal monitor
+traceroute                                  ! Interactieve extended traceroute
+
+! Specifieke debug-commands (gebruik voorzichtig, belast de CPU!)
+terminal monitor                            ! Nodig om debug-output over SSH/Telnet te zien
 debug ip packet
-undebug all                     ! Of: no debug all</code></pre>
+debug ip dhcp server events
+debug ip ospf adj
+debug ip nat
+debug standby
+debug spanning-tree events
+undebug all                                 ! Altijd uitzetten na testen! (kort: u all)
+
+! Tellers en tabellen resetten bij testen
+clear counters
+clear mac address-table dynamic
+clear arp-cache
+clear access-list counters
+clear ip ospf process
+clear ip nat translation *</code></pre>
         <h3>PC-commands (Windows)</h3>
         <pre><code>ipconfig
 ipconfig /all
@@ -1274,6 +1346,7 @@ ipconfig /release
 ipconfig /renew
 ipconfig /flushdns
 arp -a
+route print
 netsh interface ipv6 show neighbor
 ping 192.168.1.1
 tracert 192.168.1.1
@@ -1281,7 +1354,7 @@ nslookup www.cisco.com
 netstat -an</code></pre>
       </section>
       <section id="h24">
-        <h2>24. WLAN (kort – SRWE)</h2>
+        <h2>24. WLAN (kort)</h2>
         <div class="theory-box">
           <h3>Theorie</h3>
           <ul>
@@ -1373,7 +1446,7 @@ netstat -an</code></pre>
             </tbody>
           </table>
         </div>
-        <h3>Typische examenvolgorde (Packet Tracer Skills Assessment)</h3>
+        <h3>Standaard configuratievolgorde (Switch &amp; Router)</h3>
         <ol>
           <li><code>hostname</code>, <code>no ip domain-lookup</code>, <code>enable secret</code>, console/VTY-wachtwoorden, <code>banner motd</code>, <code>service password-encryption</code></li>
           <li>VLANs aanmaken en een naam geven</li>
